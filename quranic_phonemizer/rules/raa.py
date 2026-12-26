@@ -257,6 +257,8 @@ def _moving_trigger(near, slot, always_heavy) -> bool:
         return False
     if before.letter is L.YA and before.nucleus.joined.form is VowelForm.ABSENT:
         return True
+    if _is_preposition(near, before, word):
+        return False
     if before.nucleus.quality is Quality.I and before.onset is not Onset.WASL:
         return True
     trigger = near.before(before.id)
@@ -267,7 +269,29 @@ def _moving_trigger(near, slot, always_heavy) -> bool:
         and (before.letter not in always_heavy or before.letter is L.KHA)
         and trigger.nucleus.quality is Quality.I
         and trigger.onset is not Onset.WASL
+        and not (
+            _is_preposition(near, trigger, word) and before.letter is L.LAM
+        )
     )
+
+
+def _is_preposition(near, slot, word) -> bool:
+    """The attached `بِ` or `لِ`: its kasra is not part of the word it joins.
+
+    Only a waw, a faa or the interrogative hamza can stand before it. No Warsh
+    word has a root baa or lam with a kasra there, directly before a raa.
+    """
+    if slot.letter not in {L.BA, L.LAM} or slot.nucleus.quality is not Quality.I:
+        return False
+    before = near.before(slot.id)
+    while before is not None and near.word_of(before.id) == word:
+        if (
+            before.letter not in {L.WAW, L.FA, L.HAMZA}
+            or before.nucleus.quality is not Quality.A
+        ):
+            return False
+        before = near.before(before.id)
+    return True
 
 
 def _governing(near, slot, plan):
