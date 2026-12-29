@@ -222,6 +222,19 @@ def test_rule_lookup_is_scoped_to_the_selected_riwayah():
         result.rule_definition(unavailable)
 
 
+@pytest.mark.parametrize(("ref", "stop"), [
+    ("24:33:32-24:33:33", None),
+    ("33:32:6-33:32:7", None),
+    ("33:50:33-33:50:34", None),
+    ("33:50:33-33:50:35", "33:50:34"),
+])
+def test_warsh_madd_at_a_stop_ignores_whether_the_next_word_was_requested(ref, stop):
+    result = Phonemizer(riwayah="warsh").analyse(ref, stop_refs=(stop,) if stop else ())
+    rules = {str(row.rule_id.value) for row in result.rule_occurrences}
+    assert "madd_lazim" in rules
+    assert "madd_tabii" not in rules
+
+
 def test_warsh_requests_and_word_refs_use_its_source_coordinates():
     reader = Phonemizer(riwayah="warsh")
 

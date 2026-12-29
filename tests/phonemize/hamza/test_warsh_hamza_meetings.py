@@ -257,6 +257,19 @@ MUTTAFIQ_DEFAULT_CASES = (
 )
 
 
+STOPPED_IN_CASES = (
+    # Warsh: اَ۬لنِّسَآءِ انِ
+    Case(
+        id="stopped-in-before-a-wasl-start",
+        site=Site(warsh=("33:32", (6, 7))),
+        read=through(),
+        phonemes=("ʔ a ñ i s a: ʔ", "i: n"),
+        sound_rules={"i:": R("ibdal_hamza", "madd_lazim")},
+        absent_sound_rules={"i:": R("madd_tabii")},
+    ),
+)
+
+
 FIXED_DIFFERENT_VOWEL_CASES = (
     # Warsh: اِ۬لنِّسَآءِ اَ۬وَ اَكْنَنتُمْ فِےٓ
     Case(
@@ -621,6 +634,11 @@ def test_aimma_default(run):
 
 @pytest.mark.parametrize("run", case_runs(MUTTAFIQ_DEFAULT_CASES))
 def test_muttafiq_default(run):
+    assert_case(run)
+
+
+@pytest.mark.parametrize("run", case_runs(STOPPED_IN_CASES))
+def test_stopped_in_keeps_madd_lazim(run):
     assert_case(run)
 
 

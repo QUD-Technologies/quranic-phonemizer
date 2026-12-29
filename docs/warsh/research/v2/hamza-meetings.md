@@ -280,7 +280,7 @@ the same result sound. Visible unit and cell placements follow sound ownership
 and silence; trigger-only neighboring letters are not tagged. A moving waw or
 yaa receives no invented madd.
 
-Machine data must own all 60 one-word and 151 across-word rows with source
+Machine data must own all 61 one-word and 184 across-word rows with source
 ref, canonical ref, first and second qualities, boundary scope, structural
 owner, and authored-exception owner. Tests assert the exact partitions above,
 all five Aimma sites, the Aajami site, all four triple-hamza sites, both Jaa-Aal

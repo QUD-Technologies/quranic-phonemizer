@@ -19,7 +19,7 @@ from ..engine.plan import (
     mint,
 )
 from ..model.address import BoundaryPlan, Location, SlotId
-from ..model.canon import Annotation, CanonLetter, Onset, Quality, Rule
+from ..model.canon import Annotation, CanonLetter, Onset, Quality, Rule, Slot
 from ..model.performance import Aspect, Consonant, Occurrence
 
 _BARE_ANTA = frozenset({Location(5, 116, 7), Location(21, 62, 2)})
@@ -158,6 +158,18 @@ class HamzaMeetings:
         )
 
 
+def _rests_on_sakin(near: Neighbourhood, following: Slot, boundaries: BoundaryPlan) -> bool:
+    """Stopped on `in`: its noon only borrows a vowel from the next word."""
+    word = near.word_of(following.id)
+    return (
+        word is not None
+        and following.letter is CanonLetter.NOON
+        and following.nucleus.is_short
+        and near.last_of_word(following.id)
+        and boundaries.stopped_on(word)
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class HamzaMeetingMadd:
     """Classify the incidental long made by a meeting's ibdal face."""
@@ -168,7 +180,6 @@ class HamzaMeetingMadd:
     emits: frozenset = frozenset({Rule.MADD_LAZIM, Rule.MADD_TABII})
 
     def look(self, near: Neighbourhood, plan: Plan, at: SlotId, boundaries: BoundaryPlan) -> Verdict | None:
-        del boundaries
         if not plan.hamza_meeting_length(at):
             return None
         slot = near.slot(at)
@@ -176,7 +187,9 @@ class HamzaMeetingMadd:
             return None
         following = near.after(at)
         lazim = following is not None and (
-            following.nucleus.is_silent or following.onset is Onset.GEMINATE
+            following.nucleus.is_silent
+            or following.onset is Onset.GEMINATE
+            or _rests_on_sakin(near, following, boundaries)
         )
         rule = Rule.MADD_LAZIM if lazim else Rule.MADD_TABII
         context = (following.id,) if following is not None else ()
