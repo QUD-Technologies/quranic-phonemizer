@@ -37,7 +37,7 @@ def test_the_pinned_alignment_is_deterministic(artifact):
     assert header == {"schema_version": 1, "artifact": ARTIFACT}
     assert len(rows) == 77_426
     assert hashlib.sha256(ALIGNMENT.read_bytes()).hexdigest() == (
-        "7ccdb7664ec0f625f2808207f614983cc21c6462bf1463d1813d448000f70aad"
+        "d33e7bfb9ee683ae84e01122817fda6cb0651e3e43f1e276c185b09301f8e2ff"
     )
 
 

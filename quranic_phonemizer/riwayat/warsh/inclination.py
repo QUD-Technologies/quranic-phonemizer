@@ -43,7 +43,6 @@ LAM_VERSE_HEADS = frozenset({
 #: Wasl deletes or suppresses the inclined alif at these two coupled sites,
 #: so the selection manifests only at waqf.
 LAM_COUPLED_WAQF_ONLY = frozenset({Location(2, 125, 11), Location(87, 12, 2)})
-_NAML_YAA_ZAWAID = Location(27, 36, 8)
 _YASEEN = Location(36, 1, 1)
 
 #: Named quality-only selectors over marked sites, keyed by canonical word.
@@ -307,10 +306,10 @@ def _collapse_final_yaa(drafts, span, scribe):
     return target
 
 
-def _supply_verse_head(reading, drafts, span, word: int, location, scribe) -> None:
+def _supply_verse_head(drafts, span, location, verse_ends, scribe) -> None:
     if (
         location.surah not in VERSE_HEAD_SURAHS
-        or word != len(reading.words) - 1
+        or location.word != verse_ends()[location.verse]
         or location in HAA_VERSE_HEADS
         or location in LAM_DHAT_YAA
         or location in LAM_VERSE_HEADS
@@ -326,32 +325,11 @@ def _supply_verse_head(reading, drafts, span, word: int, location, scribe) -> No
         target.nucleus = target.nucleus.with_quality(Quality.TAQLIL)
 
 
-def _repair_naml_badal_carrier(drafts, span, location, scribe) -> None:
-    """Restore Naml's plain alif before the marked medial dhat-yaa as badal.
+def supply_inclination(definitions, verse_ends):
+    """Build the pass applying the al-Azraq profile under one selection.
 
-    This exact interaction was deferred by the yaa-zawaid vertical.
-    """
-    if location != _NAML_YAA_ZAWAID or len(span) < 3:
-        return
-    vowel, carrier = span[:2]
-    if not (
-        vowel.letter is CanonLetter.HAMZA
-        and vowel.nucleus.is_short
-        and vowel.nucleus.quality is Quality.A
-        and carrier.letter is CanonLetter.HAMZA
-    ):
-        return
-    offsets = scribe.evidence_offsets(carrier, SlotFact.LETTER)
-    scribe.withdraw((carrier,))
-    drafts.remove(carrier)
-    span.remove(carrier)
-    vowel.nucleus = Nucleus.long(Quality.A)
-    for offset in offsets:
-        scribe.evidence(offset, vowel, SlotFact.VOWEL_LENGTH)
-
-
-def supply_inclination(definitions):
-    """Build the pass applying the al-Azraq profile under one selection."""
+    `verse_ends` gives each verse's last word in the corpus, so the last word
+    of a partial request is not taken for a verse head."""
 
     def supply(reading, drafts, lexicon, scribe, selection) -> None:
         del lexicon
@@ -364,7 +342,6 @@ def supply_inclination(definitions):
         for word, (location, span) in enumerate(zip(reading.words, spans)):
             if not span:
                 continue
-            _repair_naml_badal_carrier(drafts, span, location, scribe)
             text = texts[word]
             _supply_marked(marked[word], span, location, scribe, choices)
             _supply_lam_coupled(span, location, choices)
@@ -372,7 +349,7 @@ def supply_inclination(definitions):
             _supply_yaseen(span, location, choices)
             _supply_raa_before_sakin(span, location)
             _supply_fathatan_dhat_yaa(text, span, location, choices)
-            _supply_verse_head(reading, drafts, span, word, location, scribe)
+            _supply_verse_head(drafts, span, location, verse_ends, scribe)
 
     return supply
 

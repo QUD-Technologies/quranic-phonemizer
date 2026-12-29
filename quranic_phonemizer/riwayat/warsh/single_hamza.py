@@ -207,13 +207,14 @@ def _supply_ha_antum(span, drafts, scribe, chosen: str) -> None:
 
 
 def _supply_allai(span, drafts, scribe) -> None:
-    """The continuation reading: geminate lam, inclined long, eased qata,
-    and the written yaa the faces dispute at waqf."""
+    """The continuation reading: geminate lam, long a, eased qata, and the
+    written yaa the faces dispute at waqf. The dot under the lam marks the
+    eased qata; it is not the inclination dot."""
     lam = next(draft for draft in span if draft.letter is CanonLetter.LAM)
     yaa = span[-1]
     lam.onset = Onset.GEMINATE
     lam.onset_declared = True
-    lam.nucleus = Nucleus.long(Quality.TAQLIL)
+    lam.nucleus = Nucleus.long(Quality.A)
     lam.nucleus_declared = True
     if lam is not span[0] and span[0].letter is CanonLetter.WAW:
         span[0].nucleus = Nucleus.short(Quality.A)

@@ -25,6 +25,12 @@ EXPECTED_PRESENTATION_MARKERS = EXPECTED_VERSES
 EXPECTED_RIGHT_TO_LEFT_MARKS = 14
 EXPECTED_RUB_MARKERS = 435
 
+#: Upstream typing slips, by word key: (upstream text, corrected text).
+#: 43:58:10 lost its tanween: the only word in the source ending on a bare
+#: fatha over alif. Every other fathatan before a baa writes the small meem.
+CORRECTIONS = {"43:58:10": ("\u062c\u064e\u062f\u064e\u0644\u0627\u064e\u06d6",
+                            "\u062c\u064e\u062f\u064e\u0644\u0627\u064e\u06e2\u06d6")}
+
 RUB_EL_HIZB = "\N{ARABIC START OF RUB EL HIZB}"
 RIGHT_TO_LEFT_MARK = "\N{RIGHT-TO-LEFT MARK}"
 
@@ -90,6 +96,11 @@ def _word_payload(records: list[dict]) -> tuple[dict[str, dict], Counter[str]]:
         removed[RUB_EL_HIZB] += len(cleaned.split()) - len(words)
         for position, text in enumerate(words, start=1):
             key = f"{surah}:{ayah}:{position}"
+            if key in CORRECTIONS:
+                upstream, corrected = CORRECTIONS[key]
+                if text != upstream:
+                    raise SystemExit(f"{key}: upstream text changed; review.")
+                text = corrected
             payload[key] = {
                 "id": running_id,
                 "surah": str(surah),

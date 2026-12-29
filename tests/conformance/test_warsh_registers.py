@@ -121,6 +121,15 @@ FAMILY_SIZES = {
     "aw": 3, "qad": 3, "lakin": 1, "feminine_taa": 1,
 }
 
+#: The plural `allati`, drawn exactly like the singular `allatii`.
+PLURAL_ALLATI = frozenset(
+    Location(*site)
+    for site in (
+        (4, 15, 1), (4, 23, 13), (4, 23, 21), (4, 23, 26), (4, 34, 22),
+        (4, 127, 16), (12, 50, 16), (24, 60, 4), (33, 50, 7), (33, 50, 25),
+    )
+)
+
 CANONICAL_ABSENCE = canonical_absence()
 TAHQIQ_EXCLUSIONS = tuple(sorted(authored_locations("tahqiq_exclusions")))
 
@@ -415,7 +424,8 @@ def test_every_selected_relative_pronoun_restores_the_lam_gemination():
             and following.letter in {CanonLetter.THAL, CanonLetter.TA}
         )
         assert lam.onset is Onset.GEMINATE, (location, entry.text)
-        assert lam.nucleus.is_short and lam.nucleus.quality is Quality.A
+        assert lam.nucleus.quality is Quality.A
+        assert lam.nucleus.is_long is (location in PLURAL_ALLATI)
         assert relative.onset is Onset.PLAIN, (location, entry.text)
         seen += 1
 
@@ -438,11 +448,14 @@ def test_unwritten_gemination_source_conventions_are_closed():
             families["contracted_divine_name"] += 1
         elif skeleton == "اليل":
             families["al_layl"] += 1
+        elif skeleton in {"واليل", "باليل", "وباليل"}:
+            families["prefixed_al_layl"] += 1
 
     assert families == Counter({
         "relative_pronoun": 1434,
         "contracted_divine_name": 135,
         "al_layl": 59,
+        "prefixed_al_layl": 14,
     })
 
 

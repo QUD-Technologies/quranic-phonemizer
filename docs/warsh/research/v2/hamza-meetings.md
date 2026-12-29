@@ -12,39 +12,42 @@ do not encode recitation counts or validate a historical route combination.
 
 ## Corpus register
 
-The selected Warsh corpus contains 60 one-word adjacent-hamza sites:
+The selected Warsh corpus contains 61 one-word adjacent-hamza sites:
 
 | Shape | Count | Owner |
 | --- | ---: | --- |
 | Ordinary first A plus second A | 20 | `hamza_dhat_fath` |
 | First A plus second I | 32 | Fixed tashil, except the five `أئمة` tokens |
-| First A plus second U | 3 | Fixed tashil |
+| First A plus second U, with Nafi's `اَ۟شْهِدُواْ` | 4 | Fixed tashil |
 | `ءَأَعْجَمِيٌّ` | 1 | Fixed tashil |
 | Triple-hamza forms | 4 | Fixed tashil on the second qata |
 
-The selected corpus also contains 151 adjacent qata pairs across two words:
+The selected corpus also contains 184 adjacent qata pairs across two words:
 
 | First + second quality | Count | General outcome |
 | --- | ---: | --- |
-| A + A | 30 | `hamza_muttafiq`, except the two `jaa_aal` sites |
-| I + I | 35 | `hamza_muttafiq`, except the two `hamza_kasr_yaa` sites |
+| A + A | 36 | `hamza_muttafiq`, except the two `jaa_aal` sites |
+| I + I | 37 | `hamza_muttafiq`, except the two `hamza_kasr_yaa` sites |
 | U + U | 1 | `hamza_muttafiq` |
-| A + I | 19 | Fixed tashil |
-| A + U | 1 | Fixed tashil |
-| I + A | 28 | Fixed pure ibdal |
-| U + A | 13 | Fixed pure ibdal |
-| U + I | 24 | `hamza_damm_kasr` |
+| A + I | 34 | Fixed tashil |
+| A + U | 3 | Fixed tashil |
+| I + A | 29 | Fixed pure ibdal |
+| U + A | 15 | Fixed pure ibdal |
+| U + I | 29 | `hamza_damm_kasr` |
 
 There is no I + U pair in the selected register. These counts are generated
 from canonical qata identity and performed vowels, then checked against the
 selected script. A source sign can attest a face but cannot create a meeting.
+Hamzas only Nafi reads (`اَ۬لنَّبِےٓءُ`, `زَكَرِيَّآءَ`) are absent from the
+canonical text, so the builder lists those ten meetings by hand and a test
+derives the whole set again from the Warsh text.
 
-Of the 151 pairs, 48 are canonically adjacent but never meet in performance:
+Of the 184 pairs, 60 are canonically adjacent but never meet in performance:
 a tanwin noon stands between the qata hamzas, or the first qata is not
 word-final. The authored register tags these rows `separated`; their
 boundaries read the ordinary rules (naql for the tanwin rows) and they
 publish no selector occurrence. The published counts are therefore
-`hamza_muttafiq` 36, `hamza_damm_kasr` 23, `jaa_aal` 2, `hamza_kasr_yaa` 2,
+`hamza_muttafiq` 43, `hamza_damm_kasr` 28, `jaa_aal` 2, `hamza_kasr_yaa` 2,
 and the fixed rows shrink accordingly in performance.
 
 Exactly two pairs cross an ayah boundary within the same surah:
@@ -190,16 +193,14 @@ the first vowel. Tashil retains a vowel-conditioned eased second onset.
 | --- | --- | --- | --- | --- |
 | A+A | `جَآءَ احَدٞ مِّنكُم`, 4:43:27-29 | 4:43:27-29 | `... ʔ a: ħ a d u m̃ ...` | `... ʔ a ʔ̞ a ħ a d u m̃ ...` |
 | I+I | `اَ۬لنِّسَآءِ الَّا`, 4:22:7-8 | 4:22:7-8 | `... ʔ i: ll a:` | `... ʔ i ʔ̞ i ll a:` |
-| U+U | `أَوْلِيَآءُۖ اوْلَٰٓئِكَ`, 46:31:14-15 | 46:32:14-15 | `... ʔ u: l a: ʔ i k a` | `... ʔ u ʔ̞ u: l a: ʔ i k a` |
+| U+U | `أَوْلِيَآءُۖ اوْلَٰٓئِكَ`, 46:31:14-15 | 46:32:14-15 | `... ʔ u: l a: ʔ i k a` | `... ʔ u ʔ̞ u l a: ʔ i k a` |
 
 A pure carrier created by the meeting emits `ibdal_hamza` and the effective
 structural madd on the same result sound and responsible source characters. It
-does not acquire `madd_badal` merely from the meeting. Independently existing
-badal origin is preserved, however. At the unique U+U site, the second word's
-lexical waw carrier remains `madd_badal`: under ibdal it fuses with the created
-carrier and the resulting `/u:/` has `ibdal_hamza`, `madd_badal`, and
-`madd_muttasil`; under tashil it remains the muttasil `/u:/` after the eased
-onset.
+does not acquire `madd_badal` merely from the meeting. A lexical badal is
+preserved: `ا۟لِهَةٗ` 21:98:4 and `ا۟يَةٗ` 26:3:7 keep their long A after the
+moving yaa. At the unique U+U site the waw of `اوْلَٰٓئِكَ` is rasm only and its
+U is short, so only ibdal makes a long `/u:/`.
 Tashil emits `tashil` on that onset and renders it as `ʔ̞`.
 At `الَّا`, the explicit geminated lam makes the created `/i:/`
 `madd_lazim`; restoring the latent qata must not discard that shadda and
@@ -214,11 +215,11 @@ The different-vowel matrix is structural:
 
 | Pair | Count | Example | Required result |
 | --- | ---: | --- | --- |
-| A+I | 19 | `تَفِےٓءَ ا۪لَىٰٓ`, source and canonical 49:9:17-18 | Fixed tashil: `... ʔ a ʔ̞ i l a:`. The final nucleus has the fixed Warsh fath result. |
-| A+U | 1 | `جَآءَ اُ۟مَّةٗ رَّسُولُهَا`, source and canonical 23:44:7-9 | Fixed tashil: `... ʔ a ʔ̞ u m̃ a t a rˤrˤ aˤ ...` in its actual joined context; ordinary tanwin-to-raa idgham owns `/rˤrˤ/`. |
+| A+I | 34 | `تَفِےٓءَ ا۪لَىٰٓ`, source and canonical 49:9:17-18 | Fixed tashil: `... ʔ a ʔ̞ i l a:`. The final nucleus has the fixed Warsh fath result. |
+| A+U | 3 | `جَآءَ اُ۟مَّةٗ رَّسُولُهَا`, source and canonical 23:44:7-9 | Fixed tashil: `... ʔ a ʔ̞ u m̃ a t a rˤrˤ aˤ ...` in its actual joined context; ordinary tanwin-to-raa idgham owns `/rˤrˤ/`. |
 | I+A | 29 | `اِ۬لنِّسَآءِ اَ۬وَ اَكْنَنتُمْ فِےٓ`, source 2:233:9-12, canonical 2:235:9-12 | Fixed moving ibdal to yaa + A, followed by ordinary naql at the next boundary: `... ʔ i j a w a k n a ŋ t u m f i:`. |
-| U+A | 13 | `وَيَٰسَمَآءُ اَ۬قْلِعِےۖ`, source and canonical 11:44:5-6 | Fixed moving ibdal to waw + A: `... ʔ u w a q Q l ...`. |
-| U+I | 24 | `يَٰزَكَرِيَّآءُ اِ۪نَّا`, source 19:6:1-2, canonical 19:7:1-2 | Public `hamza_damm_kasr`: ibdal `... ʔ u w i ñ a:`, tashil `... ʔ u ʔ̞ i ñ a:`. |
+| U+A | 15 | `وَيَٰسَمَآءُ اَ۬قْلِعِےۖ`, source and canonical 11:44:5-6 | Fixed moving ibdal to waw + A: `... ʔ u w a q Q l ...`. |
+| U+I | 29 | `يَٰزَكَرِيَّآءُ اِ۪نَّا`, source 19:6:1-2, canonical 19:7:1-2 | Public `hamza_damm_kasr`: ibdal `... ʔ u w i ñ a:`, tashil `... ʔ u ʔ̞ i ñ a:`. |
 
 For I+A and U+A, the replacement is a moving consonant carrying the second
 hamza's A nucleus. It emits `ibdal_hamza` and no replacement madd. U+I likewise

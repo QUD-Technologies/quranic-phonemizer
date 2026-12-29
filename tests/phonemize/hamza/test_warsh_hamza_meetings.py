@@ -246,13 +246,13 @@ MUTTAFIQ_DEFAULT_CASES = (
     ),
     # Warsh: أَوْلِيَآءُۖ اوْلَٰٓئِكَ
     Case(
-        id="default-u-u-ibdal-fuses-carrier",
+        id="default-u-u-ibdal",
         site=Site(warsh=("46:32", (14, 15))),
         read=through(),
         phonemes=("ʔ a w l i j a: ʔ", "u: l a: ʔ i k"),
         char_rules={"ا[2]": R("ibdal_hamza")},
-        sound_rules={"u:": R("ibdal_hamza", "madd_badal")},
-        absent_sound_rules={"u:": R("madd_tabii", "madd_lazim")},
+        sound_rules={"u:": R("ibdal_hamza", "madd_tabii")},
+        absent_sound_rules={"u:": R("madd_badal", "madd_lazim")},
     ),
 )
 

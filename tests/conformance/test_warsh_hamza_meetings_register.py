@@ -6,35 +6,35 @@ from quranic_phonemizer.model.address import Location
 from quranic_phonemizer.riwayat.warsh.hamza_meetings import meeting_rows
 
 
-def test_the_one_word_register_is_the_documented_sixty():
+def test_the_one_word_register_is_the_documented_sixty_one():
     rows = [row for row in meeting_rows() if row.scope == "one_word"]
-    assert len(rows) == 60
+    assert len(rows) == 61
     assert Counter((row.first.name, row.second.name) for row in rows) == Counter({
         ("A", "A"): 25,
         ("A", "I"): 32,
-        ("A", "U"): 3,
+        ("A", "U"): 4,
     })
     assert Counter(row.owner for row in rows) == Counter({
         "hamza_dhat_fath": 20,
-        "fixed_tashil": 40,
+        "fixed_tashil": 41,
     })
 
 
-def test_the_across_word_register_is_the_documented_151():
+def test_the_across_word_register_is_the_documented_184():
     rows = [row for row in meeting_rows() if row.scope != "one_word"]
-    assert len(rows) == 151
+    assert len(rows) == 184
     assert Counter((row.first.name, row.second.name) for row in rows) == Counter({
-        ("A", "A"): 30,
-        ("I", "I"): 35,
+        ("A", "A"): 36,
+        ("I", "I"): 37,
         ("U", "U"): 1,
-        ("A", "I"): 19,
-        ("A", "U"): 1,
-        ("I", "A"): 28,
-        ("U", "A"): 13,
-        ("U", "I"): 24,
+        ("A", "I"): 34,
+        ("A", "U"): 3,
+        ("I", "A"): 29,
+        ("U", "A"): 15,
+        ("U", "I"): 29,
     })
     assert Counter(row.scope for row in rows) == Counter({
-        "joined_words": 149,
+        "joined_words": 182,
         "joined_ayahs": 2,
     })
 
@@ -69,7 +69,7 @@ def test_every_authored_exception_is_closed():
         name: {row.canonical for row in meeting_rows() if row.exception == name}
         for name in (
             "aimma", "aajami", "triple", "jaa_aal", "kasr_yaa",
-            "fused_badal",
+            "long_badal",
         )
     }
     assert by_exception == {
@@ -84,7 +84,7 @@ def test_every_authored_exception_is_closed():
         },
         "jaa_aal": {Location(15, 61, 3), Location(54, 41, 3)},
         "kasr_yaa": {Location(2, 31, 13), Location(24, 33, 33)},
-        "fused_badal": {Location(46, 32, 15)},
+        "long_badal": {Location(21, 99, 4), Location(26, 4, 7)},
     }
 
 
@@ -93,12 +93,12 @@ def test_the_separated_rows_are_the_closed_non_meeting_subset():
     noon sounds between them, or the first qata is not word-final. Their
     joined boundaries read by ordinary naql or ordinary madd instead."""
     separated = [row for row in meeting_rows() if row.separated]
-    assert len(separated) == 48
+    assert len(separated) == 60
     assert all(row.scope == "joined_words" for row in separated)
     assert Counter(row.owner for row in separated) == Counter({
-        "hamza_muttafiq": 26,
-        "fixed_ibdal": 14,
-        "fixed_tashil": 7,
+        "hamza_muttafiq": 27,
+        "fixed_ibdal": 15,
+        "fixed_tashil": 17,
         "hamza_damm_kasr": 1,
     })
     assert {
@@ -115,7 +115,7 @@ def test_every_row_carries_the_machine_contract():
         assert row.second.name in {"A", "I", "U"}
         assert row.scope in {"one_word", "joined_words", "joined_ayahs"}
         assert row.owner
-        assert row.exception in {None, "aimma", "aajami", "triple", "jaa_aal", "kasr_yaa", "fused_badal"}
+        assert row.exception in {None, "aimma", "aajami", "triple", "jaa_aal", "kasr_yaa", "long_badal"}
 
 
 def test_damm_kasr_register_does_not_promote_wasl_starts_to_qata():

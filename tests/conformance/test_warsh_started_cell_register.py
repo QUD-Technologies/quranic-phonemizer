@@ -84,5 +84,6 @@ def test_every_marked_warsh_long_hamza_start_has_one_quality_carrier_group():
         ), ref
 
     assert len(candidates) == 299
-    # The two started jaa_aal words, `ا۟لَ`, carry the restored long qata.
-    assert long_starts == {"اٰ": 177, "ا۟": 14}
+    # The two started jaa_aal words, `ا۟لَ`, and `ا۟لِهَةٗ` and `ا۟يَةٗ` carry the
+    # restored long qata.
+    assert long_starts == {"اٰ": 177, "ا۟": 16}

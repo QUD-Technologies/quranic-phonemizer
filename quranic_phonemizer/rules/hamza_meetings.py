@@ -128,11 +128,6 @@ class HamzaMeetings:
             actions = (
                 Realize(at, Aspect.CONSONANT, Consonant(CanonLetter.HAMZA, eased=True)),
             )
-            following = near.after(at)
-            if row.exception == "fused_badal" and following is not None:
-                # The written waw is the badal long's carrier, not a
-                # consonant after the eased onset.
-                actions += (Silence(following.id, Aspect.CONSONANT),)
             return Verdict(
                 Occurrence(mint(Rule.TASHIL, at), Rule.TASHIL, (at,), boundary=boundary),
                 actions,
@@ -143,14 +138,11 @@ class HamzaMeetings:
                 if row.exception == "aimma" or row.first is Quality.I
                 else CanonLetter.WAW
             )
-            actions = [
-                Realize(at, Aspect.CONSONANT, Consonant(letter)),
-            ]
-            if slot.nucleus.sounds_long:
-                actions.append(Relength(at, Length.SHORT))
+            # A lexical long after the replaced qata stays long.
+            actions = (Realize(at, Aspect.CONSONANT, Consonant(letter)),)
             return Verdict(
                 Occurrence(mint(Rule.IBDAL_HAMZA, at), Rule.IBDAL_HAMZA, (at,), boundary=boundary),
-                tuple(actions),
+                actions,
             )
         previous = near.before(at)
         if previous is None:
@@ -160,9 +152,6 @@ class HamzaMeetings:
             Silence(at, Aspect.CONSONANT),
             Relength(at, Length.LONG),
         )
-        following = near.after(at)
-        if row.exception == "fused_badal" and following is not None:
-            actions += (Silence(following.id, Aspect.CONSONANT),)
         return Verdict(
             Occurrence(mint(Rule.IBDAL_HAMZA, at), Rule.IBDAL_HAMZA, (at,), boundary=boundary),
             actions,

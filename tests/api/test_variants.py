@@ -292,7 +292,7 @@ def test_warsh_hamza_and_boundary_rows_resolve_their_registers():
     counts = {
         "tamanna_noon": 1, "istifham_article": 6, "noon_wasl": 1,
         "maliyah_halak": 1, "kitabiyah_inni": 1,
-        "hamza_dhat_fath": 20, "hamza_muttafiq": 36, "hamza_damm_kasr": 23,
+        "hamza_dhat_fath": 20, "hamza_muttafiq": 43, "hamza_damm_kasr": 28,
         "jaa_aal": 2, "hamza_kasr_yaa": 2, "hamza_aimma": 5,
         "hamza_arayta": 34, "ha_antum": 4, "allai_waqf": 4,
     }
