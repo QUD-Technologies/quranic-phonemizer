@@ -32,6 +32,40 @@ supplies:
   - {slot: "18:53:1#2", skeleton: "ورء", fact: VOWEL_LENGTH,
      value: {kind: Long, quality: A}, citation: "Hafs; wa-ra'aa"}
 
+  # يُحْىِ before a sakin. The script drops the second yaa, which a join
+  # shortens anyway and a stop sounds.
+  - {slot: "2:73:5#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "2:260:7#2", skeleton: "تحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "3:49:27#3", skeleton: "وءحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "22:6:7#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "30:19:9#3", skeleton: "ويحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "30:50:7#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "30:50:13#3", skeleton: "لمحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "36:12:3#2", skeleton: "نحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "36:78:8#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "41:39:16#3", skeleton: "لمحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "42:9:10#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "57:17:4#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+
+  # The imperative lam that `ثُمَّ` makes sakin takes its kasra back when the
+  # word is started on.
+  - {slot: "22:15:16#0", skeleton: "ليقطع", fact: VOWEL_LENGTH,
+     value: {kind: StartedShort, quality: I}, citation: "Hafs; li-yaqta' started on"}
+  - {slot: "22:29:2#0", skeleton: "ليقض", fact: VOWEL_LENGTH,
+     value: {kind: StartedShort, quality: I}, citation: "Hafs; li-yaqdu started on"}
+
   # 18:38 `لَّـٰكِنَّا۠` — a pausal long that its own vocalised skeleton cannot
   # distinguish from `لَٰكِنَّ`. One site, so a rule would be inventing a class.
   #

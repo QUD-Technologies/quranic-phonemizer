@@ -47,7 +47,7 @@ inventory and sequence projector are the script-specific input.
 
 [`quranic_phonemizer/model/canon.py`](../quranic_phonemizer/model/canon.py)
 defines the `Score`. It is a sequence of `ScoreWord`s containing `Slot`s. A
-slot has a canonical letter, an onset, a joined/stopped nucleus, an origin,
+slot has a canonical letter, an onset, a joined/stopped/started nucleus, an origin,
 and canonical annotations. The score also carries the riwayah, variant
 selection, and a digest over all canonical word and slot fields.
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from ...model.canon import HAMZA_WASL_START
 from ...model.performance import Vowel
 from ...orthography.write import Pen
 from ..attributions import Recoloured
@@ -270,6 +271,32 @@ def keep_waqf_drop_on_silenced_cells(
     )) for word in words)
 
 
+def keep_wasl_start_on_inserted_hamza(
+    words: tuple[CellWord, ...], facts: AnalysisFacts
+) -> tuple[CellWord, ...]:
+    """The start rule labels the hamza drawn for it, not the lam after it."""
+    out = []
+    for word in words:
+        hamza = word.columns[0]
+        if hamza.status is not CellStatus.INSERTED or hamza.role is not CellRole.LETTER:
+            out.append(word)
+            continue
+        starts = tuple(
+            occurrence
+            for column in word.columns
+            for occurrence in column.rule_occurrence_ids
+            if facts.occurrences[occurrence.value].rule in HAMZA_WASL_START
+        )
+        out.append(replace(word, columns=tuple(
+            replace(column, rule_occurrence_ids=(
+                *(starts if column is hamza else ()),
+                *(o for o in column.rule_occurrence_ids if o not in starts),
+            ))
+            for column in word.columns
+        )))
+    return tuple(out)
+
+
 def keep_ibdal_off_harakas(
     words: tuple[CellWord, ...], facts: AnalysisFacts, pen: Pen | None
 ) -> tuple[CellWord, ...]:
@@ -414,5 +441,6 @@ def keep_carrier_identity_off_harakas(
 __all__ = [
     "assign_native_iqlab_meem", "is_carrier_identity_rule", "keep_carrier_identity_off_harakas",
     "keep_ibdal_off_harakas", "keep_madd_rules_on_carriers", "keep_pausal_alif_on_carriers",
-    "keep_taqlil_on_carriers", "keep_waqf_drop_on_silenced_cells", "preserve_semantic_cells", "separate_tanween_vowel_colours",
+    "keep_taqlil_on_carriers", "keep_waqf_drop_on_silenced_cells", "keep_wasl_start_on_inserted_hamza",
+    "preserve_semantic_cells", "separate_tanween_vowel_colours",
 ]

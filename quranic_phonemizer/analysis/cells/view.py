@@ -49,6 +49,7 @@ from .projection_semantics import (
     keep_madd_rules_on_carriers,
     keep_taqlil_on_carriers,
     keep_waqf_drop_on_silenced_cells,
+    keep_wasl_start_on_inserted_hamza,
     separate_tanween_vowel_colours,
 )
 from .projection_weight import (
@@ -353,6 +354,7 @@ def build_cell_view(
     words = separate_tanween_vowel_colours(words, facts)
     words = keep_madd_rules_on_carriers(words, facts)
     words = keep_waqf_drop_on_silenced_cells(words, facts)
+    words = keep_wasl_start_on_inserted_hamza(words, facts)
     words = keep_ibdal_off_harakas(words, facts, pen)
     words = keep_taqlil_on_carriers(words, facts)
     words = keep_carrier_identity_off_harakas(words, facts)

@@ -32,8 +32,8 @@ start-quality register is:
 | Start quality | Count | Predicate |
 | --- | ---: | --- |
 | A | 11,982 | Definite article. |
-| I | 1,097 | Conventional noun, or verb without an original U trigger. |
-| U | 401 | Verb whose relevant stem vowel is originally U. |
+| I | 1,174 | Conventional noun, or verb without an original U trigger. |
+| U | 324 | Verb whose relevant stem vowel is originally U. |
 
 The conventional-noun lexicon is the Quranic subset of `اسم`, `ابن`, `ابنة`,
 `امرؤ`, `امرأة`, `اثنان`, `اثنتان`, and the attested inflections and clitic

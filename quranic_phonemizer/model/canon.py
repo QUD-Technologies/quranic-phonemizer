@@ -190,6 +190,9 @@ class Nucleus:
 
     joined: VowelState
     stopped: VowelState
+    started: VowelState | None = None
+    """What a word-initial sakin opens on, since no reading starts on one:
+    the lam of `لْيَقْطَعْ`. None where a start changes nothing."""
 
     @property
     def quality(self) -> Quality | None:
@@ -246,6 +249,13 @@ class Nucleus:
     @classmethod
     def silent(cls) -> Nucleus:
         return cls(_ABSENT_STATE, _ABSENT_STATE)
+
+    @classmethod
+    def started_short(cls, quality: Quality) -> Nucleus:
+        """Silent until the word is started on."""
+        return cls(
+            _ABSENT_STATE, _ABSENT_STATE, VowelState(VowelForm.SHORT, quality)
+        )
 
     @classmethod
     def short(cls, quality: Quality) -> Nucleus:

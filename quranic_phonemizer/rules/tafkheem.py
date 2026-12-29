@@ -36,6 +36,9 @@ class Weight:
     always_heavy: frozenset[CanonLetter] = frozenset()
     raa: SitedKhilaf = field(default_factory=SitedKhilaf)
     raa_enabled: bool = True
+    hears_repairs: bool = False
+    """Whether the divine lam also follows a vowel a junction gave a sakin
+    letter, as the opening's meem does in `الٓمٓ ٱللَّهُ`."""
 
     def is_heavy(self, near, slot, plan, boundaries) -> bool:
         if slot.letter in self.always_heavy:
@@ -43,7 +46,7 @@ class Weight:
         if slot.letter is L.RA and self.raa_enabled:
             return self._raa(near, slot, plan, boundaries)
         if slot.letter is L.LAM:
-            return _is_divine_lam(near, slot, plan)
+            return _is_divine_lam(near, slot, plan, self.hears_repairs)
         return False
 
     def _raa(self, near, slot, plan, boundaries) -> bool:
@@ -151,7 +154,9 @@ def _silenced(plan, slot) -> bool:
     return plan.merged_away(slot.id, Aspect.VOWEL)
 
 
-def _is_divine_lam(near: Neighbourhood, slot, plan) -> bool:
+def _is_divine_lam(
+    near: Neighbourhood, slot, plan, hears_repairs: bool
+) -> bool:
     """The lam of `ٱللَّه`: heavy after a fatha or damma, light after a kasra.
 
     Which lam it is was decided once at build time; this reads the tag rather
@@ -159,9 +164,17 @@ def _is_divine_lam(near: Neighbourhood, slot, plan) -> bool:
     """
     if Annotation.DIVINE_NAME not in slot.annotations:
         return False
-    governing = _governing(near, slot, plan)
-    quality = None if governing is None else _quality(governing)
-    return quality in (Quality.A, Quality.U)
+    before = near.before(slot.id)
+    for _ in range(MAX_LOOKBACK):
+        if before is None:
+            return False
+        repaired = plan.realized_vowel(before.id) if hears_repairs else None
+        if repaired is not None:
+            return repaired.quality in (Quality.A, Quality.U)
+        if not (before.nucleus.is_silent or _silenced(plan, before)):
+            return _quality(before) in (Quality.A, Quality.U)
+        before = near.before(before.id)
+    return False
 
 
 def _governing(near: Neighbourhood, slot, plan):

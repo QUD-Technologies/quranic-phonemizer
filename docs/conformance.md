@@ -88,13 +88,12 @@ oracle's `-aa` is the nominative of a word standing in the genitive.
 
 `tests/conformance/test_warsh_registers.py` asserts the reviewed counts from
 `docs/warsh/research/v2/wasl-hamza.md` and `iltiqa.md`: the canonical start
-register (13,480 onsets, 11,982 A / 1,097 I / 401 U), the sixteen started
+register (13,480 onsets, 11,982 A / 1,174 I / 324 U), the sixteen started
 silent-qata forms, the 38-row damm connected-form register, and the generated tanwin
 repair family (44 sites, 40 I / 4 U). The runtime start quality is supplied
 by the source wasl mark; the register test reconciles every supplied mark
 against the canonical derivation, whose closed disagreements are the passive
-`اَ۟سْتُحِقَّ` delta, the temporary-damm `اتقوا` family, the passive
-`اَ۟تُّبِعُواْ`, and the Warsh-only wasl readings of `اتبع` and `اسر`.
+`اَ۟سْتُحِقَّ` delta and the Warsh-only wasl readings of `اتبع` and `اسر`.
 
 Known residue deferred to later verticals:
 

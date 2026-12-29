@@ -194,8 +194,20 @@ def _started_ibdal_carriers(facts, tok: Tokenization) -> dict[SlotId, int]:
     return out
 
 
+def _unwritten_wasl_hosts(facts, tok: Tokenization) -> dict[SlotId, int]:
+    """The article lam that stands for a hamzat wasl the script leaves out."""
+    return {
+        slot.id: tok.roles.letter[following.id]
+        for slot, following in zip(facts.slots, facts.slots[1:])
+        if slot.onset is Onset.WASL
+        and slot.id not in tok.roles.letter
+        and following.id in tok.roles.letter
+    }
+
+
 def _owners_and_presenters(facts, tok, insc, carriers):
     owner: dict[int, int] = {}
+    unwritten = _unwritten_wasl_hosts(facts, tok)
     presenters: dict[int, set[int]] = defaultdict(set)
     riders = _riders_by_base(tok)
     for edge in facts.hosts:
@@ -205,6 +217,8 @@ def _owners_and_presenters(facts, tok, insc, carriers):
                 facts, tok, insc, carriers, riders,
                 edge.slots[0], edge.aspect, edge.sound,
             )
+        if unit is None:
+            unit = unwritten.get(edge.slots[0])
         if unit is not None:
             owner[edge.sound] = unit
             if edge.aspect is Aspect.VOWEL:

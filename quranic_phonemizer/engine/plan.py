@@ -243,6 +243,14 @@ class Plan:
                 found = effect.sound
         return found
 
+    def realized_vowel(self, slot: SlotId) -> Vowel | None:
+        """The vowel an earlier phase realized on this slot, if any."""
+        found = None
+        for effect in self.effects_at(slot):
+            if isinstance(effect, Realize) and isinstance(effect.sound, Vowel):
+                found = effect.sound
+        return found
+
     def voweled(self, slot: SlotId) -> bool:
         """Has an earlier phase given this slot a vowel it did not have?
 

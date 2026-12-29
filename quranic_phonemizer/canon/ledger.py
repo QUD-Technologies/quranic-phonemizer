@@ -150,6 +150,7 @@ def _enum(enum: type, raw: object, *, where: str, what: str) -> object:
 _NUCLEUS_KINDS = {
     "silent": Nucleus.silent,
     "short": Nucleus.short,
+    "startedshort": Nucleus.started_short,
     "long": Nucleus.long,
     "silah": Nucleus.joined_only_long,
     "pausallong": Nucleus.pausal_long,
