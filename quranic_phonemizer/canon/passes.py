@@ -291,6 +291,38 @@ def _plural_meem(span) -> bool:
     )
 
 
+def restore_article_hamza(
+    reading: Reading, drafts, lexicon, scribe, selection
+) -> None:
+    """`لْـَٔيْكَةِ` writes the article without its prosthetic hamza.
+
+    A word opening on a quiescent lam before a hamza is that article, so the
+    hamza it is started on gets its slot, shown by the lam that is written.
+    """
+    del lexicon, selection
+    for span in word_spans(reading, drafts):
+        if len(span) < 2:
+            continue
+        lam, following = span[0], span[1]
+        if (
+            lam.letter is not CanonLetter.LAM
+            or not lam.nucleus.is_silent
+            or following.letter is not CanonLetter.HAMZA
+        ):
+            continue
+        hamza = _Draft(
+            letter=CanonLetter.HAMZA,
+            onset=Onset.WASL,
+            nucleus=Nucleus.short(Quality.A),
+            cluster=lam.cluster,
+            onset_declared=True,
+            nucleus_declared=True,
+        )
+        drafts.insert(drafts.index(lam), hamza)
+        if scribe is not None:
+            scribe.decoration(reading.clusters[lam.cluster].offset, hamza)
+
+
 def vocalised(span) -> str:
     """A skeleton that also spells its vowels.
 

@@ -106,6 +106,18 @@ CASES = (
     # Hafs: ٱمْشُوا۟
     # Warsh: اِ۪مْشُواْ
     wasl_case("temporary-damma", "38:6", 5, "ʔ i m ʃ u:", indopak_alif="ا[1]"),
+    # Hafs: ٱتَّقُوا۟
+    # Warsh: اِ۪تَّقُواْ
+    wasl_case(
+        "geminate-temporary-damma", "4:131", 17, "ʔ i tt a q u:",
+        indopak_alif="ا[1]",
+    ),
+    # Hafs: ٱتُّبِعُوا۟
+    # Warsh: اَ۟تُّبِعُواْ
+    wasl_case(
+        "geminate-passive", "2:166", 4, "ʔ u tt u b i ʕ u:",
+        indopak_alif="ا[1]",
+    ),
     # Hafs: ٱبْنَ
     # Warsh: اَ۪بْنَ
     wasl_case("ibn", "2:87", 11, "ʔ i b Q n"),

@@ -42,10 +42,8 @@ SAWAT = {
 #: The one reviewed lexical start delta: Warsh reads the passive استحق.
 USTUHIQQA = "5:107:12"
 
-#: Marked words whose start quality the mark writes against the canonical
-#: derivation: the temporary qaf damm of اتقوا never licenses a damm start,
-#: and the passive اتُّبِعُوا really starts on one.
-DERIVATION_DELTAS = {"اتقوا": ("I", "U"), "اتبعوا": ("U", "I")}
+#: `لْـَٔيْكَةِ` opens on the article in Hafs; Warsh reads `لَيْكَةَ`, which has none.
+HAFS_ONLY_WASL = {"26:176:3", "38:13:5"}
 
 #: Wasl-marked words with no canonical wasl onset: Warsh-only lexical wasl
 #: readings, and the eased istifham meetings the hamza vertical owns.
@@ -252,7 +250,7 @@ def test_the_canonical_start_register_counts():
     register = Counter()
     total = 0
     for ref, qualities in _canonical_wasl().items():
-        if ref not in covered:
+        if ref not in covered or ref in HAFS_ONLY_WASL:
             continue
         for quality in qualities:
             total += 1
@@ -262,7 +260,7 @@ def test_the_canonical_start_register_counts():
     register["U"] += 1
 
     assert total == 13480
-    assert register == Counter({"A": 11982, "I": 1097, "U": 401})
+    assert register == Counter({"A": 11982, "I": 1174, "U": 324})
 
 
 def test_every_supplied_mark_start_reconciles_with_the_derivation():
@@ -278,13 +276,8 @@ def test_every_supplied_mark_start_reconciles_with_the_derivation():
             continue
         disagreements[ref] = (_skeleton(text), mark, qualities[0])
 
-    for ref, (skeleton, mark, derivation) in disagreements.items():
-        if ref == USTUHIQQA:
-            assert (mark, derivation) == ("U", "I")
-            continue
-        assert skeleton in DERIVATION_DELTAS, (ref, skeleton, mark, derivation)
-        assert (mark, derivation) == DERIVATION_DELTAS[skeleton], (ref, mark)
-    assert USTUHIQQA in disagreements
+    assert set(disagreements) == {USTUHIQQA}
+    assert disagreements[USTUHIQQA][1:] == ("U", "I")
 
     for ref, mark in unmatched.items():
         if ref in WARSH_ONLY_WASL:

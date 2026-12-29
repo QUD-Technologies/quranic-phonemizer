@@ -529,6 +529,48 @@ def _split_tamanna_words(
     return tuple(out)
 
 
+def _split_unwritten_wasl(
+    words: tuple[CellWord, ...], facts: AnalysisFacts, pen: Pen
+) -> tuple[CellWord, ...]:
+    """Draw the started article hamza `لْـَٔيْكَةِ` leaves unwritten, taking its
+    two sounds off the lam that held them."""
+    next_id = next_column_id(words)
+    out = []
+    for word in words:
+        lam = word.columns[0]
+        values = [facts.sounds[sound.value].value for sound in lam.owned_sound_ids]
+        if not (
+            len(values) == 3
+            and values[0] == Consonant(CanonLetter.HAMZA)
+            and isinstance(values[1], Vowel)
+            and values[2] == Consonant(CanonLetter.LAM)
+        ):
+            out.append(word)
+            continue
+        onset, vowel, own = lam.owned_sound_ids
+        hamza = replace(
+            _inserted_column(
+                next_id, lam.source_unit_ids[0], CellSide.BEFORE, onset.value,
+                facts, pen,
+            ),
+            text=pen.seated_hamza(values[1].quality),
+        )
+        mark = _inserted_haraka(next_id + 1, hamza, vowel.value, facts, pen)
+        next_id += 2
+        lam = replace(lam, owned_sound_ids=(own,))
+        targets = {onset: hamza.id, vowel: mark.id}
+        out.append(replace(
+            word,
+            columns=(hamza, mark, lam, *word.columns[1:]),
+            sounds=tuple(
+                replace(sound, column_ids=(targets[sound.sound_id],))
+                if sound.sound_id in targets else sound
+                for sound in word.sounds
+            ),
+        ))
+    return tuple(out)
+
+
 def _transform_iwaja_idraj(
     words: tuple[CellWord, ...],
     facts: AnalysisFacts,
@@ -735,6 +777,7 @@ def transform_words(
     out = split_compact_tashil(
         words, facts, source, insc, pen, _inserted_haraka
     )
+    out = _split_unwritten_wasl(out, facts, pen)
     out = tuple(
         replace(
             word,

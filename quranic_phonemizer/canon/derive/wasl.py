@@ -180,7 +180,10 @@ def _helping_vowel(context: Context) -> Quality:
         return Quality.A
     if context.lexicon.takes_wasl_kasra(_skeleton(context)):
         return Quality.I
-    third = context.ahead(2)
+    # A geminate is two letters of the verb, so its own vowel is the third
+    # letter's: `ٱتَّقُوا۟` opens on a kasra and `ٱتُّبِعُوا۟` on a damma.
+    geminate = following is not None and following.has("shadda")
+    third = following if geminate else context.ahead(2)
     if third is not None and third.has("damma"):
         return Quality.U
     return Quality.I

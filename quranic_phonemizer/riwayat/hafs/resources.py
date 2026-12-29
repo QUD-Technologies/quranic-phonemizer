@@ -129,15 +129,17 @@ def muqattaat() -> Muqattaat:
 def lexeme_passes() -> tuple:
     """Hafs' verse-level passes, in order.
 
-    `canon` supplies the shared two; spelling the muqattaat needs the
-    opening and letter-name tables, so it is bound here instead.
+    `canon` supplies the shared ones and the article hamza Hafs reads in
+    `لْـَٔيْكَةِ`; spelling the muqattaat needs the opening and letter-name
+    tables, so it is bound here instead.
     """
     from ...canon.khilaf import apply_canonical_khilaf
-    from ...canon.passes import LEXEME_PASSES
+    from ...canon.passes import LEXEME_PASSES, restore_article_hamza
     from ...canon.spell import spell_muqattaat
 
     return (
         *LEXEME_PASSES,
+        restore_article_hamza,
         spell_muqattaat(muqattaat()),
         apply_canonical_khilaf(khilaf().canonical),
     )

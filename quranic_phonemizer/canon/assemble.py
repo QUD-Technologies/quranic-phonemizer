@@ -95,8 +95,11 @@ def _line(word: ScoreWord) -> str:
 
 
 def _nucleus(nucleus) -> str:
-    joined, stopped = nucleus.joined, nucleus.stopped
-    return (
+    joined, stopped, started = nucleus.joined, nucleus.stopped, nucleus.started
+    line = (
         f"{joined.form.value}{joined.quality.value if joined.quality else ''}"
         f">{stopped.form.value}{stopped.quality.value if stopped.quality else ''}"
     )
+    if started is None:
+        return line
+    return f"{line}<{started.form.value}{started.quality.value}"

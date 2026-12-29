@@ -134,7 +134,7 @@ def perform(
     return _materialise(plan, score, boundaries, selection)
 
 
-def _fill_plain(plan: Plan, score: Score) -> list[tuple]:
+def _fill_plain(plan: Plan, score: Score, opened: set[SlotId]) -> list[tuple]:
     """Every (slot, aspect) no verdict claimed, filled from the Score itself."""
     # Only effects that produce or remove a sound claim the slot; Recolour
     # and Relength modify an existing one and must not count as claiming it.
@@ -149,7 +149,9 @@ def _fill_plain(plan: Plan, score: Score) -> list[tuple]:
     filled = []
     for slot in score.slots():
         for aspect in Aspect:
-            if not has_content(slot, aspect) or (slot.id, aspect) in claimed:
+            if (slot.id, aspect) in claimed:
+                continue
+            if not has_content(slot, aspect) and slot.id not in opened:
                 continue
             filled.append((slot, aspect))
     return filled
@@ -267,12 +269,18 @@ def _fill(
         for word, score_word in enumerate(score.words)
         for slot in score_word.slots
     }
-    for slot, aspect in _fill_plain(plan, score):
-        state = (
-            slot.nucleus.stopped
-            if boundaries.stopped_on(words[slot.id])
-            else slot.nucleus.joined
-        )
+    opened = {
+        slot.id for slot in score.slots()
+        if slot.nucleus.started is not None
+        and boundaries.started_on(words[slot.id])
+    }
+    for slot, aspect in _fill_plain(plan, score, opened):
+        if slot.id in opened:
+            state = slot.nucleus.started
+        elif boundaries.stopped_on(words[slot.id]):
+            state = slot.nucleus.stopped
+        else:
+            state = slot.nucleus.joined
         sound_id = mint.sound()
         sounds.append(
             (sound_id, _plain_sound(slot, aspect, colours, state, lengths))
