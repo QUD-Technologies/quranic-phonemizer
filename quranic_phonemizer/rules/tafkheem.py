@@ -94,7 +94,10 @@ class Emphasis:
             effects.append(
                 Recolour(at, Aspect.CONSONANT, SoundFeature.EMPHATIC, True)
             )
-        if _quality(slot) is Quality.A and not _silenced(plan, slot):
+        word = near.word_of(at)
+        stopped = word is not None and boundaries.stopped_on(word)
+        vowel = slot.nucleus.stopped if stopped else slot.nucleus.joined
+        if vowel.quality is Quality.A and not _silenced(plan, slot):
             effects.append(
                 Recolour(at, Aspect.VOWEL, SoundFeature.EMPHATIC, True)
             )

@@ -235,6 +235,23 @@ def test_warsh_madd_at_a_stop_ignores_whether_the_next_word_was_requested(ref, s
     assert "madd_tabii" not in rules
 
 
+@pytest.mark.parametrize(("ref", "head", "joined", "stopped"), [
+    ("20:6-20:7", "20:6:7", "w a ʔ a x f a", "w a ʔ a x f ɛ:"),
+    ("20:22-20:23", "20:22:4", "l k u b Q rˤ a", "l k u b Q r ɛ:"),
+    ("79:16-79:17", "79:16:6", "tˤ u w a", "tˤ u w ɛ:"),
+    ("87:1-87:2", "87:1:4", "l a ʕ l a", "l a ʕ l ɛ:"),
+])
+def test_warsh_verse_head_is_inclined_only_when_its_alif_survives_the_join(
+    ref, head, joined, stopped,
+):
+    reader = Phonemizer(riwayah="warsh")
+    for stops, expected in (((), joined), ((head,), stopped)):
+        result = reader.analyse(ref, stop_refs=stops)
+        by_ref = dict(zip((word.ref for word in result.words), result.phonemes(by="word")))
+        assert " ".join(by_ref[head]) == expected
+        assert result.source().characters
+
+
 def test_warsh_requests_and_word_refs_use_its_source_coordinates():
     reader = Phonemizer(riwayah="warsh")
 

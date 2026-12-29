@@ -7,7 +7,14 @@ from pathlib import Path
 
 from ...canon.passes import word_spans, word_texts
 from ...model.address import KhilafId, Location
-from ...model.canon import CanonLetter, Nucleus, Quality, SlotOrigin, VowelState
+from ...model.canon import (
+    CanonLetter,
+    Nucleus,
+    Onset,
+    Quality,
+    SlotOrigin,
+    VowelState,
+)
 from ...model.inscription import SlotFact
 from ..khilaf import VariantSpan
 
@@ -306,7 +313,7 @@ def _collapse_final_yaa(drafts, span, scribe):
     return target
 
 
-def _supply_verse_head(drafts, span, location, verse_ends, scribe) -> None:
+def _supply_verse_head(drafts, span, following, location, verse_ends, scribe) -> None:
     if (
         location.surah not in VERSE_HEAD_SURAHS
         or location.word != verse_ends()[location.verse]
@@ -318,11 +325,17 @@ def _supply_verse_head(drafts, span, location, verse_ends, scribe) -> None:
     if any(draft.nucleus.quality in {Quality.TAQLIL, Quality.KUBRA} for draft in span):
         return
     target = _collapse_final_yaa(drafts, span, scribe)
-    if target is not None:
-        return
-    target = span[-1]
-    if target.nucleus.is_long and target.nucleus.quality is Quality.A:
+    if target is None:
+        target = span[-1]
+        if not (target.nucleus.is_long and target.nucleus.quality is Quality.A):
+            return
         target.nucleus = target.nucleus.with_quality(Quality.TAQLIL)
+    if following and following[0].onset is Onset.WASL:
+        # Joined to a wasl hamza the alif drops and leaves a plain fatha.
+        target.nucleus = Nucleus(
+            VowelState(target.nucleus.joined.form, Quality.A),
+            target.nucleus.stopped,
+        )
 
 
 def supply_inclination(definitions, verse_ends):
@@ -349,7 +362,10 @@ def supply_inclination(definitions, verse_ends):
             _supply_yaseen(span, location, choices)
             _supply_raa_before_sakin(span, location)
             _supply_fathatan_dhat_yaa(text, span, location, choices)
-            _supply_verse_head(drafts, span, location, verse_ends, scribe)
+            following = spans[word + 1] if word + 1 < len(spans) else ()
+            _supply_verse_head(
+                drafts, span, following, location, verse_ends, scribe,
+            )
 
     return supply
 
