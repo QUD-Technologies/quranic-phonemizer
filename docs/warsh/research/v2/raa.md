@@ -28,6 +28,16 @@ the same-word requirement, the one-sakin extension, the blockers, and the khaa
 exception
 ([source](https://www.islamweb.net/ar/library/content/245/30/)).
 
+The kasra of an attached preposition is not a trigger either, although it is
+written in the same word. `بِ` and `لِ` count as separate from the word they
+join, so an open or dammed raa after them stays heavy: `بِرَبِّهِمْ`,
+`وَلِرَسُولِهِۦ`, `أَلِرَبِّكَ`, `بِرُءُوسِكُمْ`, and, through the article,
+`لِلرَّحْمَٰنِ`. Siraj al-Qari gives `لِرَسُول` and `بِرَشِيد` as examples of the
+separate kasra ([source](https://shamela.ws/book/95577/119)), and Ibraz
+al-Maani gives the same reason
+([source](https://www.islamicbook.ws/qbook/alom/ibraz-almaani-003.html)).
+A baa or lam of the word itself still triggers tarqeeq, as in `بِكْرٌ`.
+
 For a sakin raa, apply the ordinary shared raa law after boundary resolution:
 
 - an original preceding kasra makes it light unless a following same-word
@@ -71,7 +81,7 @@ lists of Unicode spellings:
 | Owner | Target | Selected-corpus acceptance count |
 | --- | --- | ---: |
 | `raa_fathatan` | Otherwise eligible raa carrying fathatan | 259 |
-| `raa_damma` | Otherwise eligible raa carrying damma or dammatan | 851 |
+| `raa_damma` | Otherwise eligible raa carrying damma or dammatan | 836 |
 
 The five-word register and `raa_sihra` are excluded from `raa_fathatan`. Named
 lexical and pausal owners are excluded from both. At a word-final dammed raa,
@@ -282,8 +292,10 @@ canonical facts and authored registers, never from the source's visual marks.
 
 - Store structural predicates separately from finite authored registers.
 - Store source and canonical coordinates separately for every finite fixture.
-- Assert the 259 and 851 systematic counts after excluding every named owner.
+- Assert the 259 and 836 systematic counts after excluding every named owner.
 - Assert every finite subtotal and reject duplicate ownership of one raa.
+- Test an attached `بِ` or `لِ` alone, after waw, after the interrogative
+  hamza, and before the article.
 - Test both weight outcomes at the sound and source-character projections.
 - Test dependent short A, carrier A, and `madd_iwad` A recoloring in both
   directions, and retain any independently emphatic neighboring vowel. In the

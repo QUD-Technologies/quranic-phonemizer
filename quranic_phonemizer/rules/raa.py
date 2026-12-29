@@ -278,8 +278,8 @@ def _moving_trigger(near, slot, always_heavy) -> bool:
 def _is_preposition(near, slot, word) -> bool:
     """The attached `بِ` or `لِ`: its kasra is not part of the word it joins.
 
-    Only a waw, a faa or the interrogative hamza can stand before it. No Warsh
-    word has a root baa or lam with a kasra there, directly before a raa.
+    Only a waw, a faa or the interrogative hamza can stand before it. `وَبِيرٖ` and
+    `اِ۬لِارْبَةِ` also match, but the weight of their raa never asks for this trigger.
     """
     if slot.letter not in {L.BA, L.LAM} or slot.nucleus.quality is not Quality.I:
         return False
