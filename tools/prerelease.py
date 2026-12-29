@@ -71,7 +71,11 @@ def _verses(riwayah: str) -> list[str]:
     from quranic_phonemizer.api import recitation
     from quranic_phonemizer.model.address import Riwayah
 
-    info = recitation(Riwayah(riwayah)).corpus.surah_info
+    corpus = recitation(Riwayah(riwayah)).corpus
+    # An aligned corpus is addressed by its own verse numbering.
+    if hasattr(corpus, "source_by_verse"):
+        return [f"{verse.surah}:{verse.ayah}" for verse in sorted(corpus.source_by_verse)]
+    info = corpus.surah_info
     return [
         f"{surah}:{ayah}"
         for surah in sorted(int(key) for key in info)
