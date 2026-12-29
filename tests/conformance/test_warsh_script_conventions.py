@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import pytest
 
+from quranic_phonemizer import Phonemizer
 from quranic_phonemizer.api import alphabet, recitation
 from quranic_phonemizer.model.address import Riwayah, Script, VerseRef
 from quranic_phonemizer.model.canon import CanonLetter, Quality
@@ -106,3 +107,18 @@ def test_part_of_a_verse_does_not_end_on_a_verse_head():
     words = package.words(verse)[:2]
     built = package.build(package.read(Script.UTHMANI, verse, words))
     assert built.score.words[-1].slots[-1].nucleus.quality is not Quality.TAQLIL
+
+
+@pytest.mark.parametrize("ref", (
+    "2:73:5", "2:260:7", "3:49:27", "22:6:7", "30:19:9", "30:50:7",
+    "30:50:13", "36:12:3", "36:78:8", "41:39:16", "42:9:10", "57:17:4",
+))
+def test_the_second_yaa_of_yuhyi_sounds_only_at_a_stop(ref):
+    word = int(ref.rsplit(":", 1)[1])
+    assert _read(ref, ibtidaa=word, waqf=word)[0].endswith("ħji:")
+    assert _read(ref)[0].endswith("ħji")
+
+
+def test_the_divine_lam_is_heavy_after_the_openings_fatha():
+    result = Phonemizer(riwayah="warsh").analyse("3:1:1-3:1:3")
+    assert result.phonemes(by="word")[1] == ("lˤlˤ", "aˤ:", "h", "u")

@@ -48,9 +48,7 @@ def _build() -> RuleSet:
     tables = rule_tables()
     choices = khilaf()
     madd_tasheel = choices.definition(KhilafId.ISTIFHAM_ARTICLE)
-    weight = Weight(
-        always_heavy=tables.always_heavy, raa=choices.raa, hears_repairs=True
-    )
+    weight = Weight(always_heavy=tables.always_heavy, raa=choices.raa)
     article = ArticleShape(
         prefixes=tables.proclitics,
         is_form_eight_lam=lexicon().is_form_eight_lam,

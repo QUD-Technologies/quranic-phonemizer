@@ -25,3 +25,30 @@ supplies:
   # is already transformed; this names the latent qata responsibility.
   - {slot: "28:34:9#1", skeleton: "ردن", fact: TAJWEED_MARK, value: NAQL,
      citation: "Warsh via al-Azraq; Al-Wafi on the fixed naql of رِدْءًا"}
+
+  # يُحْيِ before a sakin. The script drops the second yaa, which a join
+  # shortens anyway and a stop sounds.
+  - {slot: "2:73:5#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "2:260:7#2", skeleton: "تحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "3:49:27#3", skeleton: "وءحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "22:6:7#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "30:19:9#3", skeleton: "ويحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "30:50:7#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "30:50:13#3", skeleton: "لمحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "36:12:3#2", skeleton: "نحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "36:78:8#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "41:39:16#3", skeleton: "لمحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "42:9:10#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
+  - {slot: "57:17:4#2", skeleton: "يحي", fact: VOWEL_LENGTH,
+     value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
