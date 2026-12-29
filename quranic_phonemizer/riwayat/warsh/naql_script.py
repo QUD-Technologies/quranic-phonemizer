@@ -55,6 +55,9 @@ _LONG_BASES = frozenset(
 #: before the latent `اِنَّ` opening the next verse.
 _VERSE_FINAL_HOSTS = {"وَانْحَرِ": Quality.I}
 
+#: The one naql between two words the script writes as one token.
+_JOINED_AW_AMINA = "أَوَاَمِنَ"
+
 
 def latent_qata_quality(text: str) -> Quality | None:
     """The transferred vowel a word-initial latent qata spells, or None."""
@@ -145,6 +148,24 @@ def project_verse_final_host(text: str, entries: list) -> None:
     quality = _VERSE_FINAL_HOSTS.get(text)
     if quality is not None:
         demote_moved_haraka(text, entries, quality)
+
+
+def project_joined_aw(text: str, entries: list) -> None:
+    """`aw amina` written as one word: the waw holds the moved fatha, and the
+    alif and its fatha are only the deleted qata's rasm."""
+    if text != _JOINED_AW_AMINA:
+        return
+    entries[4] = MarkEntry(
+        role="naql_qata_rasm",
+        cls=GraphemeClass.ANNOTATION,
+        fact=SlotFact.TAJWEED_MARK,
+        value=Annotation.NAQL,
+    )
+    entries[5] = MarkEntry(
+        role="naql_qata_rasm",
+        cls=GraphemeClass.ANNOTATION,
+        decorates="host",
+    )
 
 
 def _skeleton(text: str) -> str:
@@ -239,6 +260,7 @@ __all__ = [
     "latent_qata_badal_quality",
     "latent_qata_quality",
     "project_article_naql",
+    "project_joined_aw",
     "project_latent_qata",
     "project_verse_final_host",
 ]

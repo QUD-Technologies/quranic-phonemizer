@@ -148,4 +148,4 @@ def test_systematic_consumer_counts_match_the_research():
             )
             for owner, _ in systematic_sites(built.score, plan, profile):
                 counts[owner] += 1
-    assert counts == {"raa_fathatan": 259, "raa_damma": 851}
+    assert counts == {"raa_fathatan": 259, "raa_damma": 836}

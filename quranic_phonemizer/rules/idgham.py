@@ -12,6 +12,7 @@ from ..engine.plan import Classify, MergeInto, Phase, Plan, Realize, Verdict, mi
 from ..model.address import BoundaryPlan, SlotId
 from ..model.canon import CanonLetter, Rule, SlotOrigin
 from ..model.canon import CanonLetter as L
+from ..model.inscription import SilenceReason
 from ..model.performance import Aspect, Consonant, Occurrence
 from .lam_shamsiyyah import ArticleShape
 from .meem_sakinah import NASAL_LETTERS
@@ -64,6 +65,8 @@ class Idgham:
                 return None
         if self.article(near, at):
             return None  # lam shamsiyyah owns this slot
+        if plan.removed_by(at, Aspect.CONSONANT, SilenceReason.VARIANT):
+            return None  # a letter the chosen face drops merges into nothing
         following = near.after(at)
         if following is None:
             return None

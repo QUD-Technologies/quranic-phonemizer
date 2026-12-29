@@ -177,7 +177,7 @@ def supply_hamza_meetings(reading, drafts, lexicon, scribe, selection) -> None:
     spans = dict(zip(reading.words, word_spans(reading, drafts)))
     texts = word_texts(reading)
     for row in meeting_rows():
-        if row.canonical not in spans:
+        if row.separated or row.canonical not in spans:
             continue
         right = spans[row.canonical]
         if not right:
@@ -189,7 +189,7 @@ def supply_hamza_meetings(reading, drafts, lexicon, scribe, selection) -> None:
         second = _restore_right_qata(reading, texts, drafts, scribe, right, row)
         if second is None:
             continue
-        if row.exception in {"jaa_aal", "fused_badal"}:
+        if row.exception in {"jaa_aal", "long_badal"}:
             # The lexical badal long stands in every state: the restored
             # qata carries it rather than a short helping vowel.
             second.nucleus = Nucleus.long(row.second)
@@ -203,8 +203,6 @@ def supply_hamza_meetings(reading, drafts, lexicon, scribe, selection) -> None:
         first.letter = CanonLetter.HAMZA
         first.onset = Onset.PLAIN
         first.nucleus = Nucleus.short(row.first)
-        if row.exception == "fused_badal":
-            second.annotations |= {Annotation.BADAL}
 
 
 #: Selector owner tags realized through the meetings rule; `hamza_aimma`

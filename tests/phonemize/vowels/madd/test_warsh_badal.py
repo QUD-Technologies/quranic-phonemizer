@@ -188,6 +188,7 @@ MUGHAYYAR_BIN_NAQL_CASES = (
 
 MEETING_OWNED_INITIAL_SHAPES = frozenset({
     Location(2, 140, 14),
+    Location(20, 22, 10),
     Location(58, 13, 1),
 })
 

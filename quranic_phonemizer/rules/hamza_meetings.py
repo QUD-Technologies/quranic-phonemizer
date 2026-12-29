@@ -19,7 +19,7 @@ from ..engine.plan import (
     mint,
 )
 from ..model.address import BoundaryPlan, Location, SlotId
-from ..model.canon import Annotation, CanonLetter, Onset, Quality, Rule
+from ..model.canon import Annotation, CanonLetter, Onset, Quality, Rule, Slot
 from ..model.performance import Aspect, Consonant, Occurrence
 
 _BARE_ANTA = frozenset({Location(5, 116, 7), Location(21, 62, 2)})
@@ -128,11 +128,6 @@ class HamzaMeetings:
             actions = (
                 Realize(at, Aspect.CONSONANT, Consonant(CanonLetter.HAMZA, eased=True)),
             )
-            following = near.after(at)
-            if row.exception == "fused_badal" and following is not None:
-                # The written waw is the badal long's carrier, not a
-                # consonant after the eased onset.
-                actions += (Silence(following.id, Aspect.CONSONANT),)
             return Verdict(
                 Occurrence(mint(Rule.TASHIL, at), Rule.TASHIL, (at,), boundary=boundary),
                 actions,
@@ -143,14 +138,11 @@ class HamzaMeetings:
                 if row.exception == "aimma" or row.first is Quality.I
                 else CanonLetter.WAW
             )
-            actions = [
-                Realize(at, Aspect.CONSONANT, Consonant(letter)),
-            ]
-            if slot.nucleus.sounds_long:
-                actions.append(Relength(at, Length.SHORT))
+            # A lexical long after the replaced qata stays long.
+            actions = (Realize(at, Aspect.CONSONANT, Consonant(letter)),)
             return Verdict(
                 Occurrence(mint(Rule.IBDAL_HAMZA, at), Rule.IBDAL_HAMZA, (at,), boundary=boundary),
-                tuple(actions),
+                actions,
             )
         previous = near.before(at)
         if previous is None:
@@ -160,13 +152,22 @@ class HamzaMeetings:
             Silence(at, Aspect.CONSONANT),
             Relength(at, Length.LONG),
         )
-        following = near.after(at)
-        if row.exception == "fused_badal" and following is not None:
-            actions += (Silence(following.id, Aspect.CONSONANT),)
         return Verdict(
             Occurrence(mint(Rule.IBDAL_HAMZA, at), Rule.IBDAL_HAMZA, (at,), boundary=boundary),
             actions,
         )
+
+
+def _rests_on_sakin(near: Neighbourhood, following: Slot, boundaries: BoundaryPlan) -> bool:
+    """Stopped on `in`: its noon only borrows a vowel from the next word."""
+    word = near.word_of(following.id)
+    return (
+        word is not None
+        and following.letter is CanonLetter.NOON
+        and following.nucleus.is_short
+        and near.last_of_word(following.id)
+        and boundaries.stopped_on(word)
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -179,7 +180,6 @@ class HamzaMeetingMadd:
     emits: frozenset = frozenset({Rule.MADD_LAZIM, Rule.MADD_TABII})
 
     def look(self, near: Neighbourhood, plan: Plan, at: SlotId, boundaries: BoundaryPlan) -> Verdict | None:
-        del boundaries
         if not plan.hamza_meeting_length(at):
             return None
         slot = near.slot(at)
@@ -187,7 +187,9 @@ class HamzaMeetingMadd:
             return None
         following = near.after(at)
         lazim = following is not None and (
-            following.nucleus.is_silent or following.onset is Onset.GEMINATE
+            following.nucleus.is_silent
+            or following.onset is Onset.GEMINATE
+            or _rests_on_sakin(near, following, boundaries)
         )
         rule = Rule.MADD_LAZIM if lazim else Rule.MADD_TABII
         context = (following.id,) if following is not None else ()

@@ -468,7 +468,7 @@ def test_prefixed_relative_pronoun_restores_its_second_lam(ref):
 
 @pytest.mark.parametrize(
     "ref",
-    ((2, 24, 8), (6, 152, 6), (4, 15, 1), (16, 92, 3), (17, 9, 5)),
+    ((2, 24, 8), (6, 152, 6), (4, 15, 1), (12, 50, 16), (16, 92, 3), (17, 9, 5)),
 )
 def test_feminine_relative_pronoun_restores_its_geminate_lam(ref):
     entry, reading = _reading(ref)
@@ -484,7 +484,8 @@ def test_feminine_relative_pronoun_restores_its_geminate_lam(ref):
 
     assert "ّ" not in entry.text
     assert lam.onset is Onset.GEMINATE
-    assert lam.nucleus == Nucleus.short(Quality.A)
+    plural = ref in {(4, 15, 1), (12, 50, 16)}  # `allati`, drawn as the singular
+    assert lam.nucleus == (Nucleus.long if plural else Nucleus.short)(Quality.A)
     assert ta.onset is Onset.PLAIN
 
 

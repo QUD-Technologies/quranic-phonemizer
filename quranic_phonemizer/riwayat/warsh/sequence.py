@@ -232,6 +232,7 @@ def _project_orthographic_silence(text, entries) -> None:
     for pattern, relative in (
         ("أُوْ", 3),
         ("ا۟وْ", 3),
+        ("اوْلَٰٓئِ", 2),
         ("إِيْن", 3),
         ("إِيْه", 3),
         ("إِےْ", 3),
@@ -339,6 +340,7 @@ def _entries(inventory: Inventory, text: str) -> list:
     naql_script.project_latent_qata(text, entries)
     naql_script.project_article_naql(text, entries)
     naql_script.project_verse_final_host(text, entries)
+    naql_script.project_joined_aw(text, entries)
     _project_marked_fatha(text, entries, wasl=wasl)
     _project_fatha_carrier_yaa(text, entries)
     _project_sia_ishmam(text, entries)

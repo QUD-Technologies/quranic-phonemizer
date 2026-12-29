@@ -14,7 +14,10 @@ from .vocabulary import Context, Outcome, Sets, register
 _STEM = 3
 
 VOWEL_ROLES = frozenset({"fatha", "damma", "kasra"})
-QUIESCENT_BLOCKERS = frozenset(VOWEL_ROLES | {"fathatan", "dammatan", "kasratan"})
+#: The inclination dot is drawn in place of the fatha, so it is a vowel too.
+QUIESCENT_BLOCKERS = frozenset(
+    VOWEL_ROLES | {"fathatan", "dammatan", "kasratan", "inclination_witness"}
+)
 
 #: The letters the form-VIII infixed taa assimilates into. A geminate drawn
 #: from this set after a prosthetic hamza is `افتعل`; a geminate outside it is

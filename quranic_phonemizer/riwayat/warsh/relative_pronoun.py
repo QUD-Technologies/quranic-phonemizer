@@ -5,6 +5,7 @@ from __future__ import annotations
 import unicodedata
 
 from ...canon.passes import word_spans, word_texts
+from ...model.address import Location
 from ...model.canon import CanonLetter, Nucleus, Onset, Quality
 from ...model.inscription import SlotFact
 
@@ -36,6 +37,17 @@ _FORMS = {
     }),
 }
 _ALL_FORMS = frozenset().union(*_FORMS.values())
+
+
+#: The plural `allati`, drawn like the singular `allatii`: no shadda, no
+#: fatha, and no long a on the lam. Canonical refs, reviewed one by one.
+_PLURAL_SITES = frozenset(
+    Location(*site)
+    for site in (
+        (4, 15, 1), (4, 23, 13), (4, 23, 21), (4, 23, 26), (4, 34, 22),
+        (4, 127, 16), (12, 50, 16), (24, 60, 4), (33, 50, 7), (33, 50, 25),
+    )
+)
 
 
 def _skeleton(text: str) -> str:
@@ -71,7 +83,8 @@ def supply_relative_pronoun(reading, drafts, lexicon, scribe, selection) -> None
         )
         lam.onset = Onset.GEMINATE
         lam.onset_declared = True
-        lam.nucleus = Nucleus.short(Quality.A)
+        plural = reading.words[word] in _PLURAL_SITES
+        lam.nucleus = (Nucleus.long if plural else Nucleus.short)(Quality.A)
         lam.nucleus_declared = True
         offset = scribe.evidence_offsets(lam, SlotFact.LETTER)[0]
         scribe.evidence(offset, lam, SlotFact.ONSET)

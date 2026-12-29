@@ -83,6 +83,10 @@ def allah_long_a(
 RELENGTHENED_A = Nucleus.long(Quality.A)
 
 
+#: `wal-layl`, `bil-layl`, `wa-bil-layl`: the prefixes leave the same drawing.
+LAYL_PREFIXES = (CanonLetter.WAW, CanonLetter.BA)
+
+
 def unmarked_layl(
     letters: list[CanonLetter], nuclei: list, onsets: list
 ) -> list[int]:
@@ -93,13 +97,16 @@ def unmarked_layl(
         CanonLetter.YA,
         CanonLetter.LAM,
     )
+    head = len(letters) - len(shape)
     if (
-        tuple(letters) == shape
-        and onsets[0] is Onset.WASL
-        and nuclei[1].is_silent
-        and nuclei[2].is_silent
+        head >= 0
+        and tuple(letters[head:]) == shape
+        and all(letter in LAYL_PREFIXES for letter in letters[:head])
+        and onsets[head] is Onset.WASL
+        and nuclei[head + 1].is_silent
+        and nuclei[head + 2].is_silent
     ):
-        return [1]
+        return [head + 1]
     return []
 
 

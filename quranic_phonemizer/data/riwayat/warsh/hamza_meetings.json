@@ -542,6 +542,15 @@
       "exception": "triple"
     },
     {
+      "source": "43:18:8",
+      "canonical": "43:19:8",
+      "first": "A",
+      "second": "U",
+      "scope": "one_word",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
       "source": "4:43:28",
       "canonical": "4:43:28",
       "previous": "4:43:27",
@@ -848,6 +857,67 @@
       "separated": true
     },
     {
+      "source": "40:77:26",
+      "canonical": "40:78:26",
+      "previous": "40:78:25",
+      "first": "A",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null
+    },
+    {
+      "source": "47:19:10",
+      "canonical": "47:18:10",
+      "previous": "47:18:9",
+      "first": "A",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null
+    },
+    {
+      "source": "57:13:43",
+      "canonical": "57:14:16",
+      "previous": "57:14:15",
+      "first": "A",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null
+    },
+    {
+      "source": "63:11:7",
+      "canonical": "63:11:7",
+      "previous": "63:11:6",
+      "first": "A",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null
+    },
+    {
+      "source": "80:22:4",
+      "canonical": "80:22:4",
+      "previous": "80:22:3",
+      "first": "A",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null
+    },
+    {
+      "source": "87:5:3",
+      "canonical": "87:5:3",
+      "previous": "87:5:2",
+      "first": "A",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null,
+      "separated": true
+    },
+    {
       "source": "2:30:13",
       "canonical": "2:31:13",
       "previous": "2:31:12",
@@ -1124,6 +1194,26 @@
       "exception": null
     },
     {
+      "source": "33:50:34",
+      "canonical": "33:50:34",
+      "previous": "33:50:33",
+      "first": "I",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null
+    },
+    {
+      "source": "33:53:8",
+      "canonical": "33:53:8",
+      "previous": "33:53:7",
+      "first": "I",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "hamza_muttafiq",
+      "exception": null
+    },
+    {
       "source": "33:55:12",
       "canonical": "33:55:12",
       "previous": "33:55:11",
@@ -1225,7 +1315,7 @@
       "second": "U",
       "scope": "joined_words",
       "owner": "hamza_muttafiq",
-      "exception": "fused_badal"
+      "exception": null
     },
     {
       "source": "19:2:1",
@@ -1425,6 +1515,164 @@
       "separated": true
     },
     {
+      "source": "18:70:15",
+      "canonical": "18:71:15",
+      "previous": "18:71:14",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "18:98:10",
+      "canonical": "18:102:10",
+      "previous": "18:102:9",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
+      "source": "19:90:4",
+      "canonical": "19:89:4",
+      "previous": "19:89:3",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "21:45:9",
+      "canonical": "21:45:9",
+      "previous": "21:45:8",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
+      "source": "21:88:2",
+      "canonical": "21:89:2",
+      "previous": "21:89:1",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
+      "source": "26:69:4",
+      "canonical": "26:69:4",
+      "previous": "26:69:3",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
+      "source": "27:82:9",
+      "canonical": "27:80:9",
+      "previous": "27:80:8",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
+      "source": "30:51:9",
+      "canonical": "30:52:9",
+      "previous": "30:52:8",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
+      "source": "31:32:19",
+      "canonical": "31:33:19",
+      "previous": "31:33:18",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "32:27:6",
+      "canonical": "32:27:6",
+      "previous": "32:27:5",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null
+    },
+    {
+      "source": "43:14:6",
+      "canonical": "43:15:6",
+      "previous": "43:15:5",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "48:11:24",
+      "canonical": "48:11:24",
+      "previous": "48:11:23",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "49:14:24",
+      "canonical": "49:14:24",
+      "previous": "49:14:23",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "53:26:10",
+      "canonical": "53:26:10",
+      "previous": "53:26:9",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "58:10:11",
+      "canonical": "58:10:11",
+      "previous": "58:10:10",
+      "first": "A",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
       "source": "23:44:8",
       "canonical": "23:44:8",
       "previous": "23:44:7",
@@ -1433,6 +1681,28 @@
       "scope": "joined_words",
       "owner": "fixed_tashil",
       "exception": null
+    },
+    {
+      "source": "5:43:51",
+      "canonical": "5:41:51",
+      "previous": "5:41:50",
+      "first": "A",
+      "second": "U",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
+    },
+    {
+      "source": "58:17:10",
+      "canonical": "58:17:10",
+      "previous": "58:17:9",
+      "first": "A",
+      "second": "U",
+      "scope": "joined_words",
+      "owner": "fixed_tashil",
+      "exception": null,
+      "separated": true
     },
     {
       "source": "2:233:10",
@@ -1580,6 +1850,17 @@
       "separated": true
     },
     {
+      "source": "20:21:10",
+      "canonical": "20:22:10",
+      "previous": "20:22:9",
+      "first": "I",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "fixed_ibdal",
+      "exception": null,
+      "separated": true
+    },
+    {
       "source": "21:98:4",
       "canonical": "21:99:4",
       "previous": "21:99:3",
@@ -1587,7 +1868,7 @@
       "second": "A",
       "scope": "joined_words",
       "owner": "fixed_ibdal",
-      "exception": null
+      "exception": "long_badal"
     },
     {
       "source": "25:17:13",
@@ -1617,7 +1898,7 @@
       "second": "A",
       "scope": "joined_words",
       "owner": "fixed_ibdal",
-      "exception": null
+      "exception": "long_badal"
     },
     {
       "source": "28:71:18",
@@ -1839,6 +2120,26 @@
       "exception": null
     },
     {
+      "source": "33:6:2",
+      "canonical": "33:6:2",
+      "previous": "33:6:1",
+      "first": "U",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "fixed_ibdal",
+      "exception": null
+    },
+    {
+      "source": "33:50:37",
+      "canonical": "33:50:37",
+      "previous": "33:50:36",
+      "first": "U",
+      "second": "A",
+      "scope": "joined_words",
+      "owner": "fixed_ibdal",
+      "exception": null
+    },
+    {
       "source": "41:27:3",
       "canonical": "41:28:3",
       "previous": "41:28:2",
@@ -2030,6 +2331,26 @@
       "exception": null
     },
     {
+      "source": "33:45:3",
+      "canonical": "33:45:3",
+      "previous": "33:45:2",
+      "first": "U",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "hamza_damm_kasr",
+      "exception": null
+    },
+    {
+      "source": "33:50:3",
+      "canonical": "33:50:3",
+      "previous": "33:50:2",
+      "first": "U",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "hamza_damm_kasr",
+      "exception": null
+    },
+    {
       "source": "35:1:19",
       "canonical": "35:1:19",
       "previous": "35:1:18",
@@ -2093,6 +2414,36 @@
       "source": "42:48:20",
       "canonical": "42:51:20",
       "previous": "42:51:19",
+      "first": "U",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "hamza_damm_kasr",
+      "exception": null
+    },
+    {
+      "source": "60:12:3",
+      "canonical": "60:12:3",
+      "previous": "60:12:2",
+      "first": "U",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "hamza_damm_kasr",
+      "exception": null
+    },
+    {
+      "source": "65:1:3",
+      "canonical": "65:1:3",
+      "previous": "65:1:2",
+      "first": "U",
+      "second": "I",
+      "scope": "joined_words",
+      "owner": "hamza_damm_kasr",
+      "exception": null
+    },
+    {
+      "source": "66:3:4",
+      "canonical": "66:3:4",
+      "previous": "66:3:3",
       "first": "U",
       "second": "I",
       "scope": "joined_words",

@@ -74,6 +74,16 @@ def corpus(stop_edition: str | None = None) -> AlignedCorpus:
 
 
 @lru_cache(maxsize=None)
+def verse_ends() -> dict[VerseRef, int]:
+    """The last word of each canonical verse in the packaged corpus."""
+    ends: dict[VerseRef, int] = {}
+    for location in corpus().entries:
+        verse = location.verse
+        ends[verse] = max(ends.get(verse, 0), location.word)
+    return ends
+
+
+@lru_cache(maxsize=None)
 def _inventory(script: Script) -> Inventory:
     return load_inventory(
         DATA / "scripts" / f"{script.value}.yaml",
@@ -159,7 +169,7 @@ def lexeme_passes() -> tuple:
         supply_hamza_meetings,
         supply_joined_pausal,
         spell_muqattaat(muqattaat(), vocalized_compact=True),
-        supply_inclination(khilaf().variants),
+        supply_inclination(khilaf().variants, verse_ends),
         apply_canonical_khilaf(khilaf().canonical),
     )
 
@@ -177,4 +187,5 @@ __all__ = [
     "muqattaat",
     "rule_tables",
     "script_adapter",
+    "verse_ends",
 ]

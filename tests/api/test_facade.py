@@ -222,6 +222,36 @@ def test_rule_lookup_is_scoped_to_the_selected_riwayah():
         result.rule_definition(unavailable)
 
 
+@pytest.mark.parametrize(("ref", "stop"), [
+    ("24:33:32-24:33:33", None),
+    ("33:32:6-33:32:7", None),
+    ("33:50:33-33:50:34", None),
+    ("33:50:33-33:50:35", "33:50:34"),
+])
+def test_warsh_madd_at_a_stop_ignores_whether_the_next_word_was_requested(ref, stop):
+    result = Phonemizer(riwayah="warsh").analyse(ref, stop_refs=(stop,) if stop else ())
+    rules = {str(row.rule_id.value) for row in result.rule_occurrences}
+    assert "madd_lazim" in rules
+    assert "madd_tabii" not in rules
+
+
+@pytest.mark.parametrize(("ref", "head", "joined", "stopped"), [
+    ("20:6-20:7", "20:6:7", "w a ʔ a x f a", "w a ʔ a x f ɛ:"),
+    ("20:22-20:23", "20:22:4", "l k u b Q rˤ a", "l k u b Q r ɛ:"),
+    ("79:16-79:17", "79:16:6", "tˤ u w a", "tˤ u w ɛ:"),
+    ("87:1-87:2", "87:1:4", "l a ʕ l a", "l a ʕ l ɛ:"),
+])
+def test_warsh_verse_head_is_inclined_only_when_its_alif_survives_the_join(
+    ref, head, joined, stopped,
+):
+    reader = Phonemizer(riwayah="warsh")
+    for stops, expected in (((), joined), ((head,), stopped)):
+        result = reader.analyse(ref, stop_refs=stops)
+        by_ref = dict(zip((word.ref for word in result.words), result.phonemes(by="word")))
+        assert " ".join(by_ref[head]) == expected
+        assert result.source().characters
+
+
 def test_warsh_requests_and_word_refs_use_its_source_coordinates():
     reader = Phonemizer(riwayah="warsh")
 

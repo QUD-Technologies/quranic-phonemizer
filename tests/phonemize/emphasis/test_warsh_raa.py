@@ -92,6 +92,43 @@ MOVING_STRUCTURAL_CASES = (
         char_rules={"ر": R("tafkheem")},
         sound_rules={"rˤ": R("tafkheem")},
     ),
+    # Warsh: بِرَبِّهِمْ
+    Case(
+        id="kasra-of-attached-baa",
+        site=Site(warsh=("6:1", (13,))),
+        read=isolated(),
+        phonemes="b i rˤ aˤ bb i h i m",
+        char_rules={"ر": R("tafkheem")},
+        sound_rules={"rˤ": R("tafkheem"), "aˤ": R("tafkheem")},
+        extra_phonemes=("emphatic_fatha",),
+    ),
+    # Warsh: وَلِرَسُولِهِۦ
+    Case(
+        id="kasra-of-attached-lam-after-waw",
+        site=Site(warsh=("63:8", (12,))),
+        read=isolated(),
+        phonemes="w a l i rˤ aˤ s u: l i h",
+        char_rules={"ر": R("tafkheem")},
+        sound_rules={"rˤ": R("tafkheem")},
+    ),
+    # Warsh: لِلرَّحْمَٰنِ
+    Case(
+        id="kasra-of-attached-lam-before-article",
+        site=Site(warsh=("19:26", (13,))),
+        read=isolated(),
+        phonemes="l i rˤrˤ aˤ ħ m a: n",
+        char_rules={"ر": R("tafkheem")},
+        sound_rules={"rˤrˤ": R("tafkheem")},
+    ),
+    # Warsh: أَلِرَبِّكَ
+    Case(
+        id="kasra-of-attached-lam-after-hamza",
+        site=Site(warsh=("37:149", (2,))),
+        read=isolated(),
+        phonemes="ʔ a l i rˤ aˤ bb i k",
+        char_rules={"ر": R("tafkheem")},
+        sound_rules={"rˤ": R("tafkheem")},
+    ),
     # Warsh: رَبِّهِۦ
     Case(
         id="ordinary-open-heavy",

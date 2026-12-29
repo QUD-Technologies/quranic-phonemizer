@@ -285,17 +285,17 @@ VARIANT_CASES = (
         faces={
             "tashil": Expect(
                 read=explicit(ibtidaa=12, waqf=(12, 13)),
-                phonemes=("ʔ a ll ɛ: ʔ̞ i", "t a ðˤðˤ aˤ hh a rˤ u: n"),
+                phonemes=("ʔ a ll a: ʔ̞ i", "t a ðˤðˤ aˤ hh a rˤ u: n"),
                 sound_rules={
-                    "ɛ:": R("madd_muttasil", "taqlil"),
+                    "a:": R("madd_muttasil"),
                     "ʔ̞": R("tashil"),
                 },
             ),
             "ibdal_yaa": Expect(
                 read=explicit(ibtidaa=12, waqf=(12, 13)),
-                phonemes=("ʔ a ll ɛ: j", "t a ðˤðˤ aˤ hh a rˤ u: n"),
+                phonemes=("ʔ a ll a: j", "t a ðˤðˤ aˤ hh a rˤ u: n"),
                 sound_rules={
-                    "ɛ:": R("madd_lazim", "taqlil"),
+                    "a:": R("madd_lazim"),
                     "j": R("ibdal_hamza"),
                 },
             ),
@@ -303,7 +303,7 @@ VARIANT_CASES = (
         default="tashil",
         masked=Expect(
             read=explicit(ibtidaa=12, wasl=12, waqf=13),
-            phonemes=("ʔ a ll ɛ: ʔ̞ i", "t a ðˤðˤ aˤ hh a rˤ u: n"),
+            phonemes=("ʔ a ll a: ʔ̞ i", "t a ðˤðˤ aˤ hh a rˤ u: n"),
             sound_rules={"ʔ̞": R("tashil")},
             absent_sound_rules={"ʔ̞": R("ibdal_hamza")},
         ),

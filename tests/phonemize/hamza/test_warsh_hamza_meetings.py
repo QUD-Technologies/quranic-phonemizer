@@ -246,13 +246,26 @@ MUTTAFIQ_DEFAULT_CASES = (
     ),
     # Warsh: أَوْلِيَآءُۖ اوْلَٰٓئِكَ
     Case(
-        id="default-u-u-ibdal-fuses-carrier",
+        id="default-u-u-ibdal",
         site=Site(warsh=("46:32", (14, 15))),
         read=through(),
         phonemes=("ʔ a w l i j a: ʔ", "u: l a: ʔ i k"),
         char_rules={"ا[2]": R("ibdal_hamza")},
-        sound_rules={"u:": R("ibdal_hamza", "madd_badal")},
-        absent_sound_rules={"u:": R("madd_tabii", "madd_lazim")},
+        sound_rules={"u:": R("ibdal_hamza", "madd_tabii")},
+        absent_sound_rules={"u:": R("madd_badal", "madd_lazim")},
+    ),
+)
+
+
+STOPPED_IN_CASES = (
+    # Warsh: اَ۬لنِّسَآءِ انِ
+    Case(
+        id="stopped-in-before-a-wasl-start",
+        site=Site(warsh=("33:32", (6, 7))),
+        read=through(),
+        phonemes=("ʔ a ñ i s a: ʔ", "i: n"),
+        sound_rules={"i:": R("ibdal_hamza", "madd_lazim")},
+        absent_sound_rules={"i:": R("madd_tabii")},
     ),
 )
 
@@ -621,6 +634,11 @@ def test_aimma_default(run):
 
 @pytest.mark.parametrize("run", case_runs(MUTTAFIQ_DEFAULT_CASES))
 def test_muttafiq_default(run):
+    assert_case(run)
+
+
+@pytest.mark.parametrize("run", case_runs(STOPPED_IN_CASES))
+def test_stopped_in_keeps_madd_lazim(run):
     assert_case(run)
 
 
