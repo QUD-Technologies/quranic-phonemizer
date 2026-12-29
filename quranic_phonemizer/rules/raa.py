@@ -299,9 +299,10 @@ def _governing(near, slot, plan):
     for _ in range(3):
         if before is None:
             return None
-        if (
-            before.nucleus.joined.form is not VowelForm.ABSENT
-            and not plan.merged_away(before.id, Aspect.VOWEL)
+        # Naql leaves the hamza's vowel sounding right before the raa.
+        if before.nucleus.joined.form is not VowelForm.ABSENT and (
+            not plan.merged_away(before.id, Aspect.VOWEL)
+            or plan.removed_by(before.id, Aspect.VOWEL, Rule.NAQL)
         ):
             return before
         before = near.before(before.id)

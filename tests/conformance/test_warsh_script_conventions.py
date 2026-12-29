@@ -52,6 +52,12 @@ CASES = {
     "samaai-aayatan": ("26:4:6", 2, ("ʔassama:ʔi", "ja:jataŋ")),
     # the dot under the lam of allaai is the eased hamza; its yaa is silent
     "allaai": ("65:4:1", 2, ("walla:ʔi", "jaʔisna")),
+    # a long vowel before a hamza, left out of the text
+    "li-yasuuuu": ("17:7:12", 1, ("lijasu:ʔu:",)),
+    "khatiiatii": ("26:82:6", 1, ("xaˤtˤi:ʔati:",)),
+    "al-bariiah": ("98:7:9", 1, ("ʔalbari:ʔah",)),
+    # naql puts a fatha before the raa, whatever came before the hamza
+    "idh-arsalnaa": ("51:38:3", 2, ("ʔiða", "rˤsalna:hu")),
     # a silent waw without its silence mark
     "ulaaika": ("46:32:15", 1, ("ʔula:ʔika",)),
 }
