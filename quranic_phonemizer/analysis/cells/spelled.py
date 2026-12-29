@@ -57,13 +57,13 @@ def _rule_names(bundle: AnalysisBundle, occurrences) -> frozenset[str]:
 def _column(
     new_id: int, role: CellRole, text: str, tier: CellTier,
     slot, source_unit, *, owned=(), presented=(), attached=None,
-    status=CellStatus.PRESENT, rules=(),
+    status=CellStatus.PRESENT, rules=(), silence=None,
 ) -> CellColumn:
     return CellColumn(
         id=CellColumnId(new_id), role=role, text=text,
         source_character_ids=(), source_unit_ids=(), tier=tier,
         attached_to_column_id=attached, status=status,
-        rule_occurrence_ids=rules, silence=None, variant_id=None,
+        rule_occurrence_ids=rules, silence=silence, variant_id=None,
         variant_choice=None,
         owned_sound_ids=tuple(SoundId(sound) for sound in owned),
         presented_sound_ids=tuple(SoundId(sound) for sound in presented),
@@ -134,6 +134,15 @@ def _vowel_columns(
     ], next_id + 2
 
 
+def _silencer(facts: AnalysisFacts, slot) -> OccurrenceId | None:
+    """The rule that took a letter's sound away: naql out of an opening alif."""
+    return next((
+        OccurrenceId(edge.by) for edge in facts.silences
+        if edge.aspect is Aspect.CONSONANT
+        and slot.id in edge.slots and edge.by is not None
+    ), None)
+
+
 def _slot_columns(
     slot, source_unit, facts, bundle, pen, hosted, merged, inserted,
     next_id: int,
@@ -155,9 +164,12 @@ def _slot_columns(
         text += pen.role("sukun")
     if slot.letter.value == "ya" and "madd_lazim" in names:
         text += pen.role("madd")
+    silencer = None if base_sounds else _silencer(facts, slot)
     base = _column(
         next_id, CellRole.LETTER, text, CellTier.MAIN, slot, source_unit,
         owned=consonants, presented=presenters, rules=base_rules,
+        status=CellStatus.PRESENT if silencer is None else CellStatus.DROPPED,
+        silence=silencer,
     )
     next_id += 1
     out = [base]

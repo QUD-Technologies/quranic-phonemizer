@@ -174,7 +174,7 @@ profiles commonly correlate the two passages.
 
 | ID | Options and default | Scope and examples | Effect | Source |
 | --- | --- | --- | --- | --- |
-| `hamza_dhat_fath` | `ibdal`, `tashil`; default `ibdal` | Ordinary two-hamza forms inside one word when the second hamza is open, such as `ءَأَنذَرْتَهُمْ`; all states | Replaces the second hamza with alif, or eases it. Fixed exceptions below are excluded. | [Al-Nashr, two hamzas in one word](https://www.islamweb.net/ar/library/content/70/103/) |
+| `hamza_dhat_fath` | `ibdal`, `tashil`; default `ibdal` | Ordinary two-hamza forms inside one word when the second hamza is open, such as `ءَأَنذَرْتَهُمْ` and `ءَأَعْجَمِيٌّ`; all states | Replaces the second hamza with alif, or eases it. Fixed exceptions below are excluded. | [Al-Nashr, two hamzas in one word](https://www.islamweb.net/ar/library/content/70/103/) |
 | `hamza_muttafiq` | `ibdal`, `tashil`; default `ibdal` | Two qata hamzas across words with matching vowels, such as `جَاءَ أَحَدٌ`, `أَوْلِيَاءُ أُولَئِكَ`, and `ٱلنِّسَاءِ إِلَّا`; wasl only | Replaces or eases the second hamza. `jaa_aal` and `hamza_kasr_yaa` own their narrower sites. | [Al-Nashr, matching hamzas across words](https://www.islamweb.net/ar/library/content/70/107/) |
 | `hamza_damm_kasr` | `ibdal`, `tashil`; default `ibdal` | Two qata hamzas across words where the first is damm and the second is kasr, such as `يَا زَكَرِيَّاءُ إِنَّا`; wasl only | Replaces the second hamza with a kasra-bearing waw, or eases it toward yaa. | [Al-Wafi, differing-vowel hamzas](https://islamweb.net/ar/library/content/245/16/) |
 | `jaa_aal` | `ibdal`, `tashil`; default `tashil` | `جَاءَ آلُ لُوطٍ`, 15:61, and `جَاءَ آلُ فِرْعَوْنَ`, 54:41; wasl only | Applies the matching-hamza choice at the two sites whose project-selected default differs from the general default. | [Al-Nashr, the two-site subcase](https://www.islamweb.net/amp/ar/library/content/70/109/) |
@@ -326,9 +326,8 @@ The following distinctions are deliberately outside the variant API:
   [Al-Nashr](https://www.islamweb.net/ar/library/content/70/149/)
 - Taha is fixed imala kubra. [Al-Nashr, opening-letter
   inclination](https://www.islamweb.net/ar/library/content/70/169/)
-- The triple-hamza forms `أَءَالِهَتُنَا` and `أَءَامَنتُم`, and
-  `ءَأَعْجَمِيٌّ`, use fixed tashil and are excluded from
-  `hamza_dhat_fath`. [Al-Nashr, the fixed
+- The triple-hamza forms `أَءَالِهَتُنَا` and `أَءَامَنتُم` use fixed
+  tashil and are excluded from `hamza_dhat_fath`. [Al-Nashr, the fixed
   exceptions](https://www.islamweb.net/ar/library/content/70/103/)
 - Hafs `نَخْلُقكُّم` at 77:20 always uses complete qaf-to-kaf
   `idgham_mutaqaribayn` in the supported Shatibiyya and Tayyiba paths. The

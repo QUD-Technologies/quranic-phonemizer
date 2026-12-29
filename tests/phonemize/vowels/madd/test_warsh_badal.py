@@ -100,6 +100,26 @@ CASES = (
         sound_rules={"u:": R("madd_badal")},
         absent_sound_rules={"u:": R("madd_tabii")},
     ),
+    # Warsh: ءَابَآءِيَ
+    Case(
+        id="stopped-yaa-after-hamza",
+        site=Site(warsh=("12:38", (3,))),
+        read=isolated(),
+        phonemes="ʔ a: b a: ʔ i:",
+        char_rules={"ي": R("madd_badal")},
+        sound_rules={"i:": R("madd_badal")},
+        absent_sound_rules={"i:": R("madd_tabii")},
+    ),
+    # Warsh: اَ۪يتِ
+    Case(
+        id="started-ibdal-before-a-stop",
+        site=Site(warsh=("10:15", (11,))),
+        read=isolated(),
+        phonemes="ʔ i: t",
+        char_rules={"ي": R("ibdal_hamza", "madd_badal", "madd_arid_lissukun")},
+        sound_rules={"i:": R("ibdal_hamza", "madd_badal", "madd_arid_lissukun")},
+        absent_sound_rules={"i:": R("madd_tabii")},
+    ),
 )
 
 

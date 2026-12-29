@@ -188,7 +188,7 @@ def _tanween_and_haraka(before, after, merger):
         column for column in after.columns
         if column.role is CellRole.HARAKA
         and merger.sound_id in column.owned_sound_ids
-        and column.source_character_ids
+        and (column.source_character_ids or column.slot_ids)
     ), None)
     return tanween, haraka
 
@@ -212,6 +212,9 @@ def _compact_haraka(after, merger, occurrence, bundle, characters, next_id):
     )
     source_glyph = characters[haraka_id].text
     remaining = tuple(item for item in compact.source_character_ids if item != haraka_id)
+    owned = tuple(
+        sound for sound in compact.owned_sound_ids if sound != merger.sound_id
+    )
     changed = replace(
         compact,
         text=(
@@ -220,10 +223,10 @@ def _compact_haraka(after, merger, occurrence, bundle, characters, next_id):
             else "".join(characters[item].text for item in remaining)
         ),
         source_character_ids=remaining,
-        owned_sound_ids=tuple(
-            sound for sound in compact.owned_sound_ids if sound != merger.sound_id
-        ),
+        owned_sound_ids=owned,
     )
+    if not (owned or compact.presented_sound_ids):
+        changed = replace(changed, status=CellStatus.DROPPED, silence=occurrence)
     after = replace(after, columns=tuple(
         changed if column.id == compact.id else column for column in after.columns
     ))

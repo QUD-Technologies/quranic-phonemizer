@@ -61,6 +61,7 @@ def wasl_case(
     hamza: str = "ʔ",
     indopak_alif: str = "ا",
     warsh_alif: str | None = None,
+    warsh: str | None = None,
 ) -> Case:
     rule = {
         "a": "hamza_wasl_fatha",
@@ -71,7 +72,7 @@ def wasl_case(
         id=case_id,
         site=Site.shared(ref, (word,)),
         read=isolated(),
-        phonemes=phonemes,
+        phonemes=pick(hafs=phonemes, warsh=warsh or phonemes),
         char_rules=pick(
             hafs_uthmani={"ٱ": R(rule)},
             hafs_indopak={indopak_alif: R(rule)},
@@ -102,7 +103,9 @@ CASES = (
     wasl_case("verb-kasra", "20:24", 1, "ʔ i ð h a b Q"),
     # Hafs: ٱلْتَقَى
     # Warsh: اَ۪لْتَقَى
-    wasl_case("form-eight", "3:155", 6, "ʔ i l t a q aˤ:"),
+    wasl_case(
+        "form-eight", "3:155", 6, "ʔ i l t a q aˤ:", warsh="ʔ i l t a q ɛ:"
+    ),
     # Hafs: ٱمْشُوا۟
     # Warsh: اِ۪مْشُواْ
     wasl_case("temporary-damma", "38:6", 5, "ʔ i m ʃ u:", indopak_alif="ا[1]"),

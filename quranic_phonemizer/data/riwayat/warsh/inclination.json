@@ -69,6 +69,12 @@
    "requires": "all"
   },
   {
+   "canonical": "2:53:3",
+   "source": "2:52:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "2:54:3",
    "source": "2:53:3",
    "text": "مُوس۪ىٰ",
@@ -159,6 +165,18 @@
    "requires": "all"
   },
   {
+   "canonical": "2:87:3",
+   "source": "2:86:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "2:87:10",
+   "source": "2:86:10",
+   "text": "عِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "2:87:22",
    "source": "2:86:22",
    "text": "تَهْو۪ىٰٓ",
@@ -213,6 +231,12 @@
    "requires": "all"
   },
   {
+   "canonical": "2:120:12",
+   "source": "2:119:12",
+   "text": "هُدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "2:120:15",
    "source": "2:119:15",
    "text": "اَ۬لْهُد۪ىٰۖ",
@@ -261,6 +285,12 @@
    "requires": "all"
   },
   {
+   "canonical": "2:143:34",
+   "source": "2:142:34",
+   "text": "هَدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "2:144:9",
    "source": "2:143:9",
    "text": "تَرْض۪يٰهَاۖ",
@@ -285,6 +315,12 @@
    "requires": "all"
   },
   {
+   "canonical": "2:177:19",
+   "source": "2:176:19",
+   "text": "وَءَاتَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "2:177:24",
    "source": "2:176:24",
    "text": "اِ۬لْقُرْب۪ىٰ",
@@ -295,6 +331,18 @@
    "source": "2:176:25",
    "text": "وَالْيَتَٰم۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "2:177:34",
+   "source": "2:176:34",
+   "text": "وَءَاتَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "2:178:8",
+   "source": "2:177:8",
+   "text": "اِ۬لْقَتْلَىۖ",
+   "requires": "waqf"
   },
   {
    "canonical": "2:178:13",
@@ -411,6 +459,12 @@
    "requires": "all"
   },
   {
+   "canonical": "2:213:33",
+   "source": "2:211:33",
+   "text": "فَهَدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "2:214:23",
    "source": "2:212:23",
    "text": "مَت۪ىٰ",
@@ -517,6 +571,12 @@
    "source": "2:249:7",
    "text": "وَءَات۪يٰهُ",
    "requires": "all"
+  },
+  {
+   "canonical": "2:253:15",
+   "source": "2:251:15",
+   "text": "عِيسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "2:256:18",
@@ -705,6 +765,12 @@
    "requires": "all"
   },
   {
+   "canonical": "3:45:12",
+   "source": "3:45:12",
+   "text": "عِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "3:45:17",
    "source": "3:45:17",
    "text": "اِ۬لدُّنْي۪ا",
@@ -753,10 +819,22 @@
    "requires": "all"
   },
   {
+   "canonical": "3:68:2",
+   "source": "3:67:2",
+   "text": "أَوْلَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "3:73:9",
    "source": "3:72:9",
    "text": "اَ۬لْهُد۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "3:73:10",
+   "source": "3:72:10",
+   "text": "هُدَى",
+   "requires": "waqf"
   },
   {
    "canonical": "3:73:13",
@@ -879,6 +957,12 @@
    "requires": "all"
   },
   {
+   "canonical": "3:151:18",
+   "source": "3:151:18",
+   "text": "مَثْوَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "3:152:24",
    "source": "3:152:24",
    "text": "اُ۬لدُّنْي۪ا",
@@ -889,6 +973,12 @@
    "source": "3:154:9",
    "text": "يَغْش۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "3:155:6",
+   "source": "3:155:6",
+   "text": "اَ۪لْتَقَى",
+   "requires": "waqf"
   },
   {
    "canonical": "3:156:16",
@@ -913,6 +1003,12 @@
    "source": "3:165:8",
    "text": "أَنّ۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "3:166:4",
+   "source": "3:166:4",
+   "text": "اَ۪لْتَقَى",
+   "requires": "waqf"
   },
   {
    "canonical": "3:170:3",
@@ -1143,6 +1239,12 @@
    "requires": "all"
   },
   {
+   "canonical": "4:84:11",
+   "source": "4:83:11",
+   "text": "عَسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "4:94:13",
    "source": "4:93:13",
    "text": "اَلْق۪ىٰٓ",
@@ -1171,6 +1273,12 @@
    "source": "4:96:24",
    "text": "مَأْو۪يٰهُمْ",
    "requires": "all"
+  },
+  {
+   "canonical": "4:99:2",
+   "source": "4:98:2",
+   "text": "عَسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "4:102:46",
@@ -1233,6 +1341,12 @@
    "requires": "all"
   },
   {
+   "canonical": "4:127:14",
+   "source": "4:126:14",
+   "text": "يَتَٰمَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "4:127:30",
    "source": "4:126:30",
    "text": "لِلْيَتَٰم۪ىٰ",
@@ -1287,6 +1401,12 @@
    "requires": "all"
   },
   {
+   "canonical": "4:157:5",
+   "source": "4:156:5",
+   "text": "عِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "4:163:18",
    "source": "4:162:18",
    "text": "وَعِيس۪ىٰ",
@@ -1303,6 +1423,12 @@
    "source": "4:165:11",
    "text": "وَكَف۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "4:171:15",
+   "source": "4:170:15",
+   "text": "عِيسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "4:171:21",
@@ -1377,6 +1503,12 @@
    "requires": "all"
   },
   {
+   "canonical": "5:32:25",
+   "source": "5:34:25",
+   "text": "أَحْيَا",
+   "requires": "waqf"
+  },
+  {
    "canonical": "5:33:29",
    "source": "5:35:29",
    "text": "اِ۬لدُّنْي۪اۖ",
@@ -1392,6 +1524,12 @@
    "canonical": "5:44:5",
    "source": "5:46:5",
    "text": "هُدىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "5:46:4",
+   "source": "5:48:4",
+   "text": "بِعِيسَى",
    "requires": "waqf"
   },
   {
@@ -1419,6 +1557,12 @@
    "requires": "all"
   },
   {
+   "canonical": "5:52:13",
+   "source": "5:54:13",
+   "text": "فَعَسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "5:63:2",
    "source": "5:65:2",
    "text": "يَنْه۪يٰهُمُ",
@@ -1443,6 +1587,12 @@
    "requires": "all"
   },
   {
+   "canonical": "5:78:10",
+   "source": "5:80:10",
+   "text": "وَعِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "5:94:18",
    "source": "5:96:18",
    "text": "اِ۪عْتَد۪ىٰ",
@@ -1461,16 +1611,46 @@
    "requires": "all"
   },
   {
+   "canonical": "5:110:4",
+   "source": "5:112:4",
+   "text": "يَٰعِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "5:110:45",
    "source": "5:112:45",
    "text": "اُ۬لْمَوْت۪ىٰ",
    "requires": "all"
   },
   {
+   "canonical": "5:112:4",
+   "source": "5:114:4",
+   "text": "يَٰعِيسَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "5:114:2",
+   "source": "5:116:2",
+   "text": "عِيسَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "5:116:4",
+   "source": "5:118:4",
+   "text": "يَٰعِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "6:2:7",
    "source": "6:3:7",
    "text": "قَض۪ىٰٓ",
    "requires": "all"
+  },
+  {
+   "canonical": "6:2:10",
+   "source": "6:3:10",
+   "text": "مُّسَمّىً",
+   "requires": "waqf"
   },
   {
    "canonical": "6:29:6",
@@ -1569,6 +1749,18 @@
    "requires": "all"
   },
   {
+   "canonical": "6:71:28",
+   "source": "6:71:28",
+   "text": "اَ۬لْهُدَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "6:71:32",
+   "source": "6:71:32",
+   "text": "هُدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "6:71:35",
    "source": "6:71:35",
    "text": "اَ۬لْهُد۪ىٰ",
@@ -1597,6 +1789,18 @@
    "source": "6:86:3",
    "text": "وَعِيس۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "6:88:2",
+   "source": "6:89:2",
+   "text": "هُدَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "6:90:3",
+   "source": "6:91:3",
+   "text": "هَدَى",
+   "requires": "waqf"
   },
   {
    "canonical": "6:90:5",
@@ -1717,6 +1921,12 @@
    "source": "6:154:14",
    "text": "وَصّ۪يٰكُم",
    "requires": "all"
+  },
+  {
+   "canonical": "6:154:3",
+   "source": "6:155:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "6:154:12",
@@ -1989,10 +2199,22 @@
    "requires": "all"
   },
   {
+   "canonical": "7:134:6",
+   "source": "7:133:6",
+   "text": "يَٰمُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "7:137:15",
    "source": "7:136:15",
    "text": "اَ۬لْحُسْن۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "7:138:13",
+   "source": "7:138:13",
+   "text": "يَٰمُوسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "7:142:2",
@@ -2043,10 +2265,22 @@
    "requires": "all"
   },
   {
+   "canonical": "7:150:16",
+   "source": "7:150:16",
+   "text": "وَأَلْقَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "7:152:12",
    "source": "7:152:12",
    "text": "اِ۬لدُّنْي۪اۖ",
    "requires": "all"
+  },
+  {
+   "canonical": "7:154:4",
+   "source": "7:154:4",
+   "text": "مُّوسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "7:154:10",
@@ -2151,10 +2385,22 @@
    "requires": "all"
   },
   {
+   "canonical": "7:190:9",
+   "source": "7:190:9",
+   "text": "فَتَعَٰلَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "7:193:4",
    "source": "7:193:4",
    "text": "اَ۬لْهُد۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "7:196:8",
+   "source": "7:196:8",
+   "text": "يَتَوَلَّى",
+   "requires": "waqf"
   },
   {
    "canonical": "7:198:4",
@@ -2172,6 +2418,12 @@
    "canonical": "7:203:20",
    "source": "7:203:20",
    "text": "وَهُدىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "8:7:4",
+   "source": "8:7:4",
+   "text": "إِحْدَى",
    "requires": "waqf"
   },
   {
@@ -2223,6 +2475,12 @@
    "requires": "all"
   },
   {
+   "canonical": "8:41:27",
+   "source": "8:41:27",
+   "text": "اَ۪لْتَقَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "8:42:4",
    "source": "8:42:4",
    "text": "اِ۬لدُّنْي۪ا",
@@ -2239,6 +2497,12 @@
    "source": "8:43:6",
    "text": "وَيَحْي۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "8:50:4",
+   "source": "8:51:4",
+   "text": "يَتَوَفَّى",
+   "requires": "waqf"
   },
   {
    "canonical": "8:67:14",
@@ -2259,6 +2523,12 @@
    "requires": "all"
   },
   {
+   "canonical": "9:18:12",
+   "source": "9:18:12",
+   "text": "وَءَاتَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "9:18:18",
    "source": "9:18:18",
    "text": "فَعَس۪ىٰٓ",
@@ -2269,6 +2539,12 @@
    "source": "9:30:22",
    "text": "أَنّ۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "9:32:7",
+   "source": "9:32:7",
+   "text": "وَيَابَى",
+   "requires": "waqf"
   },
   {
    "canonical": "9:33:5",
@@ -2317,6 +2593,12 @@
    "source": "9:51:10",
    "text": "مَوْل۪يٰنَاۖ",
    "requires": "all"
+  },
+  {
+   "canonical": "9:52:6",
+   "source": "9:52:6",
+   "text": "إِحْدَى",
+   "requires": "waqf"
   },
   {
    "canonical": "9:54:17",
@@ -2401,6 +2683,12 @@
    "source": "9:97:11",
    "text": "يَرْض۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "9:102:9",
+   "source": "9:103:9",
+   "text": "عَسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "9:107:20",
@@ -2745,6 +3033,12 @@
    "requires": "all"
   },
   {
+   "canonical": "11:110:3",
+   "source": "11:110:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "12:5:5",
    "source": "12:5:5",
    "text": "رُءْي۪اكَ",
@@ -2809,6 +3103,12 @@
    "source": "12:69:5",
    "text": "ءَاو۪ىٰٓ",
    "requires": "all"
+  },
+  {
+   "canonical": "12:83:9",
+   "source": "12:83:9",
+   "text": "عَسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "12:84:1",
@@ -2913,6 +3213,18 @@
    "requires": "all"
   },
   {
+   "canonical": "13:22:18",
+   "source": "13:24:18",
+   "text": "عُقْبَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "13:24:6",
+   "source": "13:25:21",
+   "text": "عُقْبَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "13:26:9",
    "source": "13:27:9",
    "text": "اِ۬لدُّنْي۪اۖ",
@@ -2937,10 +3249,34 @@
    "requires": "all"
   },
   {
+   "canonical": "13:31:27",
+   "source": "13:32:27",
+   "text": "لَهَدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "13:34:5",
    "source": "13:35:5",
    "text": "اِ۬لدُّنْي۪اۖ",
    "requires": "all"
+  },
+  {
+   "canonical": "13:35:14",
+   "source": "13:36:14",
+   "text": "عُقْبَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "13:35:17",
+   "source": "13:36:17",
+   "text": "وَّعُقْبَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "13:42:17",
+   "source": "13:43:17",
+   "text": "عُقْبَى",
+   "requires": "waqf"
   },
   {
    "canonical": "13:43:7",
@@ -3081,6 +3417,12 @@
    "requires": "all"
   },
   {
+   "canonical": "16:26:6",
+   "source": "16:26:6",
+   "text": "فَأَتَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "16:26:16",
    "source": "16:26:16",
    "text": "وَأَت۪يٰهُمُ",
@@ -3099,6 +3441,12 @@
    "requires": "all"
   },
   {
+   "canonical": "16:29:7",
+   "source": "16:29:7",
+   "text": "مَثْوَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "16:30:13",
    "source": "16:30:13",
    "text": "اِ۬لدُّنْي۪ا",
@@ -3109,6 +3457,12 @@
    "source": "16:32:2",
    "text": "تَتَوَفّ۪يٰهُمُ",
    "requires": "all"
+  },
+  {
+   "canonical": "16:36:14",
+   "source": "16:36:14",
+   "text": "هَدَى",
+   "requires": "waqf"
   },
   {
    "canonical": "16:37:4",
@@ -3261,6 +3615,18 @@
    "requires": "all"
   },
   {
+   "canonical": "17:1:11",
+   "source": "17:1:11",
+   "text": "اِ۬لَاقْصَا",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "17:2:2",
+   "source": "17:2:2",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "17:2:5",
    "source": "17:2:5",
    "text": "هُدىٗ",
@@ -3369,6 +3735,12 @@
    "requires": "all"
   },
   {
+   "canonical": "17:60:10",
+   "source": "17:60:10",
+   "text": "اَ۬لرُّءْيَا",
+   "requires": "waqf"
+  },
+  {
    "canonical": "17:65:7",
    "source": "17:65:7",
    "text": "وَكَف۪ىٰ",
@@ -3441,6 +3813,12 @@
    "requires": "all"
   },
   {
+   "canonical": "17:99:20",
+   "source": "17:99:20",
+   "text": "فَأَبَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "17:101:3",
    "source": "17:101:3",
    "text": "مُوس۪ىٰ",
@@ -3463,6 +3841,12 @@
    "source": "17:109:12",
    "text": "اُ۬لْحُسْن۪ىٰۖ",
    "requires": "all"
+  },
+  {
+   "canonical": "18:10:2",
+   "source": "18:10:2",
+   "text": "اَوَى",
+   "requires": "waqf"
   },
   {
    "canonical": "18:12:6",
@@ -3651,6 +4035,12 @@
    "requires": "all"
   },
   {
+   "canonical": "19:34:2",
+   "source": "19:33:2",
+   "text": "عِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "19:35:10",
    "source": "19:34:10",
    "text": "قَض۪ىٰٓ",
@@ -3789,10 +4179,22 @@
    "requires": "all"
   },
   {
+   "canonical": "20:87:14",
+   "source": "20:86:14",
+   "text": "أَلْقَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "20:88:11",
    "source": "20:86:26",
    "text": "مُوس۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "20:114:1",
+   "source": "20:111:1",
+   "text": "فَتَعَٰلَى",
+   "requires": "waqf"
   },
   {
    "canonical": "20:114:11",
@@ -3841,6 +4243,12 @@
    "source": "20:129:12",
    "text": "اِ۬لدُّنْي۪ا",
    "requires": "all"
+  },
+  {
+   "canonical": "21:3:4",
+   "source": "21:3:4",
+   "text": "اُ۬لنَّجْوَى",
+   "requires": "waqf"
   },
   {
    "canonical": "21:7:6",
@@ -3999,6 +4407,12 @@
    "requires": "all"
   },
   {
+   "canonical": "22:32:8",
+   "source": "22:30:8",
+   "text": "تَقْوَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "22:33:6",
    "source": "22:31:6",
    "text": "مُّسَمّىٗ",
@@ -4023,10 +4437,28 @@
    "requires": "all"
   },
   {
+   "canonical": "22:46:16",
+   "source": "22:44:16",
+   "text": "تَعْمَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "22:46:19",
+   "source": "22:44:19",
+   "text": "تَعْمَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "22:52:11",
    "source": "22:50:11",
    "text": "تَمَنّ۪ىٰٓ",
    "requires": "all"
+  },
+  {
+   "canonical": "22:52:12",
+   "source": "22:50:12",
+   "text": "أَلْقَى",
+   "requires": "waqf"
   },
   {
    "canonical": "22:66:3",
@@ -4107,6 +4539,12 @@
    "requires": "all"
   },
   {
+   "canonical": "23:49:3",
+   "source": "23:50:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "23:66:4",
    "source": "23:67:4",
    "text": "تُتْل۪ىٰ",
@@ -4129,6 +4567,12 @@
    "source": "23:106:4",
    "text": "تُتْل۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "23:116:1",
+   "source": "23:117:1",
+   "text": "فَتَعَٰلَى",
+   "requires": "waqf"
   },
   {
    "canonical": "24:11:23",
@@ -4251,6 +4695,12 @@
    "requires": "all"
   },
   {
+   "canonical": "25:35:3",
+   "source": "25:35:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "25:43:5",
    "source": "25:43:5",
    "text": "هَو۪يٰهُ",
@@ -4329,6 +4779,12 @@
    "requires": "all"
   },
   {
+   "canonical": "26:61:2",
+   "source": "26:61:2",
+   "text": "تَرَٰٓءَا",
+   "requires": "waqf"
+  },
+  {
    "canonical": "26:61:6",
    "source": "26:61:6",
    "text": "مُوس۪ىٰٓ",
@@ -4347,6 +4803,12 @@
    "requires": "all"
   },
   {
+   "canonical": "26:89:3",
+   "source": "26:89:3",
+   "text": "اَتَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "26:207:2",
    "source": "26:207:2",
    "text": "أَغْن۪ىٰ",
@@ -4356,6 +4818,12 @@
    "canonical": "27:2:1",
    "source": "27:2:1",
    "text": "هُدىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "27:6:2",
+   "source": "27:6:2",
+   "text": "لَتُلَقَّى",
    "requires": "waqf"
   },
   {
@@ -4405,6 +4873,12 @@
    "source": "27:61:8",
    "text": "اَ۪صْطَف۪ىٰٓۖ",
    "requires": "all"
+  },
+  {
+   "canonical": "27:63:17",
+   "source": "27:65:17",
+   "text": "تَعَٰلَى",
+   "requires": "waqf"
   },
   {
    "canonical": "27:71:2",
@@ -4491,6 +4965,12 @@
    "requires": "all"
   },
   {
+   "canonical": "28:20:4",
+   "source": "28:19:4",
+   "text": "اَقْصَا",
+   "requires": "waqf"
+  },
+  {
    "canonical": "28:20:6",
    "source": "28:19:6",
    "text": "يَسْع۪ىٰۖ",
@@ -4533,10 +5013,22 @@
    "requires": "all"
   },
   {
+   "canonical": "28:27:6",
+   "source": "28:27:6",
+   "text": "إِحْدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "28:29:2",
    "source": "28:29:2",
    "text": "قَض۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "28:29:3",
+   "source": "28:29:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "28:30:2",
@@ -4599,6 +5091,12 @@
    "requires": "all"
   },
   {
+   "canonical": "28:43:3",
+   "source": "28:43:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "28:43:10",
    "source": "28:43:10",
    "text": "اَ۬لُاول۪ىٰ",
@@ -4608,6 +5106,12 @@
    "canonical": "28:43:13",
    "source": "28:43:13",
    "text": "وَهُدىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "28:44:8",
+   "source": "28:44:8",
+   "text": "مُوسَى",
    "requires": "waqf"
   },
   {
@@ -4737,6 +5241,12 @@
    "requires": "all"
   },
   {
+   "canonical": "28:84:11",
+   "source": "28:84:11",
+   "text": "يُجْزَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "28:85:14",
    "source": "28:85:14",
    "text": "بِالْهُد۪ىٰ",
@@ -4848,6 +5358,12 @@
    "canonical": "29:68:16",
    "source": "29:68:16",
    "text": "مَثْوىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "30:3:2",
+   "source": "30:1:5",
+   "text": "أَدْنَى",
    "requires": "waqf"
   },
   {
@@ -5019,6 +5535,12 @@
    "requires": "all"
   },
   {
+   "canonical": "32:23:3",
+   "source": "32:23:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "32:23:12",
    "source": "32:23:12",
    "text": "هُدىٗ",
@@ -5061,6 +5583,12 @@
    "requires": "all"
   },
   {
+   "canonical": "33:7:11",
+   "source": "33:7:11",
+   "text": "وَعِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "33:19:12",
    "source": "33:19:12",
    "text": "يُغْش۪ىٰ",
@@ -5071,6 +5599,12 @@
    "source": "33:23:11",
    "text": "قَض۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "33:25:9",
+   "source": "33:25:9",
+   "text": "وَكَفَى",
+   "requires": "waqf"
   },
   {
    "canonical": "33:28:9",
@@ -5089,6 +5623,18 @@
    "source": "33:34:3",
    "text": "يُتْل۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "33:36:7",
+   "source": "33:36:7",
+   "text": "قَضَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "33:37:20",
+   "source": "33:37:20",
+   "text": "وَتَخْشَى",
+   "requires": "waqf"
   },
   {
    "canonical": "33:37:25",
@@ -5166,6 +5712,12 @@
    "canonical": "34:18:8",
    "source": "34:18:8",
    "text": "قُرىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "34:24:13",
+   "source": "34:24:13",
+   "text": "هُدىً",
    "requires": "waqf"
   },
   {
@@ -5271,6 +5823,12 @@
    "requires": "all"
   },
   {
+   "canonical": "35:28:9",
+   "source": "35:28:9",
+   "text": "يَخْشَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "35:36:7",
    "source": "35:36:7",
    "text": "يُقْض۪ىٰ",
@@ -5283,6 +5841,12 @@
    "requires": "all"
   },
   {
+   "canonical": "35:42:11",
+   "source": "35:42:11",
+   "text": "اِحْدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "35:45:17",
    "source": "35:46:17",
    "text": "مُّسَمّىٗۖ",
@@ -5293,6 +5857,12 @@
    "source": "36:11:4",
    "text": "اِ۬لْمَوْت۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "36:20:3",
+   "source": "36:19:3",
+   "text": "اَقْصَا",
+   "requires": "waqf"
   },
   {
    "canonical": "36:20:6",
@@ -5361,6 +5931,12 @@
    "requires": "all"
   },
   {
+   "canonical": "37:153:1",
+   "source": "37:153:1",
+   "text": "أَصْطَفَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "38:21:2",
    "source": "38:20:2",
    "text": "اَت۪يٰكَ",
@@ -5421,6 +5997,12 @@
    "requires": "all"
   },
   {
+   "canonical": "39:5:19",
+   "source": "39:6:19",
+   "text": "مُّسَمّىًۖ",
+   "requires": "waqf"
+  },
+  {
    "canonical": "39:6:35",
    "source": "39:7:35",
    "text": "فَأَنّ۪ىٰ",
@@ -5439,10 +6021,22 @@
    "requires": "all"
   },
   {
+   "canonical": "39:10:17",
+   "source": "39:11:17",
+   "text": "يُوَفَّى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "39:18:8",
    "source": "39:17:8",
    "text": "هَد۪يٰهُمُ",
    "requires": "all"
+  },
+  {
+   "canonical": "39:23:22",
+   "source": "39:22:22",
+   "text": "هُدَى",
+   "requires": "waqf"
   },
   {
    "canonical": "39:25:5",
@@ -5469,10 +6063,22 @@
    "requires": "all"
   },
   {
+   "canonical": "39:42:2",
+   "source": "39:39:2",
+   "text": "يَتَوَفَّى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "39:42:13",
    "source": "39:39:13",
    "text": "قَض۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "39:42:20",
+   "source": "39:39:20",
+   "text": "مُّسَمّىًۖ",
+   "requires": "waqf"
   },
   {
    "canonical": "39:50:7",
@@ -5515,6 +6121,12 @@
    "source": "39:68:28",
    "text": "بَل۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "39:72:8",
+   "source": "39:69:8",
+   "text": "مَثْوَى",
+   "requires": "waqf"
   },
   {
    "canonical": "40:16:5",
@@ -5601,6 +6213,12 @@
    "requires": "all"
   },
   {
+   "canonical": "40:53:3",
+   "source": "40:53:3",
+   "text": "مُوسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "40:53:4",
    "source": "40:53:4",
    "text": "اَ۬لْهُد۪ىٰ",
@@ -5653,6 +6271,12 @@
    "source": "40:69:9",
    "text": "أَنّ۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "40:76:7",
+   "source": "40:75:7",
+   "text": "مَثْوَى",
+   "requires": "waqf"
   },
   {
    "canonical": "40:82:21",
@@ -5766,6 +6390,18 @@
    "canonical": "41:44:15",
    "source": "41:43:15",
    "text": "هُدىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "41:44:25",
+   "source": "41:43:25",
+   "text": "عَمىًۖ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "41:45:3",
+   "source": "41:44:3",
+   "text": "مُوسَى",
    "requires": "waqf"
   },
   {
@@ -5907,6 +6543,12 @@
    "requires": "all"
   },
   {
+   "canonical": "44:11:1",
+   "source": "44:10:1",
+   "text": "يَغْشَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "44:13:1",
    "source": "44:12:1",
    "text": "أَنّ۪ىٰ",
@@ -5917,6 +6559,12 @@
    "source": "44:33:8",
    "text": "اَ۬لُاول۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "44:41:4",
+   "source": "44:39:4",
+   "text": "مَوْلىً",
+   "requires": "waqf"
   },
   {
    "canonical": "44:41:6",
@@ -6099,6 +6747,12 @@
    "requires": "all"
   },
   {
+   "canonical": "47:11:4",
+   "source": "47:12:4",
+   "text": "مَوْلَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "47:11:10",
    "source": "47:12:10",
    "text": "مَوْل۪ىٰ",
@@ -6157,6 +6811,12 @@
    "source": "47:24:6",
    "text": "وَأَعْم۪ىٰٓ",
    "requires": "all"
+  },
+  {
+   "canonical": "47:25:11",
+   "source": "47:26:11",
+   "text": "اُ۬لْهُدَى",
+   "requires": "waqf"
   },
   {
    "canonical": "47:25:15",
@@ -6273,6 +6933,18 @@
    "requires": "all"
   },
   {
+   "canonical": "50:17:2",
+   "source": "50:17:2",
+   "text": "يَتَلَقَّى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "50:37:10",
+   "source": "50:37:10",
+   "text": "اَلْقَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "51:16:3",
    "source": "51:16:3",
    "text": "ءَات۪يٰهُمْ",
@@ -6297,6 +6969,12 @@
    "requires": "all"
   },
   {
+   "canonical": "51:52:3",
+   "source": "51:52:3",
+   "text": "أَتَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "52:18:3",
    "source": "52:16:3",
    "text": "ءَات۪يٰهُمْ",
@@ -6319,6 +6997,18 @@
    "source": "53:10:1",
    "text": "فَأَوْح۪ىٰٓ",
    "requires": "all"
+  },
+  {
+   "canonical": "53:16:2",
+   "source": "53:16:2",
+   "text": "يَغْشَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "53:23:19",
+   "source": "53:23:19",
+   "text": "تَهْوَى",
+   "requires": "waqf"
   },
   {
    "canonical": "53:29:4",
@@ -6351,6 +7041,12 @@
    "requires": "all"
   },
   {
+   "canonical": "54:12:4",
+   "source": "54:12:4",
+   "text": "فَالْتَقَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "54:29:3",
    "source": "54:29:3",
    "text": "فَتَعَاط۪ىٰ",
@@ -6373,6 +7069,12 @@
    "source": "55:40:3",
    "text": "بِسِيمٰ۪هُمْ",
    "requires": "all"
+  },
+  {
+   "canonical": "55:54:7",
+   "source": "55:53:7",
+   "text": "وَجَنَا",
+   "requires": "waqf"
   },
   {
    "canonical": "56:62:4",
@@ -6433,6 +7135,12 @@
    "source": "57:22:9",
    "text": "ءَات۪يٰكُمْۖ",
    "requires": "all"
+  },
+  {
+   "canonical": "57:27:7",
+   "source": "57:26:7",
+   "text": "بِعِيسَى",
+   "requires": "waqf"
   },
   {
    "canonical": "58:6:8",
@@ -6549,6 +7257,12 @@
    "requires": "all"
   },
   {
+   "canonical": "60:7:1",
+   "source": "60:7:1",
+   "text": "عَسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "60:8:2",
    "source": "60:8:2",
    "text": "يَنْه۪يٰكُمُ",
@@ -6567,6 +7281,12 @@
    "requires": "all"
   },
   {
+   "canonical": "61:6:3",
+   "source": "61:6:3",
+   "text": "عِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "61:7:9",
    "source": "61:7:9",
    "text": "يُدْع۪ىٰٓ",
@@ -6579,10 +7299,22 @@
    "requires": "all"
   },
   {
+   "canonical": "61:14:9",
+   "source": "61:14:9",
+   "text": "عِيسَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "63:4:21",
    "source": "63:4:21",
    "text": "أَنّ۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "64:6:12",
+   "source": "64:6:12",
+   "text": "وَّاسْتَغْنَى",
+   "requires": "waqf"
   },
   {
    "canonical": "64:7:8",
@@ -6693,6 +7425,12 @@
    "requires": "all"
   },
   {
+   "canonical": "69:11:3",
+   "source": "69:10:3",
+   "text": "طَغَا",
+   "requires": "waqf"
+  },
+  {
    "canonical": "69:18:4",
    "source": "69:17:4",
    "text": "تَخْف۪ىٰ",
@@ -6709,6 +7447,12 @@
    "source": "70:31:2",
    "text": "اِ۪بْتَغ۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "71:4:8",
+   "source": "71:4:8",
+   "text": "مُّسَمّىًۖ",
+   "requires": "waqf"
   },
   {
    "canonical": "72:3:2",
@@ -6753,6 +7497,12 @@
    "requires": "all"
   },
   {
+   "canonical": "74:35:2",
+   "source": "74:35:2",
+   "text": "لَإِحْدَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "74:47:2",
    "source": "74:46:2",
    "text": "أَت۪يٰنَا",
@@ -6793,6 +7543,12 @@
    "source": "75:34:2",
    "text": "أَوْل۪ىٰ",
    "requires": "all"
+  },
+  {
+   "canonical": "75:36:5",
+   "source": "75:35:5",
+   "text": "سُدىًۖ",
+   "requires": "waqf"
   },
   {
    "canonical": "76:1:2",
@@ -6843,6 +7599,12 @@
    "requires": "all"
   },
   {
+   "canonical": "79:40:6",
+   "source": "79:39:6",
+   "text": "وَنَهَى",
+   "requires": "waqf"
+  },
+  {
    "canonical": "82:7:3",
    "source": "82:7:3",
    "text": "فَسَوّ۪يٰكَ",
@@ -6865,6 +7627,12 @@
    "source": "85:17:2",
    "text": "اَت۪يٰكَ",
    "requires": "all"
+  },
+  {
+   "canonical": "86:9:2",
+   "source": "86:9:2",
+   "text": "تُبْلَى",
+   "requires": "waqf"
   },
   {
    "canonical": "88:1:2",
@@ -6925,6 +7693,182 @@
    "source": "111:2:2",
    "text": "أَغْن۪ىٰ",
    "requires": "all"
+  }
+ ],
+ "dhat_raa": [
+  {
+   "canonical": "2:55:8",
+   "source": "2:54:8",
+   "text": "نَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "2:165:18",
+   "source": "2:164:18",
+   "text": "تَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "5:52:1",
+   "source": "5:54:1",
+   "text": "فَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "9:30:7",
+   "source": "9:30:7",
+   "text": "اِ۬لنَّصَٰرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "9:94:17",
+   "source": "9:95:17",
+   "text": "وَسَيَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "9:105:3",
+   "source": "9:106:3",
+   "text": "فَسَيَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "14:49:1",
+   "source": "14:51:1",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "16:14:13",
+   "source": "16:14:13",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "18:17:1",
+   "source": "18:17:1",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "18:47:4",
+   "source": "18:46:4",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "18:49:3",
+   "source": "18:48:3",
+   "text": "فَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "22:2:13",
+   "source": "22:2:13",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "22:5:56",
+   "source": "22:5:56",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "24:43:13",
+   "source": "24:42:13",
+   "text": "فَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "27:20:7",
+   "source": "27:20:6",
+   "text": "أَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "27:88:1",
+   "source": "27:90:1",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "30:48:14",
+   "source": "30:47:14",
+   "text": "فَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "34:6:1",
+   "source": "34:6:1",
+   "text": "وَيَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "34:18:4",
+   "source": "34:18:4",
+   "text": "اَ۬لْقُرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "35:12:20",
+   "source": "35:12:20",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "38:46:4",
+   "source": "38:45:4",
+   "text": "ذِكْرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "39:58:4",
+   "source": "39:55:4",
+   "text": "تَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "39:60:3",
+   "source": "39:57:3",
+   "text": "تَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "39:75:1",
+   "source": "39:72:1",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "41:39:4",
+   "source": "41:38:4",
+   "text": "تَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "42:22:1",
+   "source": "42:20:1",
+   "text": "تَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "42:44:10",
+   "source": "42:41:10",
+   "text": "وَتَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "57:12:2",
+   "source": "57:12:2",
+   "text": "تَرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "69:7:8",
+   "source": "69:6:8",
+   "text": "فَتَرَى",
+   "requires": "waqf"
   }
  ]
 }

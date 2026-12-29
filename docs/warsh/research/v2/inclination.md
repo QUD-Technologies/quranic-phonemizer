@@ -234,6 +234,10 @@ Inclination classifies a sounded nucleus, not an abstract written alif.
   emitted. At waqf the alif returns with its owned quality. Al-Wafi states that
   none of the three qualities is realizable after this deletion
   ([source](https://www.islamweb.net/ar/library/content/245/28/)).
+- The connected script leaves the inclination dot off a final alif before a
+  following sakin, as in `مُوسَى اَ۬لْكِتَٰبَۖ`, so these endings are register
+  rows rather than read from a mark: `dhat_yaa` rows with `requires: waqf`, and
+  the 29 `dhat_raa` rows, such as `نَرَى اَ۬للَّهَ`, whose taqlil is fixed.
 - The same masking applies to a final alif suppressed by nunation in wasl. At
   plain waqf, the restored alif receives the selected or fixed quality.
 - At `مُصَلّىٗۖ` (source 2:124:11, canonical 2:125) and `يَصْلَى اَ۬لنَّارَ`

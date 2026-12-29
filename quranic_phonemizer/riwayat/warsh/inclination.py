@@ -5,7 +5,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from ...canon.passes import word_spans, word_texts
+from ...canon.passes import word_spans
 from ...model.address import KhilafId, Location
 from ...model.canon import (
     CanonLetter,
@@ -79,7 +79,6 @@ _OPENING_TEXTS = frozenset({
     "أَلَٓر۪ۖ", "أَلَٓمِّٓر۪ۖ", "كَٓه۪ي۪عَٓصَٓۖ", "طَه۪ۖ",
     "ح۪مِٓۖ", "ح۪مِٓ",
 })
-_STOP_SIGNS = frozenset("ۖۗۘۙۚۛۜ۩ٓ")
 
 # `رأى` before a following-word sakin is written without either inclination
 # witness in the connected Warsh source. Both qualities return at a stop.
@@ -143,18 +142,44 @@ def _target_for_cluster(span, cluster: int):
 
 
 @lru_cache(maxsize=None)
-def dhat_yaa_register() -> tuple[dict, ...]:
+def _register(name: str) -> tuple[dict, ...]:
     with open(_DATA / "inclination.json", encoding="utf-8") as handle:
-        data = json.load(handle)
-    return tuple(data["dhat_yaa"])
+        return tuple(json.load(handle)[name])
+
+
+def _row_locations(rows) -> frozenset[Location]:
+    return frozenset(
+        Location(*(int(part) for part in row["canonical"].split(":")))
+        for row in rows
+    )
+
+
+def dhat_yaa_register() -> tuple[dict, ...]:
+    return _register("dhat_yaa")
 
 
 @lru_cache(maxsize=None)
 def dhat_yaa_locations() -> frozenset[Location]:
-    return frozenset(
-        Location(*(int(part) for part in row["canonical"].split(":")))
-        for row in dhat_yaa_register()
+    return _row_locations(dhat_yaa_register())
+
+
+@lru_cache(maxsize=None)
+def dhat_yaa_stopped_locations() -> frozenset[Location]:
+    """Dhat al-yaa words whose alif sounds only when stopped on: written with
+    fathatan, or before a sakin."""
+    return _row_locations(
+        row for row in dhat_yaa_register() if row["requires"] == "waqf"
     )
+
+
+def dhat_raa_register() -> tuple[dict, ...]:
+    """Dhat al-raa words before a sakin; their taqlil is fixed."""
+    return _register("dhat_raa")
+
+
+@lru_cache(maxsize=None)
+def dhat_raa_locations() -> frozenset[Location]:
+    return _row_locations(dhat_raa_register())
 
 
 def _choices(definitions, selection) -> dict[KhilafId, str]:
@@ -225,20 +250,20 @@ def _supply_raa_before_sakin(span, location: Location) -> None:
     )
 
 
-def _supply_fathatan_dhat_yaa(text: str, span, location: Location, choices) -> None:
-    plain = text.rstrip("".join(_STOP_SIGNS))
-    if not plain.endswith("ىٗ") or location in LAM_DHAT_YAA:
+def _supply_stopped_ending(span, location: Location, choices) -> None:
+    """Incline a final alif that sounds only when the word is stopped on."""
+    if location in dhat_yaa_stopped_locations():
+        if choices[KhilafId.DHAT_YAA] != "taqlil":
+            return
+    elif location not in dhat_raa_locations():
         return
-    if choices[KhilafId.DHAT_YAA] != "taqlil":
-        return
-    if not span or span[-1].origin is not SlotOrigin.NUNATION:
-        return
-    target = span[-2]
-    if target.nucleus.quality is Quality.A:
-        target.nucleus = Nucleus(
-            target.nucleus.joined,
-            VowelState(target.nucleus.stopped.form, Quality.TAQLIL),
-        )
+    target = span[-2] if span[-1].origin is SlotOrigin.NUNATION else span[-1]
+    if target.nucleus.quality is not Quality.A:
+        raise ValueError(f"{location}: no final alif to incline")
+    target.nucleus = Nucleus(
+        target.nucleus.joined,
+        VowelState(target.nucleus.stopped.form, Quality.TAQLIL),
+    )
 
 
 def _supply_lam_coupled(span, location: Location, choices) -> None:
@@ -350,18 +375,16 @@ def supply_inclination(definitions, verse_ends):
             return
         choices = _choices(definitions, selection)
         spans = word_spans(reading, drafts)
-        texts = word_texts(reading)
         marked = _marked_clusters(reading)
         for word, (location, span) in enumerate(zip(reading.words, spans)):
             if not span:
                 continue
-            text = texts[word]
             _supply_marked(marked[word], span, location, scribe, choices)
             _supply_lam_coupled(span, location, choices)
             _supply_haa_verse_heads(span, location, choices)
             _supply_yaseen(span, location, choices)
             _supply_raa_before_sakin(span, location)
-            _supply_fathatan_dhat_yaa(text, span, location, choices)
+            _supply_stopped_ending(span, location, choices)
             following = spans[word + 1] if word + 1 < len(spans) else ()
             _supply_verse_head(
                 drafts, span, following, location, verse_ends, scribe,
@@ -419,8 +442,11 @@ __all__ = [
     "RAA_SEEN_BEFORE_SAKIN",
     "VERSE_HEAD_SURAHS",
     "catalogue_registers",
+    "dhat_raa_locations",
+    "dhat_raa_register",
     "dhat_yaa_locations",
     "dhat_yaa_register",
+    "dhat_yaa_stopped_locations",
     "is_inclination_witness",
     "mark_sequence_family",
     "supply_inclination",

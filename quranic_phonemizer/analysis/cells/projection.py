@@ -83,11 +83,18 @@ def _silenced_targets(index: _ColumnIndex, edge):
         if edge.aspect is Aspect.VOWEL
         else {CellRole.LETTER}
     )
+    occurrence = OccurrenceId(edge.by)
+    spelled = (
+        col for col in index.silenced.get(occurrence, ()) if col.slot_ids
+    )
     return [
-        col
-        for col in index.in_slots(edge.slots)
-        if not isinstance(col.silence, LiteralSilence)
-        and (col.role in roles or col.silence == OccurrenceId(edge.by))
+        *(
+            col
+            for col in index.in_slots(edge.slots)
+            if not isinstance(col.silence, LiteralSilence)
+            and (col.role in roles or col.silence == occurrence)
+        ),
+        *spelled,
     ]
 
 

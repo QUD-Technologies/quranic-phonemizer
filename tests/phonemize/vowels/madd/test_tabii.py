@@ -24,6 +24,14 @@ CASES = (
                            "ي": R("madd_tabii")},
          ),
          sound_rules={"u:": R("madd_tabii"), "a:": R("madd_tabii")}),
+    # Hafs: شُرَكَآءِىَ
+    # Warsh: شُرَكَآءِيَ
+    Case(id="stopped-yaa-after-hamza", site=Site.shared("16:27", (7,)),
+         read=isolated(), phonemes="ʃ u rˤ aˤ k a: ʔ i:",
+         sound_rules=pick(
+             hafs={"i:": R("madd_tabii", "madd_badal")},
+             warsh={"i:": R("madd_badal")},
+         )),
 )
 
 

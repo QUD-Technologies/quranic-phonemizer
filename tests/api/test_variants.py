@@ -264,7 +264,7 @@ def test_warsh_inclination_and_lam_rows_resolve_their_registers():
     }
     for row_id, count in counts.items():
         assert by_id[row_id]["occurrence_count"] == count, row_id
-    assert by_id["dhat_yaa"]["occurrence_count"] == 1154
+    assert by_id["dhat_yaa"]["occurrence_count"] == 1282
     assert by_id["lam_after_taa"]["dynamic_scope"] == "eligible_lam_taa"
     assert by_id["lam_after_zhaa"]["dynamic_scope"] == "eligible_lam_zhaa"
     assert all(
@@ -284,7 +284,7 @@ def test_warsh_inclination_and_lam_rows_resolve_their_registers():
         occurrence for occurrence in by_id["dhat_yaa"]["occurrences"]
         if occurrence["requires"] == "waqf"
     ]
-    assert len(waqf_only) == 82
+    assert len(waqf_only) == 210
 
 
 def test_warsh_hamza_and_boundary_rows_resolve_their_registers():
@@ -292,7 +292,7 @@ def test_warsh_hamza_and_boundary_rows_resolve_their_registers():
     counts = {
         "tamanna_noon": 1, "istifham_article": 6, "noon_wasl": 1,
         "maliyah_halak": 1, "kitabiyah_inni": 1,
-        "hamza_dhat_fath": 20, "hamza_muttafiq": 43, "hamza_damm_kasr": 28,
+        "hamza_dhat_fath": 21, "hamza_muttafiq": 43, "hamza_damm_kasr": 28,
         "jaa_aal": 2, "hamza_kasr_yaa": 2, "hamza_aimma": 5,
         "hamza_arayta": 34, "ha_antum": 4, "allai_waqf": 4,
     }

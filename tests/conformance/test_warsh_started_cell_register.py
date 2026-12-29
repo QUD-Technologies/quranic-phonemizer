@@ -78,7 +78,14 @@ def test_every_marked_warsh_long_hamza_start_has_one_quality_carrier_group():
         }, ref
         if columns[0].status is CellStatus.INSERTED:
             assert not columns[0].source_character_ids, ref
-        assert columns[0].attached_to_column_id == columns[1].id, ref
+        # A written haraka stays on its own letter when its carrier is inserted.
+        written = columns[0].status is CellStatus.PRESENT
+        host = (
+            word.columns[0]
+            if written and columns[1].status is CellStatus.INSERTED
+            else columns[1]
+        )
+        assert columns[0].attached_to_column_id == host.id, ref
         assert group.column_ids == cell.column_ids == tuple(
             column.id for column in columns
         ), ref

@@ -70,7 +70,7 @@ _DAMM_START_REPAIR = {Quality.U: Quality.U}
 #: the qata is fully realized, so the general transfer must not claim it.
 _NAQL_TAHQIQ = frozenset({Location(69, 20, 1)})
 #: The mushaf writes عَاداً ا۬لُّولَىٰ with the tanwin noon already assimilated
-#: into the naql-voweled geminate lam, so no iltiqa repair applies there.
+#: into the naql-voweled lam, so no iltiqa repair applies there.
 _NAQL_ASSIMILATED = frozenset({Location(53, 50, 4)})
 #: A tanwin-separated row's boundary reads by ordinary naql, so only the
 #: real meetings shield their second word from the transfer.
@@ -176,7 +176,7 @@ def _build() -> RuleSet:
                 ),
             ),
             Phase.LENGTH: (
-                PausalGlide(),
+                PausalGlide(badal_is_effective=True),
                 IltiqaShortening(),
                 MaddLazimIbdal(
                     khilaf().canonical.madd.locations,

@@ -11,7 +11,10 @@ CASES = (
         id="lexical-lam",
         site=Site.shared("3:155", (5, 6)),
         read=through(),
-        phonemes=("j a w m a", "l t a q aˤ:"),
+        phonemes=pick(
+            hafs=("j a w m a", "l t a q aˤ:"),
+            warsh=("j a w m a", "l t a q ɛ:"),
+        ),
         absent_char_rules={"ل": R("lam_shamsiyyah", "lam_qamariyyah")},
     ),
     # Hafs: وَلِبَاسُ ٱلتَّقْوَىٰ

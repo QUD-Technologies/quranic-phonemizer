@@ -43,6 +43,8 @@ For a sakin raa, apply the ordinary shared raa law after boundary resolution:
 - an original preceding kasra makes it light unless a following same-word
   isti'la consonant owns a fixed-heavy result;
 - an incidental kasra does not lighten it;
+- a kasra that naql moves onto it makes it light, as in `فَانظُرِ اِلَىٰ`: the
+  raa then carries that kasra, and it is sakin and heavy again at waqf;
 - rawm retains the wasl vowel law; and
 - full-sukun waqf re-evaluates the now-sakin raa from its surviving same-word
   context.

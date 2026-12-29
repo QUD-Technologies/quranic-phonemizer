@@ -134,6 +134,7 @@ FIXED_ONE_WORD_CASES = (
         phonemes="ʔ a ʔ̞ u l q i:",
         char_rules={"@round_zero": R("tashil")},
         sound_rules={"ʔ̞": R("tashil")},
+        absent_char_rules={"ل": R("lam_qamariyyah")},
     ),
     # Warsh: ءَاٰ۬مَنتُم
     Case(
@@ -153,29 +154,6 @@ FIXED_ONE_WORD_CASES = (
         char_rules={"@tashil_mark": R("tashil")},
         sound_rules={"ʔ̞": R("tashil"), "a:[1]": R("madd_badal")},
         absent_sound_rules={"a:[1]": R("ibdal_hamza", "madd_tabii")},
-    ),
-)
-
-
-FIXED_AAJAMI_CASES = (
-    # Warsh: ءَآعْجَمِيّٞ وَعَرَبِيّٞۖ
-    Case(
-        id="fixed-tashil-before-tanwin-waw",
-        site=Site(warsh=("41:44", (9, 10))),
-        read=through(),
-        phonemes=(
-            "ʔ a ʔ̞ a ʕ ʒ a m i jj u",
-            "w̃ a ʕ a rˤ aˤ b i jj",
-        ),
-        char_rules={
-            "ا": R("tashil"),
-            "@dammatan[1]": R("idgham_bi_ghunnah"),
-            "و": R("idgham_bi_ghunnah"),
-        },
-        sound_rules={
-            "ʔ̞": R("tashil"),
-            "w̃": R("idgham_bi_ghunnah"),
-        },
     ),
 )
 
@@ -381,6 +359,27 @@ VARIANT_CASES = (
                 phonemes="ʔ a ʔ̞ a ŋ ð a rˤ t a h u m",
                 sound_rules={"ʔ̞": R("tashil")},
                 absent_sound_rules={"ʔ̞": R("ibdal_hamza")},
+            ),
+        },
+        default="ibdal",
+    ),
+    # Warsh: ءَآعْجَمِيّٞ وَعَرَبِيّٞۖ
+    VariantCase(
+        id="dhat-fath-aajami",
+        site=Site(warsh=("41:44", (9, 10))),
+        selector=KhilafId.HAMZA_DHAT_FATH,
+        faces={
+            "ibdal": Expect(
+                read=through(),
+                phonemes=("ʔ a: ʕ ʒ a m i jj u", "w̃ a ʕ a rˤ aˤ b i jj"),
+                char_rules={"ا": R("ibdal_hamza", "madd_lazim")},
+                sound_rules={"a:": R("ibdal_hamza", "madd_lazim")},
+            ),
+            "tashil": Expect(
+                read=through(),
+                phonemes=("ʔ a ʔ̞ a ʕ ʒ a m i jj u", "w̃ a ʕ a rˤ aˤ b i jj"),
+                char_rules={"ا": R("tashil")},
+                sound_rules={"ʔ̞": R("tashil")},
             ),
         },
         default="ibdal",
@@ -614,11 +613,6 @@ def test_non_adjacent_internal_hamza(run):
 
 @pytest.mark.parametrize("run", case_runs(FIXED_ONE_WORD_CASES))
 def test_fixed_one_word_meetings(run):
-    assert_case(run)
-
-
-@pytest.mark.parametrize("run", case_runs(FIXED_AAJAMI_CASES))
-def test_fixed_aajami(run):
     assert_case(run)
 
 

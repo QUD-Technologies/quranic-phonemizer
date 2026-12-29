@@ -136,6 +136,7 @@ def _is_tashil_article(slots, index: int) -> bool:
     return (
         eased.letter is L.HAMZA
         and eased.onset is Onset.TASHIL
+        and eased.nucleus.quality is Quality.A
         and first.letter is L.HAMZA
         and first.nucleus.is_short
         and first.nucleus.quality is Quality.A

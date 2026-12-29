@@ -74,8 +74,7 @@ class Naql:
         if boundaries.after(word - 1) is not Junction.JOIN:
             return None
         host = near.before(at)
-        # A spelled opening ends as it would at a pause, so it hosts nothing.
-        if host is None or not is_quiescent(host) or host.spelled:
+        if host is None or not is_quiescent(host):
             return None
         location = near.score.words[word].location
         if location in self.excluded:

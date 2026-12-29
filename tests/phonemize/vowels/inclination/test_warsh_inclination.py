@@ -46,6 +46,67 @@ CASES = (
             ),
         },
     ),
+    # Warsh: مُوسَى اَ۬لْكِتَٰبَۖ
+    StateCase(
+        id="dhat-yaa-before-sakin",
+        site=Site(warsh=("2:53", (3, 4))),
+        states={
+            "joined": Expect(
+                read=through(),
+                phonemes=("m u: s a", "l k i t a: b Q"),
+                absent_char_rules={"ى": R("taqlil")},
+            ),
+            "stopped": Expect(
+                read=explicit(ibtidaa=3, waqf=(3, 4)),
+                phonemes=("m u: s ɛ:", "ʔ a l k i t a: b Q"),
+                char_rules={"ى": R("taqlil", "madd_tabii")},
+                sound_rules={"ɛ:": R("taqlil", "madd_tabii")},
+            ),
+        },
+    ),
+    # Warsh: نَرَى اَ۬للَّهَ
+    StateCase(
+        id="dhat-raa-before-sakin",
+        site=Site(warsh=("2:55", (8, 9))),
+        states={
+            "joined": Expect(
+                read=through(),
+                phonemes=("n a rˤ aˤ", "lˤlˤ aˤ: h"),
+                char_rules={"ر": R("tafkheem")},
+                absent_char_rules={"ى": R("taqlil")},
+            ),
+            "stopped": Expect(
+                read=explicit(ibtidaa=8, waqf=(8, 9)),
+                phonemes=("n a r ɛ:", "ʔ a lˤlˤ aˤ: h"),
+                char_rules={"ر": R("tarqeeq"), "ى": R("taqlil", "madd_tabii")},
+                sound_rules={
+                    "r": R("tarqeeq"), "ɛ:": R("taqlil", "madd_tabii"),
+                },
+            ),
+        },
+    ),
+    # Warsh: تَرَٰٓءَا
+    Case(
+        id="only-the-last-alif-inclines",
+        site=Site(warsh=("26:61", (2,))),
+        read=isolated(),
+        phonemes="t a rˤ aˤ: ʔ ɛ:",
+        sound_rules={
+            "rˤ": R("tafkheem"),
+            "aˤ:": R("tafkheem", "madd_muttasil"),
+            "ɛ:": R("taqlil", "madd_badal"),
+        },
+        absent_sound_rules={"aˤ:": R("taqlil")},
+    ),
+    # Warsh: هُدىً
+    Case(
+        id="dhat-yaa-with-sequential-fathatan",
+        site=Site(warsh=("34:24", (13,))),
+        read=isolated(),
+        phonemes="h u d ɛ:",
+        char_rules={"ى": R("taqlil", "madd_iwad", "madd_tabii")},
+        sound_rules={"ɛ:": R("taqlil", "madd_iwad", "madd_tabii")},
+    ),
     # Warsh: اَ۬لَاعْلَي
     Case(
         id="unmarked-fixed-verse-head",
@@ -185,6 +246,30 @@ QUALITY_VARIANT_CASES = (
             phonemes=("h u d a", "m̃ i n"),
             absent_char_rules={"ى": R("taqlil")},
             absent_sound_rules={"a": R("taqlil")},
+        ),
+    ),
+    # Warsh: مُوسَى اَ۬لْكِتَٰبَۖ
+    VariantCase(
+        id="dhat-yaa-before-sakin-faces",
+        site=Site(warsh=("2:53", (3, 4))),
+        selector=KhilafId.DHAT_YAA,
+        faces={
+            "taqlil": Expect(
+                read=explicit(ibtidaa=3, waqf=(3, 4)),
+                phonemes=("m u: s ɛ:", "ʔ a l k i t a: b Q"),
+                sound_rules={"ɛ:": R("taqlil", "madd_tabii")},
+            ),
+            "fath": Expect(
+                read=explicit(ibtidaa=3, waqf=(3, 4)),
+                phonemes=("m u: s a:", "ʔ a l k i t a: b Q"),
+                absent_sound_rules={"a:[1]": R("taqlil")},
+            ),
+        },
+        default="taqlil",
+        masked=Expect(
+            read=through(),
+            phonemes=("m u: s a", "l k i t a: b Q"),
+            absent_char_rules={"ى": R("taqlil")},
         ),
     ),
     # Warsh: اَر۪يٰكَهُمْ

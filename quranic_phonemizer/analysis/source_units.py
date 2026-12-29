@@ -20,6 +20,9 @@ from .inscription import (
 )
 from .source_dtos import LetterUnitKind
 
+#: The small meem written for the iqlab of a noon or a tanween.
+IQLAB_MEEM = frozenset({"ۢ", "ۭ"})
+
 #: Kinds a scalar writes at the vowel position or as a letter of its own.
 _OPENING_KINDS = {
     GlyphKind.BASE: LetterUnitKind.LETTER,
@@ -276,7 +279,8 @@ def _folded_compact_vowel_openers(insc) -> frozenset[int]:
 
 
 def _semantic_carriers(facts, insc, unit_of_anchor, drafts, roles):
-    """Bind an unwitnessed written carrier to the long vowel it displays."""
+    """Bind an unwitnessed written carrier to the long vowel it displays.
+    Neither the iqlab meem nor a seat written before the letter is one."""
     open_vowels = open_vowel_units(facts)
     targets = decoration_targets(insc)
     silent = {
@@ -287,6 +291,8 @@ def _semantic_carriers(facts, insc, unit_of_anchor, drafts, roles):
         unit = unit_of_anchor.get(glyph)
         if (
             slot in open_vowels and glyph not in silent and unit is not None
+            and glyph >= drafts[roles.letter.get(slot, unit)].anchor
+            and insc.glyphs[glyph].char not in IQLAB_MEEM
             and drafts[unit].kind is LetterUnitKind.LETTER
         ):
             roles.carrier.setdefault(slot, unit)
@@ -364,4 +370,4 @@ def _attach_seen(insc, seen_marks, sakt_seen, drafts, unit_of_anchor, letter):
             drafts[unit].written_on_anchor = drafts[letter[slot]].anchor
 
 
-__all__ = ["Tokenization", "UnitDraft", "tokenize"]
+__all__ = ["IQLAB_MEEM", "Tokenization", "UnitDraft", "tokenize"]

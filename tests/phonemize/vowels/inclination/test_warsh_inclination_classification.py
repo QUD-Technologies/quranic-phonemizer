@@ -1,6 +1,8 @@
 """Closed registers and canonical precedence for fixed Warsh inclination."""
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections import Counter
 
 import pytest
@@ -20,6 +22,8 @@ from quranic_phonemizer.riwayat.warsh.inclination import (
     RAA_OPENINGS,
     RAA_SEEN_BEFORE_SAKIN,
     VERSE_HEAD_SURAHS,
+    dhat_raa_locations,
+    dhat_raa_register,
     dhat_yaa_locations,
     dhat_yaa_register,
     is_inclination_witness,
@@ -38,6 +42,15 @@ _MARKED_RAA_SEEN = frozenset({
     Location(53, 13, 2), Location(53, 18, 2),
     Location(81, 23, 2), Location(96, 7, 2),
 })
+
+
+_PAUSES = "[ۖۗۘۙۚۛۜ۩]*$"
+_BARE_ENDING = re.compile(f"(?:َى|َا|ىٗ|ىً){_PAUSES}")
+_BARE_YAA = re.compile(f"ى[ًٰٗٓ]*{_PAUSES}")
+
+
+def _bare_letters(text: str) -> str:
+    return "".join(char for char in text if unicodedata.category(char) == "Lo")
 
 
 def _score_word(location: Location):
@@ -160,7 +173,7 @@ def _verse_lengths() -> dict[tuple[int, int], int]:
 
 def test_the_dhat_yaa_register_is_closed_and_disjoint():
     rows = dhat_yaa_register()
-    assert len(rows) == 1154
+    assert len(rows) == 1282
     locations = dhat_yaa_locations()
     assert len(locations) == len(rows)
     owned_elsewhere = (
@@ -170,18 +183,21 @@ def test_the_dhat_yaa_register_is_closed_and_disjoint():
         | frozenset(site.canonical for site in LAM_SITES)
     )
     assert not locations & owned_elsewhere
+    dhat_raa = dhat_raa_locations()
+    assert len(dhat_raa) == len(dhat_raa_register()) == 29
+    assert not dhat_raa & (locations | owned_elsewhere)
     lengths = _verse_lengths()
     verse_final = {
         location for location in locations
         if location.surah in VERSE_HEAD_SURAHS
         and location.word == lengths[(location.surah, location.ayah)]
     }
-    fathatan = {
+    stopped_only = {
         _row_location(row) for row in rows if row["requires"] == "waqf"
     }
     # Fixed verse heads stay out of the register; a fathatan host is the
     # one shape the verse-head predicate never owns.
-    assert verse_final <= fathatan
+    assert verse_final <= stopped_only
 
 
 def _row_location(row) -> Location:
@@ -198,11 +214,45 @@ def test_every_dhat_yaa_row_matches_its_written_shape():
             char == "۪" and is_inclination_witness(text, offset)
             for offset, char in enumerate(text)
         )
-        fathatan = text.rstrip("ۖۗۘۙۚۛۜ۩ٓ").endswith("ىٗ")
         if row["requires"] == "waqf":
-            assert fathatan and not witness, row["canonical"]
-        else:
-            assert witness, row["canonical"]
+            assert _BARE_ENDING.search(text), row["canonical"]
+        assert witness is (row["requires"] == "all"), row["canonical"]
+
+
+def test_every_bare_dhat_raa_row_matches_its_written_shape():
+    entries = corpus().entries
+    for row in dhat_raa_register():
+        text = entries[_row_location(row)].text
+        assert text == row["text"], row["canonical"]
+        assert text.endswith("رَى"), row["canonical"]
+
+
+def test_every_word_ending_in_a_bare_yaa_alif_is_classified():
+    """The script leaves the witness off where wasl drops the alif, so a word
+    outside the registers is one that is never inclined."""
+    lengths = _verse_lengths()
+    registered = (
+        dhat_yaa_locations() | dhat_raa_locations() | RAA_SEEN_BEFORE_SAKIN
+        | HAA_VERSE_HEADS | LAM_DHAT_YAA | LAM_VERSE_HEADS
+    )
+    found = {
+        _bare_letters(entry.text)
+        for location, entry in corpus().entries.items()
+        if _BARE_YAA.search(entry.text)
+        and not any(
+            char == "۪" and is_inclination_witness(entry.text, offset)
+            for offset, char in enumerate(entry.text)
+        )
+        and location not in registered
+        and not (
+            location.surah in VERSE_HEAD_SURAHS
+            and location.word == lengths[(location.surah, location.ayah)]
+        )
+    }
+
+    assert {word.removeprefix("و") for word in found} == {
+        "على", "فعلى", "لعلى", "الى", "إلى", "لإلى", "حتى", "لدى", "زكى",
+    }
 
 
 def test_dhat_yaa_spot_members_and_exclusions():

@@ -342,6 +342,10 @@ def _check_groups(view: CellView) -> None:
         )
 
 
+def _is_letter_name(column) -> bool:
+    return column.role is CellRole.LETTER and len(column.owned_sound_ids) > 1
+
+
 def _check_tanween_naql_bridges(
     view: CellView,
     bundle: AnalysisBundle,
@@ -370,6 +374,10 @@ def _check_tanween_naql_bridges(
                 # haraka created at a tanween boundary.
                 continue
             after = [columns[item.value] for item in bridge.after_column_ids]
+            if after and all(_is_letter_name(column) for column in after):
+                # The source spelling gives an opening's letter name one cell,
+                # so its haraka has none of its own.
+                continue
             _require(
                 after and all(column.role is CellRole.HARAKA for column in after),
                 "a tanween Naql bridge does not end on its written haraka",

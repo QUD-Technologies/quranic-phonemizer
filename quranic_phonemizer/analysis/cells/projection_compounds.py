@@ -298,27 +298,44 @@ def fold_triple_hamza_badal(words, facts, pen):
     return tuple(out)
 
 
+def _combined_hamza(seat, hamza) -> tuple[str, CellStatus] | None:
+    """The text and status of a silent seat and the hamza written on it."""
+    if (
+        seat.text not in _SEATS
+        or seat.status is not CellStatus.DROPPED
+        or seat.owned_sound_ids
+        or seat.presented_sound_ids
+        or hamza.role is not CellRole.LETTER
+    ):
+        return None
+    if any(mark in hamza.text for mark in _HAMZA_MARKS):
+        return seat.text + hamza.text, CellStatus.PRESENT
+    if (
+        hamza.text in _HAMZA_GLYPHS
+        and hamza.status is CellStatus.REPLACED
+        and hamza.attached_to_column_id == seat.id
+    ):
+        # `اَ۬وْ` started on: the mark over the alif is read as a full hamza.
+        return hamza.text, CellStatus.REPLACED
+    return None
+
+
 def fold_combining_hamza_seats(words: tuple[CellWord, ...]) -> tuple[CellWord, ...]:
-    """A rasm seat plus combining hamza is one sounded hamza cell."""
+    """A rasm seat plus the hamza written on it is one sounded hamza cell."""
     out = []
     for word in words:
         columns = list(word.columns)
         at = 0
         while at + 1 < len(columns):
             seat, hamza = columns[at : at + 2]
-            if not (
-                seat.text in _SEATS
-                and seat.status is CellStatus.DROPPED
-                and not seat.owned_sound_ids
-                and not seat.presented_sound_ids
-                and hamza.role is CellRole.LETTER
-                and any(mark in hamza.text for mark in _HAMZA_MARKS)
-            ):
+            combined = _combined_hamza(seat, hamza)
+            if combined is None:
                 at += 1
                 continue
+            text, status = combined
             columns[at] = replace(
                 seat,
-                text=seat.text + hamza.text,
+                text=text,
                 source_character_ids=_unique(
                     (
                         *seat.source_character_ids,
@@ -331,7 +348,7 @@ def fold_combining_hamza_seats(words: tuple[CellWord, ...]) -> tuple[CellWord, .
                         *hamza.source_unit_ids,
                     )
                 ),
-                status=CellStatus.PRESENT,
+                status=status,
                 silence=None,
                 rule_occurrence_ids=_unique(
                     (

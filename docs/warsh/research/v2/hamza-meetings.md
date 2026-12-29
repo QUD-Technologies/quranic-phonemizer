@@ -16,10 +16,9 @@ The selected Warsh corpus contains 61 one-word adjacent-hamza sites:
 
 | Shape | Count | Owner |
 | --- | ---: | --- |
-| Ordinary first A plus second A | 20 | `hamza_dhat_fath` |
+| Ordinary first A plus second A | 21 | `hamza_dhat_fath` |
 | First A plus second I | 32 | Fixed tashil, except the five `أئمة` tokens |
 | First A plus second U, with Nafi's `اَ۟شْهِدُواْ` | 4 | Fixed tashil |
-| `ءَأَعْجَمِيٌّ` | 1 | Fixed tashil |
 | Triple-hamza forms | 4 | Fixed tashil on the second qata |
 
 The selected corpus also contains 184 adjacent qata pairs across two words:
@@ -69,7 +68,7 @@ the one-word Warsh faces and exceptions
 
 ### Ordinary second A
 
-The 20 ordinary sites use `hamza_dhat_fath`, subject to the two pausal masks
+The 21 ordinary sites use `hamza_dhat_fath`, subject to the two pausal masks
 below. For
 `ءَآنذَرْتَهُمُۥٓ`, source 2:5:6, canonical 2:6:6:
 
@@ -82,6 +81,10 @@ At a site whose next segment is moving, the ibdal-created long receives
 `madd_tabii` instead of `madd_lazim`. It is not `madd_badal`: this carrier is
 an incidental result of the selected two-hamza face, not the lexical badal
 origin classified in [`madd-badal.md`](madd-badal.md).
+
+`ءَآعْجَمِيّٞ`, source 41:43:9, canonical 41:44:9, is one of these sites, with
+`madd_lazim` before its sakin `/ʕ/` in the ibdal face. Al-Taysir (p. 193) gives
+Warsh the long A alone there; Ghayth al-Naf' (p. 518) gives both faces.
 
 The following sakin noon is independently `ikhfaa` before dhal and
 renders as `ŋ`; the sakin raa after fatha is independently `tafkheem` and
@@ -138,12 +141,6 @@ yaa is consonantal and emits `ibdal_hamza` without a madd rule.
 The held meem independently emits `ghunnah_mushaddadah` in both faces.
 
 ### Fixed forms
-
-`ءَآعْجَمِيّٞ`, source 41:43:9, canonical 41:44:9, is fixed tashil:
-In its actual joined context before the following `وَعَرَبِيّٰ`, the relevant
-span is `ʔ a ʔ̞ a ʕ ʒ a m i jj u w̃ a ʕ a rˤ aˤ ...`. Ordinary tanwin-to-waw
-idgham owns `/w̃/`. The form is excluded from `hamza_dhat_fath`
-([Al-Nashr](https://www.islamweb.net/ar/library/content/70/103/)).
 
 The four triple-hamza sites are:
 
@@ -283,7 +280,7 @@ yaa receives no invented madd.
 Machine data must own all 61 one-word and 184 across-word rows with source
 ref, canonical ref, first and second qualities, boundary scope, structural
 owner, and authored-exception owner. Tests assert the exact partitions above,
-all five Aimma sites, the Aajami site, all four triple-hamza sites, both Jaa-Aal
+all five Aimma sites, all four triple-hamza sites, both Jaa-Aal
 sites, both kasr-plus-yaa sites, and every boundary state. They must also prove
 that Warsh always renders the eased onset as `ʔ̞` and rejects `tashil` as an
 extra-phoneme request.

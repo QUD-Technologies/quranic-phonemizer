@@ -71,6 +71,13 @@ badal and arid as simultaneous count causes whose received faces may be
 correlated by a route
 ([Al-Nashr, route correlations at a stop](https://islamweb.net/ar/library/content/70/102/%D9%81%D8%B5%D9%84-%D9%81%D9%8A-%D9%82%D9%88%D8%A7%D8%B9%D8%AF-%D9%81%D9%8A-%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%A7%D8%A8-%D9%85%D9%87%D9%85%D8%A9)).
 
+A stop can also make the length itself. Stopped on, the yaa of `ءَابَآءِيَ`
+(canonical `12:38:3`), `دُعَآءِيَ` (`71:6:3`) and `شُرَكَآءِيَ` (`16:27:7` and three
+more) is a long `i:` after hamza and receives `madd_badal`. Ibn al-Jazari keeps
+the badal lengths for the first two at a stop, because the yaa is originally
+sakin and its fatha is the incidental part. He says that he found no text for
+it and reasons it by analogy (Al-Nashr, vol. 1, p. 343).
+
 ## Modified badal and general ibdal are different
 
 The after-hamza origin survives an independently classified change to that

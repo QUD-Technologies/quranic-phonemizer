@@ -42,6 +42,9 @@ def _check_inserted(col: CellColumn, units: int) -> None:
 def _check_replaced_dropped(
     col: CellColumn, source: SourceView, split_units: set[int]
 ) -> None:
+    if col.slot_ids and not col.source_unit_ids and col.anchor_unit_id is not None:
+        # A letter of a spelled opening has a slot, but no character of its own.
+        return
     _require(
         bool(col.source_unit_ids),
         f"{col.status.value} column {col.id.value} spans no source unit",

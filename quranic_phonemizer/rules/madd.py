@@ -128,6 +128,18 @@ def _still_a_sakin(plan: Plan, slot) -> bool:
     return slot.onset is Onset.GEMINATE or not plan.voweled(slot.id)
 
 
+def _after_carriers(near: Neighbourhood, plan: Plan, at: SlotId):
+    """The next slot said after a long vowel: a consonant a hamza face
+    silenced is a carrier, not a stop."""
+    following = near.after(at)
+    while following is not None and (
+        plan.removed_by(following.id, Aspect.CONSONANT, Rule.IBDAL_HAMZA)
+        or plan.removed_by(following.id, Aspect.CONSONANT, Rule.TASHIL)
+    ):
+        following = near.after(following.id)
+    return following
+
+
 def _madd_of(
     near: Neighbourhood, plan: Plan, at: SlotId, boundaries: BoundaryPlan
 ) -> tuple[Rule, SlotId | None] | None:
@@ -154,13 +166,7 @@ def _madd_of(
         # final long vowel in its name still carries its natural madd.
         return (Rule.MADD_TABII, None)
 
-    following = near.after(at)
-    while following is not None and (
-        plan.removed_by(following.id, Aspect.CONSONANT, Rule.IBDAL_HAMZA)
-        or plan.removed_by(following.id, Aspect.CONSONANT, Rule.TASHIL)
-    ):
-        # A consonant a hamza face silenced is a carrier, not a stop.
-        following = near.after(following.id)
+    following = _after_carriers(near, plan, at)
     if following is None:
         return None
 
@@ -224,6 +230,11 @@ class MaddClass:
         if not self.additive_arid and slot is not None and plan.relengthened_long(at):
             if Annotation.BADAL in slot.annotations:
                 return None
+            following = _after_carriers(near, plan, at)
+            if following is not None and _stop_makes_quiescent(
+                near, following, boundaries, plan
+            ):
+                return _classify(Rule.MADD_ARID_LISSUKUN, at, following.id)
             if self.badal_is_effective and _is_started_badal(
                 near, plan, slot, boundaries
             ):

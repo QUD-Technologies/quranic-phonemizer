@@ -339,6 +339,7 @@ def _entries(inventory: Inventory, text: str) -> list:
     naql_script.project_initial_badal(text, entries)
     naql_script.project_latent_qata(text, entries)
     naql_script.project_article_naql(text, entries)
+    naql_script.project_assimilated_article(text, entries)
     naql_script.project_verse_final_host(text, entries)
     naql_script.project_joined_aw(text, entries)
     _project_marked_fatha(text, entries, wasl=wasl)
