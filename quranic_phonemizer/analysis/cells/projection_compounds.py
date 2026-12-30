@@ -12,6 +12,7 @@ from ..ids import CellColumnId
 from ..inscription import InscriptionFacts
 from .align import next_column_id
 from .dtos import CellRole, CellStatus, CellTier, CellWord
+from .projection_marks import DAGGER_ALIF
 
 _HAMZA_MARKS = frozenset({"ٔ", "ٕ"})
 _HAMZA_GLYPHS = frozenset("ءأإؤئٕٔ")
@@ -141,7 +142,8 @@ def _split_hamza_madd_column(column, word, facts, insc, pen, new_id):
             insc.glyphs[char.value].char
             for char in column.source_character_ids
             if char not in madd_chars
-            and insc.glyphs[char.value].kind is not GlyphKind.BASE
+            and insc.glyphs[char.value].kind
+            not in {GlyphKind.BASE, GlyphKind.SMALL_VOWEL}
         )
         hamza_text = column.text + retained_marks
     hamza = replace(
@@ -298,27 +300,44 @@ def fold_triple_hamza_badal(words, facts, pen):
     return tuple(out)
 
 
+def _combined_hamza(seat, hamza) -> tuple[str, CellStatus] | None:
+    """The text and status of a silent seat and the hamza written on it."""
+    if (
+        seat.text not in _SEATS
+        or seat.status is not CellStatus.DROPPED
+        or seat.owned_sound_ids
+        or seat.presented_sound_ids
+        or hamza.role is not CellRole.LETTER
+    ):
+        return None
+    if any(mark in hamza.text for mark in _HAMZA_MARKS):
+        return seat.text + hamza.text, CellStatus.PRESENT
+    if (
+        hamza.text in _HAMZA_GLYPHS
+        and hamza.status is CellStatus.REPLACED
+        and hamza.attached_to_column_id == seat.id
+    ):
+        # `اَ۬وْ` started on: the mark over the alif is read as a full hamza.
+        return hamza.text, CellStatus.REPLACED
+    return None
+
+
 def fold_combining_hamza_seats(words: tuple[CellWord, ...]) -> tuple[CellWord, ...]:
-    """A rasm seat plus combining hamza is one sounded hamza cell."""
+    """A rasm seat plus the hamza written on it is one sounded hamza cell."""
     out = []
     for word in words:
         columns = list(word.columns)
         at = 0
         while at + 1 < len(columns):
             seat, hamza = columns[at : at + 2]
-            if not (
-                seat.text in _SEATS
-                and seat.status is CellStatus.DROPPED
-                and not seat.owned_sound_ids
-                and not seat.presented_sound_ids
-                and hamza.role is CellRole.LETTER
-                and any(mark in hamza.text for mark in _HAMZA_MARKS)
-            ):
+            combined = _combined_hamza(seat, hamza)
+            if combined is None:
                 at += 1
                 continue
+            text, status = combined
             columns[at] = replace(
                 seat,
-                text=seat.text + hamza.text,
+                text=text,
                 source_character_ids=_unique(
                     (
                         *seat.source_character_ids,
@@ -331,7 +350,7 @@ def fold_combining_hamza_seats(words: tuple[CellWord, ...]) -> tuple[CellWord, .
                         *hamza.source_unit_ids,
                     )
                 ),
-                status=CellStatus.PRESENT,
+                status=status,
                 silence=None,
                 rule_occurrence_ids=_unique(
                     (
@@ -546,7 +565,50 @@ def fold_article_naql_madd(words: tuple[CellWord, ...], facts) -> tuple[CellWord
     return tuple(out)
 
 
+def _written_dagger(haraka, madd, insc) -> bool:
+    """Whether the mark cell already writes the length the next cell inserts."""
+    return (
+        haraka.role is CellRole.HARAKA
+        and tuple(
+            insc.glyphs[char.value].char for char in haraka.source_character_ids
+        ) == ("َ", DAGGER_ALIF)
+        and madd.role is CellRole.MADD
+        and madd.status is CellStatus.INSERTED
+        and set(madd.owned_sound_ids) <= set(haraka.presented_sound_ids)
+    )
+
+
+def split_written_daggers(
+    words: tuple[CellWord, ...], insc: InscriptionFacts
+) -> tuple[CellWord, ...]:
+    """Carry a naql article's long vowel on the dagger alif written for it."""
+    out = []
+    for word in words:
+        columns = list(word.columns)
+        for at, (haraka, madd) in enumerate(zip(columns, columns[1:])):
+            if not _written_dagger(haraka, madd, insc):
+                continue
+            fatha, dagger = haraka.source_character_ids
+            columns[at] = replace(
+                haraka,
+                text=insc.glyphs[fatha.value].char,
+                source_character_ids=(fatha,),
+            )
+            columns[at + 1] = replace(
+                madd,
+                text=DAGGER_ALIF,
+                source_character_ids=(dagger,),
+                source_unit_ids=haraka.source_unit_ids,
+                status=CellStatus.PRESENT,
+                anchor_unit_id=None,
+                side=None,
+            )
+        out.append(replace(word, columns=tuple(columns)))
+    return tuple(out)
+
+
 def project_warsh_compounds(words, facts, insc, pen):
+    words = split_written_daggers(words, insc)
     words = fold_naql_badal_alif_daggers(words, facts)
     words = fold_triple_hamza_badal(words, facts, pen)
     words = split_hamza_madd_carriers(words, facts, insc, pen)
@@ -561,4 +623,5 @@ __all__ = [
     "fold_triple_hamza_badal",
     "project_warsh_compounds",
     "split_hamza_madd_carriers",
+    "split_written_daggers",
 ]

@@ -76,6 +76,21 @@ CASES = (
         sound_rules={"a[3]": R("naql")},
         absent_sound_rules={"w": R("naql")},
     ),
+    # Warsh: فَانظُرِ اِلَىٰ
+    StateCase(id="sakin-raa", site=Site(warsh=("2:259", (37, 38))), states={
+        "joined": Expect(
+            read=explicit(ibtidaa=37, waqf=38),
+            phonemes=("f a ŋ ðˤ u r i", "l a:"),
+            char_rules={"ر": R("tarqeeq"), "ا[2]": R("naql")},
+            sound_rules={"r": R("tarqeeq"), "i": R("naql")},
+        ),
+        "stopped-before": Expect(
+            read=explicit(ibtidaa=37, waqf=(37, 38)),
+            phonemes=("f a ŋ ðˤ u rˤ", "ʔ i l a:"),
+            char_rules={"ر": R("tafkheem")},
+            sound_rules={"rˤ": R("tafkheem")},
+        ),
+    }),
     # Warsh: اِ۬لَارْضِ
     StateCase(id="article-alard", site=Site(warsh=("2:11", (7,))), states={
         "joined": Expect(
@@ -200,7 +215,7 @@ VARIANT_CASES = (
         faces={
             "hamza": Expect(
                 read=explicit(ibtidaa=4),
-                phonemes="ʔ a ll u: l ɛ:",
+                phonemes="ʔ a l u: l ɛ:",
                 sound_rules={"ʔ": R("hamza_wasl_fatha")},
             ),
             "lam": Expect(

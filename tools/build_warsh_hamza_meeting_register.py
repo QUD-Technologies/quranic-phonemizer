@@ -36,7 +36,6 @@ NAFI_ONLY = {
 NAFI_ONLY_ONE_WORD = {"43:19:8": "A+U"}
 
 AIMMA = {"9:12:11", "21:73:2", "28:5:10", "28:41:2", "32:24:3"}
-AAJAMI = {"41:44:9"}
 TRIPLE = {"7:123:3", "20:71:2", "26:49:2", "43:58:2"}
 JAA_AAL = {"15:61:3", "54:41:3"}
 KASR_YAA = {"2:31:13", "24:33:33"}
@@ -84,7 +83,6 @@ def _one_word_rows(package):
                     continue
                 exception = (
                     "aimma" if canonical in AIMMA else
-                    "aajami" if canonical in AAJAMI else
                     "triple" if canonical in TRIPLE else None
                 )
                 owner = "hamza_dhat_fath" if pair == "A+A" and exception is None else "fixed_tashil"

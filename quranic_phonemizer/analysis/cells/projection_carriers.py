@@ -141,7 +141,14 @@ def _new_carrier(columns, seat, cell, value, facts, slot_of_unit, pen, insc, nex
         else text
     )
     carrier = _inserted_carrier(next_id, seat, cell.sound_id, inserted_text)
-    columns.insert(at + 1, carrier)
+    after = at + 1
+    while (
+        after < len(columns)
+        and columns[after].role is CellRole.HARAKA
+        and columns[after].attached_to_column_id == seat.id
+    ):
+        after += 1
+    columns.insert(after, carrier)
     return carrier, text, next_id + 1
 
 
@@ -296,8 +303,8 @@ def _ensure_one_carrier(
     for changed in (seat, carrier):
         at = next(i for i, column in enumerate(columns) if column.id == changed.id)
         columns[at] = changed
-    ids = {carrier.id}
-    if seat.role in {CellRole.HARAKA, CellRole.TANWEEN}:
+    ids = {carrier.id, *(c.id for c in span if c.role is CellRole.HARAKA)}
+    if seat.role is CellRole.HARAKA:
         ids.add(seat.id)
     sounds[sound_index] = replace(
         cell, column_ids=tuple(c.id for c in columns if c.id in ids)

@@ -15,8 +15,8 @@ def test_the_one_word_register_is_the_documented_sixty_one():
         ("A", "U"): 4,
     })
     assert Counter(row.owner for row in rows) == Counter({
-        "hamza_dhat_fath": 20,
-        "fixed_tashil": 41,
+        "hamza_dhat_fath": 21,
+        "fixed_tashil": 40,
     })
 
 
@@ -68,8 +68,7 @@ def test_every_authored_exception_is_closed():
     by_exception = {
         name: {row.canonical for row in meeting_rows() if row.exception == name}
         for name in (
-            "aimma", "aajami", "triple", "jaa_aal", "kasr_yaa",
-            "long_badal",
+            "aimma", "triple", "jaa_aal", "kasr_yaa", "long_badal",
         )
     }
     assert by_exception == {
@@ -77,7 +76,6 @@ def test_every_authored_exception_is_closed():
             Location(9, 12, 11), Location(21, 73, 2), Location(28, 5, 10),
             Location(28, 41, 2), Location(32, 24, 3),
         },
-        "aajami": {Location(41, 44, 9)},
         "triple": {
             Location(7, 123, 3), Location(20, 71, 2),
             Location(26, 49, 2), Location(43, 58, 2),
@@ -115,7 +113,7 @@ def test_every_row_carries_the_machine_contract():
         assert row.second.name in {"A", "I", "U"}
         assert row.scope in {"one_word", "joined_words", "joined_ayahs"}
         assert row.owner
-        assert row.exception in {None, "aimma", "aajami", "triple", "jaa_aal", "kasr_yaa", "long_badal"}
+        assert row.exception in {None, "aimma", "triple", "jaa_aal", "kasr_yaa", "long_badal"}
 
 
 def test_damm_kasr_register_does_not_promote_wasl_starts_to_qata():

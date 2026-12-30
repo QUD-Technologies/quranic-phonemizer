@@ -19,6 +19,8 @@ MAQSURA = "ى"
 TATWEEL = "ـ"
 ISHMAM_MARK = "۫"
 VOWEL_ISHMAM_MARK = "۬"
+#: The madds whose length writes no maddah.
+_PLAIN_MADDS = frozenset({"madd_tabii", "madd_badal"})
 
 
 def _merged_carrier(base: CellColumn, mark: CellColumn) -> CellColumn:
@@ -114,18 +116,15 @@ def clean_structural_marks(word: CellWord) -> CellWord:
 
 
 def fold_vowel_ishmam_presenter(word: CellWord) -> CellWord:
-    """Remove the `س۬يء` quality witness as an independent cell.
+    """Write the `س۬يء` quality witness on its consonant, as other marks are.
 
-    Its vowel is owned by the following yaa carrier.  Once carrier projection
-    has attached this soundless presenter to that madd column, retain the
-    source ids on the carrier and remap the sound to the carrier alone.  The
-    source mark remains available in the inscription/source views; transformed
-    cells expose only semantic sound or orthography.
+    Its vowel is owned and shown by the yaa carrier after it, so the witness
+    is no cell of its own and presents no sound.
     """
-    rider = next(
+    index = next(
         (
-            column
-            for column in word.columns
+            index
+            for index, column in enumerate(word.columns)
             if column.text == VOWEL_ISHMAM_MARK
             and column.role is CellRole.HARAKA
             and not column.owned_sound_ids
@@ -133,37 +132,37 @@ def fold_vowel_ishmam_presenter(word: CellWord) -> CellWord:
         ),
         None,
     )
-    if rider is None:
+    if index is None:
         return word
-    host = next(
+    rider = word.columns[index]
+    carrier = next(
+        column for column in word.columns
+        if column.id == rider.attached_to_column_id
+    )
+    seat = next(
         (
-            column for column in word.columns
-            if column.id == rider.attached_to_column_id
-            and column.role is CellRole.MADD
+            column for column in reversed(word.columns[:index])
+            if column.tier is CellTier.MAIN
         ),
         None,
     )
-    if host is None:
+    if seat is None or carrier.role is not CellRole.MADD:
         return word
-    merged = replace(
-        host,
-        source_character_ids=tuple(dict.fromkeys(
-            (*rider.source_character_ids, *host.source_character_ids)
-        )),
-        source_unit_ids=tuple(dict.fromkeys(
-            (*rider.source_unit_ids, *host.source_unit_ids)
-        )),
+    marked = replace(
+        seat,
+        text=seat.text + rider.text,
+        source_character_ids=(
+            *seat.source_character_ids, *rider.source_character_ids
+        ),
+        source_unit_ids=(*seat.source_unit_ids, *rider.source_unit_ids),
         rule_occurrence_ids=tuple(dict.fromkeys(
-            (*rider.rule_occurrence_ids, *host.rule_occurrence_ids)
-        )),
-        presented_sound_ids=tuple(dict.fromkeys(
-            (*rider.presented_sound_ids, *host.presented_sound_ids)
+            (*seat.rule_occurrence_ids, *rider.rule_occurrence_ids)
         )),
     )
     columns = tuple(
-        merged if column.id == host.id else column for column in word.columns
+        marked if column.id == seat.id else column for column in word.columns
     )
-    return _remap_column(replace(word, columns=columns), rider.id, host.id)
+    return _remap_column(replace(word, columns=columns), rider.id, carrier.id)
 
 
 def _shared_silence_host(rider, by_id, facts):
@@ -331,8 +330,13 @@ def _rule_names(col: CellColumn, facts: AnalysisFacts) -> set[str]:
     }
 
 
+def _is_plain_madd(col: CellColumn, facts: AnalysisFacts) -> bool:
+    madds = {name for name in _rule_names(col, facts) if name.startswith("madd_")}
+    return bool(madds) and madds <= _PLAIN_MADDS
+
+
 def transform_plain_madd(words, facts: AnalysisFacts):
-    """A munfasil shortened to tabii at waqf no longer displays a maddah."""
+    """A munfasil left as a tabii or a badal at waqf displays no maddah."""
     return tuple(
         replace(
             word,
@@ -349,11 +353,7 @@ def transform_plain_madd(words, facts: AnalysisFacts):
                 if (
                     col.role is CellRole.MADD
                     and MADD_SIGN in col.text
-                    and "madd_tabii" in _rule_names(col, facts)
-                    and not any(
-                        name != "madd_tabii" and name.startswith("madd_")
-                        for name in _rule_names(col, facts)
-                    )
+                    and _is_plain_madd(col, facts)
                 )
                 else col
                 for col in word.columns

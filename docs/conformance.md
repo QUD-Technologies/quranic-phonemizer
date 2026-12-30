@@ -123,9 +123,9 @@ register generated from the supplied script families and canonical hosts:
 - 308 adjacent-ayah short-qata edges: 306 tanwin-final hosts, the one written
   moved haraka of `وَانْحَرِ` before 108:3, and one spelled-opening edge at
   canonical 29:1 -> 29:2. Five further latent verse starts open a surah and
-  join nothing. The spelled-opening edge does not perform naql: a
-  disjoined-letter opening ends as it would at a pause, so `اَحَسِبَ` keeps
-  its restored qata even when the reader runs on.
+  join nothing. Naql moves the fatha of `اَحَسِبَ` onto the
+  meem that ends the opening's last letter name when the reader runs on; at a
+  stop on the opening the qata returns.
 - Of 227 selected-script initial-long shapes (177 A, 47 U, and 3 I), 224 are
   badal mughayyar bin-naql: 208 within ayahs and 16 across ayah edges. The
   other three are hamza-meeting forms at 2:140:14, 20:22:10, and 58:13:1.
@@ -145,6 +145,17 @@ tables: dad is not a qalqala letter, so waqf on `اِ۬لَارْضِ` ends
 `l a rˤ dˤ` with no release. The received `عَاداٗ اَ۬لُّاول۪ىٰ` junction reads
 the written assimilation: the tanwin noon merges into the naql-voweled
 geminate lam by idgham bila ghunnah, outside the tanwin repair register.
+
+## Cells across the readings
+
+`tests/conformance/test_cell_agreement.py` compares every word that Hafs and
+Warsh read with the same sounds, between neighbours with the same sounds, in
+connected reading and with a stop and a start at each word. Its transformed
+cells must name the same letters, own and show the same sounds, and carry the
+same rules. The script differences it accepts are listed in that file with
+their reasons. No cell may be shown as read while it neither owns nor shows a
+sound. Surahs 78 to 114 run in the ordinary suite and the rest with
+`--runslow`.
 
 ## Verse mode
 

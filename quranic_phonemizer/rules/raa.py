@@ -218,6 +218,9 @@ def _ordinary_is_heavy(near, slot, plan, boundaries, always_heavy) -> bool:
     own = None if plan.merged_away(slot.id, Aspect.VOWEL) else state.quality
     if own in {Quality.I, Quality.TAQLIL, Quality.KUBRA}:
         return False
+    if _performed_quality(slot, slot.id, plan, near, boundaries) is Quality.I:
+        # Naql gave the quiescent raa the kasra of the hamza after it.
+        return False
     if own is Quality.U:
         return True
     if own is Quality.A:

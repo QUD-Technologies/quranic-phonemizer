@@ -8,8 +8,10 @@ import pytest
 
 import quranic_phonemizer as package
 from quranic_phonemizer import (
+    KhilafError,
     Phonemizer,
     Result,
+    UnknownExtraPhoneme,
     UnknownRule,
     UnknownStopSign,
     available_stop_signs,
@@ -319,6 +321,29 @@ def test_unavailable_stop_names_fail_before_boundary_resolution(monkeypatch):
         "['preferred_stop', 'unknown'] is not available for warsh/uthmani; "
         "available stop signs: ['verse', 'optional_stop']"
     )
+
+
+def test_an_unpackaged_script_names_the_packaged_ones():
+    with pytest.raises(ValueError, match=r"not packaged for warsh.*uthmani"):
+        Phonemizer(riwayah="warsh", script="indopak")
+
+
+@pytest.mark.parametrize("variants", (["dhat_yaa"], "dhat_yaa=fath"))
+def test_variants_that_are_not_a_mapping_are_named(variants):
+    with pytest.raises(TypeError, match="variants takes a dict"):
+        Phonemizer(riwayah="warsh", variants=variants)
+
+
+def test_a_bare_name_is_not_read_letter_by_letter():
+    with pytest.raises(UnknownExtraPhoneme, match="sequence of names"):
+        Phonemizer(extra_phonemes="imala")
+    with pytest.raises(UnknownStopSign, match="sequence of names"):
+        Phonemizer().analyse("1:1", stop_signs="verse")
+
+
+def test_an_unknown_option_raises_the_public_error():
+    with pytest.raises(KhilafError, match="not an option"):
+        Phonemizer(variants={"daaf_haraka": "kasra"})
 
 
 @pytest.mark.parametrize("spelling", ["recited", "all", ""])

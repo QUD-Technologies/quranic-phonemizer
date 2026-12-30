@@ -123,6 +123,9 @@ def _one_word(reading, drafts, scribe, span, row: MeetingRow) -> None:
         second.onset = Onset.TASHIL
 
 
+_HARAKA_ROLES = frozenset({"fatha", "damma", "kasra"})
+
+
 def _cluster_offsets(reading, cluster_index: int) -> frozenset[int]:
     cluster = reading.clusters[cluster_index]
     return frozenset((cluster.offset, *(mark.offset for mark in cluster.marks)))
@@ -144,11 +147,16 @@ def _restore_right_qata(reading, texts, drafts, scribe, right, row: MeetingRow):
             cluster=first_cluster, onset_declared=True, nucleus_declared=True,
         )
         drafts.insert(drafts.index(right[0]), second)
-        scribe.retarget(_cluster_offsets(reading, first_cluster), right, second)
+        # The word's own marks may have been read as the first qata's.
+        scribe.retarget(_cluster_offsets(reading, first_cluster), drafts, second)
         cluster = reading.clusters[first_cluster]
         scribe.evidence(cluster.offset, second, SlotFact.LETTER)
         for mark in cluster.marks:
             scribe.decoration(mark.offset, second)
+        if not scribe.evidence_offsets(second, SlotFact.VOWEL_QUALITY):
+            for mark in cluster.marks:
+                if mark.role in _HARAKA_ROLES:
+                    scribe.evidence(mark.offset, second, SlotFact.VOWEL_QUALITY)
         # A bare selected-source qata can precede a yaa whose explicit shadda
         # was parsed as part of the collapsed carrier shape.  Restoring the
         # qata must leave that following yaa geminated (not turn إِيَّاكم

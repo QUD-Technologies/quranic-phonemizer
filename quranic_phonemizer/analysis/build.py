@@ -58,11 +58,21 @@ def _sound_occurrences(facts: AnalysisFacts) -> list[list[int]]:
     return [sorted(set(occs)) for occs in out]
 
 
-def _word_texts(insc: InscriptionFacts, n_words: int) -> list[str]:
+def _word_texts(
+    insc: InscriptionFacts, n_words: int, spanning: set[int]
+) -> list[str]:
+    """The written text of each word. One that spans two written words keeps
+    the space between them."""
     parts: list[list[str]] = [[] for _ in range(n_words)]
+    space = False
     for glyph in insc.glyphs:
-        if glyph.word is not None:
-            parts[glyph.word].append(glyph.char)
+        if glyph.word is None:
+            space = space or glyph.char == " "
+            continue
+        if space and glyph.word in spanning and parts[glyph.word]:
+            parts[glyph.word].append(" ")
+        space = False
+        parts[glyph.word].append(glyph.char)
     return ["".join(chars) for chars in parts]
 
 
@@ -234,7 +244,10 @@ def build_bundle(
 
     sound_word = _sound_word(facts)
     sound_occ = _sound_occurrences(facts)
-    texts = _word_texts(insc, len(session.score.words))
+    texts = _word_texts(insc, len(session.score.words), {
+        index for index, public_ref in enumerate(session.public_refs)
+        if "-" in public_ref
+    })
 
     return AnalysisBundle(
         ref=ref,

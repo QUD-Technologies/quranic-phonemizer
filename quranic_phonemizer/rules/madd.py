@@ -94,10 +94,17 @@ class IltiqaShortening:
             if following is None:
                 return None
             behind_wasl = True
+        occurrence = Occurrence(
+            mint(Rule.ILTIQA_SHORTENING, at),
+            Rule.ILTIQA_SHORTENING,
+            (at,),
+            (following.id,),
+        )
         if plan.removed_by(
             following.id, Aspect.CONSONANT, Rule.IBDAL_HAMZA
         ):
-            return None
+            # The long heard here is the hamza's; this one is only written.
+            return Verdict(occurrence, ())
         if not (
             _opens_on_a_sakin(following)
             or behind_wasl and Annotation.NAQL in following.annotations
@@ -106,15 +113,7 @@ class IltiqaShortening:
         inclined = slot.nucleus.quality in {Quality.TAQLIL, Quality.KUBRA}
         effect = (Realize(at, Aspect.VOWEL, Vowel(Quality.A))
                   if inclined else Relength(at, Length.SHORT))
-        return Verdict(
-            Occurrence(
-                mint(Rule.ILTIQA_SHORTENING, at),
-                Rule.ILTIQA_SHORTENING,
-                (at,),
-                (following.id,),
-            ),
-            (effect,),
-        )
+        return Verdict(occurrence, (effect,))
 def _opens_on_a_sakin(slot) -> bool:
     """A geminate consonant is a sakin plus a voweled one, so `ٱلَّذِى` meets a
     preceding madd with a sakin exactly as a written sukun would."""
@@ -126,6 +125,18 @@ def _still_a_sakin(plan: Plan, slot) -> bool:
     to `ٱللَّهُ` the meem of `الٓمٓ` takes a fatha. A geminate's sakin is its
     first half, so a vowel on the letter's own nucleus leaves it standing."""
     return slot.onset is Onset.GEMINATE or not plan.voweled(slot.id)
+
+
+def _after_carriers(near: Neighbourhood, plan: Plan, at: SlotId):
+    """The next slot said after a long vowel: a consonant a hamza face
+    silenced is a carrier, not a stop."""
+    following = near.after(at)
+    while following is not None and (
+        plan.removed_by(following.id, Aspect.CONSONANT, Rule.IBDAL_HAMZA)
+        or plan.removed_by(following.id, Aspect.CONSONANT, Rule.TASHIL)
+    ):
+        following = near.after(following.id)
+    return following
 
 
 def _madd_of(
@@ -154,13 +165,7 @@ def _madd_of(
         # final long vowel in its name still carries its natural madd.
         return (Rule.MADD_TABII, None)
 
-    following = near.after(at)
-    while following is not None and (
-        plan.removed_by(following.id, Aspect.CONSONANT, Rule.IBDAL_HAMZA)
-        or plan.removed_by(following.id, Aspect.CONSONANT, Rule.TASHIL)
-    ):
-        # A consonant a hamza face silenced is a carrier, not a stop.
-        following = near.after(following.id)
+    following = _after_carriers(near, plan, at)
     if following is None:
         return None
 
@@ -224,6 +229,11 @@ class MaddClass:
         if not self.additive_arid and slot is not None and plan.relengthened_long(at):
             if Annotation.BADAL in slot.annotations:
                 return None
+            following = _after_carriers(near, plan, at)
+            if following is not None and _stop_makes_quiescent(
+                near, following, boundaries, plan
+            ):
+                return _classify(Rule.MADD_ARID_LISSUKUN, at, following.id)
             if self.badal_is_effective and _is_started_badal(
                 near, plan, slot, boundaries
             ):

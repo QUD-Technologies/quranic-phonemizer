@@ -35,7 +35,6 @@ REPEATED_HEAVY = frozenset({
     Location(71, 11, 4),
 })
 OTHER_ASHIR = frozenset({
-    Location(22, 13, 10),
     Location(26, 214, 2),
     Location(58, 22, 21),
 })
@@ -62,7 +61,7 @@ def test_fixed_register_subtotals_and_exact_members_are_stable():
         (Location(4, 102, 26), 1)
     }
     assert PROFILE.by_owner["raa_fixed_other_ashir_light"] == _keys(OTHER_ASHIR)
-    assert sum(map(len, PROFILE.by_owner.values())) == 129
+    assert sum(map(len, PROFILE.by_owner.values())) == 128
 
 
 def test_no_fixed_target_has_two_weight_owners():
@@ -148,4 +147,4 @@ def test_systematic_consumer_counts_match_the_research():
             )
             for owner, _ in systematic_sites(built.score, plan, profile):
                 counts[owner] += 1
-    assert counts == {"raa_fathatan": 259, "raa_damma": 836}
+    assert counts == {"raa_fathatan": 259, "raa_damma": 837}

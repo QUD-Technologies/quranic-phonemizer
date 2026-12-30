@@ -51,9 +51,17 @@ _LONG_BASES = frozenset(
     }
 )
 
+#: The base of `اَ۬لِاسْمُ`: its deleted hamza is another wasl hamza, so its lam
+#: takes a kasra to separate two sakins rather than by naql.
+_WASL_BASE = "سم"
+
 #: The one verse-final host written with its moved vowel: source `وَانْحَرِ`
 #: before the latent `اِنَّ` opening the next verse.
 _VERSE_FINAL_HOSTS = {"وَانْحَرِ": Quality.I}
+
+#: The one naql article written with the shadda of the tanween noon that
+#: assimilates into it: `عَاداٗ اَ۬لُّاول۪ىٰ`. Started on, its lam is single.
+_ASSIMILATED_ARTICLE = "اَ۬لُّاول۪ىٰ"
 
 #: The one naql between two words the script writes as one token.
 _JOINED_AW_AMINA = "أَوَاَمِنَ"
@@ -168,6 +176,18 @@ def project_joined_aw(text: str, entries: list) -> None:
     )
 
 
+def project_assimilated_article(text: str, entries: list) -> None:
+    """The shadda records the joined idgham, not a geminate lam."""
+    if not text.startswith(_ASSIMILATED_ARTICLE):
+        return
+    entries[text.index("ّ")] = MarkEntry(
+        role="shadda",
+        cls=GraphemeClass.SHADDA,
+        decorates="host",
+        attests=True,
+    )
+
+
 def _skeleton(text: str) -> str:
     return "".join(char for char in text if char not in _NON_SKELETON)
 
@@ -237,6 +257,11 @@ def project_article_naql(text: str, entries: list) -> None:
         return
     if carrier >= len(text) or text[carrier] not in "اٰ":
         return
+    if _skeleton(text[carrier + 1 :]) == _WASL_BASE:
+        entries[carrier] = LetterEntry(
+            CanonLetter.HAMZA, onset=Onset.WASL, seat=True
+        )
+        return
     long_base = text[carrier] == "ٰ" or _skeleton(text[carrier + 1 :]) in _LONG_BASES
     entries[carrier] = MarkEntry(
         role="naql_qata_rasm",
@@ -260,6 +285,7 @@ __all__ = [
     "latent_qata_badal_quality",
     "latent_qata_quality",
     "project_article_naql",
+    "project_assimilated_article",
     "project_joined_aw",
     "project_latent_qata",
     "project_verse_final_host",

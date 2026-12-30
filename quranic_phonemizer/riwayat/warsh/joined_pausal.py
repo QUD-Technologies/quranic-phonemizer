@@ -45,6 +45,12 @@ def _plural_meem(span) -> bool:
     )
 
 
+def _short_damma(draft) -> bool:
+    """The plural meem's vowel, unlike the long one of `هُمَا` or the fatha of
+    `خَتَمَ`."""
+    return draft.nucleus.is_short and draft.nucleus.quality is Quality.U
+
+
 def _before_wasl(spans, index: int) -> bool:
     return (
         index + 1 < len(spans)
@@ -80,7 +86,10 @@ def supply_joined_pausal(reading, drafts, lexicon, scribe, selection) -> None:
         if "مُۥٓ" in text and _plural_meem(span):
             span[-1].nucleus = Nucleus.joined_only_long(Quality.U)
             span[-1].annotations |= {Annotation.MIM_AL_JAM}
-        elif _plural_meem(span) and _before_wasl(spans, word):
+        elif (
+            _plural_meem(span) and _short_damma(span[-1])
+            and _before_wasl(spans, word)
+        ):
             _demote_boundary_damma(span, scribe)
 
         shape = yaa_zawaid_shape(text)

@@ -1,5 +1,6 @@
 """Quranic phonemizer. `Phonemizer(...).analyse(ref)` is the entry point."""
 from .analysis.facade import (
+    KhilafError,
     Phonemizer,
     Result,
     UnknownExtraPhoneme,
@@ -23,6 +24,7 @@ from .model.address import (
 from .stop_editions import UnknownStopEdition
 
 __all__: list[str] = [
+    "KhilafError",
     "KhilafId",
     "Option",
     "Phonemizer",

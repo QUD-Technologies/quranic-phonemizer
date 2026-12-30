@@ -83,11 +83,18 @@ def _silenced_targets(index: _ColumnIndex, edge):
         if edge.aspect is Aspect.VOWEL
         else {CellRole.LETTER}
     )
+    occurrence = OccurrenceId(edge.by)
+    spelled = (
+        col for col in index.silenced.get(occurrence, ()) if col.slot_ids
+    )
     return [
-        col
-        for col in index.in_slots(edge.slots)
-        if not isinstance(col.silence, LiteralSilence)
-        and (col.role in roles or col.silence == OccurrenceId(edge.by))
+        *(
+            col
+            for col in index.in_slots(edge.slots)
+            if not isinstance(col.silence, LiteralSilence)
+            and (col.role in roles or col.silence == occurrence)
+        ),
+        *spelled,
     ]
 
 
@@ -97,8 +104,8 @@ def _modifier_targets(index: _ColumnIndex, facts, modifier):
         isinstance(modifier, Relengthened)
         and facts.occurrences[modifier.by].rule is Rule.ILTIQA_SHORTENING
     )
-    if carrier_only:
-        return list(index.silenced.get(occurrence, ()))
+    if carrier_only and occurrence in index.silenced:
+        return list(index.silenced[occurrence])
     targets = index.sound(modifier.sound)
     if isinstance(modifier, Classified) or isinstance(
         facts.sounds[modifier.sound].value, Vowel
@@ -147,6 +154,14 @@ def _place_rules(
         for col in _modifier_targets(index, facts, modifier):
             if occurrence not in placed[col.id.value]:
                 placed[col.id.value].append(occurrence)
+    for occurrence, columns in index.silenced.items():
+        if (
+            isinstance(occurrence, OccurrenceId)
+            and facts.occurrences[occurrence.value].rule is Rule.ILTIQA_SHORTENING
+        ):
+            for col in columns:
+                if occurrence not in placed[col.id.value]:
+                    placed[col.id.value].append(occurrence)
     return tuple(
         replace(
             w,

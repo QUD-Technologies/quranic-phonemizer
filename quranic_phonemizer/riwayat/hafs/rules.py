@@ -32,7 +32,7 @@ from ...rules.madd import (
 )
 from ...rules.meem_sakinah import GhunnahMushaddadah, MeemSakinah
 from ...rules.noon_sakinah import IkhfaaWeight, NoonSakinah
-from ...rules.pausal_glide import PausalGlide
+from ...rules.pausal_glide import PausalGlide, PausalGlideBadal
 from ...rules.qalqala import Qalqala
 from ...rules.tafkheem import Emphasis, Weight
 from ...rules.wasl import (
@@ -89,7 +89,7 @@ def _build() -> RuleSet:
                        )),
             ),
             Phase.LENGTH: (
-                PausalGlide(), IltiqaShortening(),
+                PausalGlideBadal(), PausalGlide(), IltiqaShortening(),
                 MaddLazimIbdal(madd_tasheel.locations, madd_tasheel.default),
                 MaddClass(), MaddClass(additive_arid=True), MaddLeen(),
                 MaddBadal(), MaddSilah(), IwadLength(),

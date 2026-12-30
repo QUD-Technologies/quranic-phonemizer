@@ -40,7 +40,8 @@ reader = Phonemizer(
 
 Construction validates riwayah, script, variants, optional phonemes, and stop
 edition before a request is run. `UnknownExtraPhoneme`, `UnknownRiwayah`, and
-`UnknownStopEdition` are public `ValueError` subclasses.
+`UnknownStopEdition` are public `ValueError` subclasses. An unknown variant or
+option raises `KhilafError`, also a public `ValueError`.
 
 ## Configuration-scoped catalogues
 

@@ -43,6 +43,8 @@ For a sakin raa, apply the ordinary shared raa law after boundary resolution:
 - an original preceding kasra makes it light unless a following same-word
   isti'la consonant owns a fixed-heavy result;
 - an incidental kasra does not lighten it;
+- a kasra that naql moves onto it makes it light, as in `فَانظُرِ اِلَىٰ`: the
+  raa then carries that kasra, and it is sakin and heavy again at waqf;
 - rawm retains the wasl vowel law; and
 - full-sukun waqf re-evaluates the now-sakin raa from its surviving same-word
   context.
@@ -81,7 +83,7 @@ lists of Unicode spellings:
 | Owner | Target | Selected-corpus acceptance count |
 | --- | --- | ---: |
 | `raa_fathatan` | Otherwise eligible raa carrying fathatan | 259 |
-| `raa_damma` | Otherwise eligible raa carrying damma or dammatan | 836 |
+| `raa_damma` | Otherwise eligible raa carrying damma or dammatan | 837 |
 
 The five-word register and `raa_sihra` are excluded from `raa_fathatan`. Named
 lexical and pausal owners are excluded from both. At a word-final dammed raa,
@@ -203,7 +205,7 @@ owners:
 | Heavy | Every `إِبْرَاهِيم` (69), `إِسْرَائِيل` (43), and `عِمْرَان` (3) | 115 |
 | Heavy | `ضِرَاراٗ` 2:231 and 9:107; `فِرَاراٗ` 18:18, 33:13, 71:6; `اُ۬لْفِرَارُ` 33:16; `إِسْرَاراٗ` 71:9; `مِّدْرَاراٗ` 6:6, 11:52, 71:11 | 10 |
 | Light | `حِذْرَهُمْ`, 4:102 | 1 |
-| Light | Other `عشير` family sites: 22:13, 26:214, 58:22 | 3 |
+| Light | Other `عشير` family sites: 26:214, 58:22 | 2 |
 
 Al-Wafi identifies the three foreign-name families, `إِرَم`, and the repeated-
 raa forms as exceptions to the structural tarqeeq law
@@ -292,7 +294,7 @@ canonical facts and authored registers, never from the source's visual marks.
 
 - Store structural predicates separately from finite authored registers.
 - Store source and canonical coordinates separately for every finite fixture.
-- Assert the 259 and 836 systematic counts after excluding every named owner.
+- Assert the 259 and 837 systematic counts after excluding every named owner.
 - Assert every finite subtotal and reject duplicate ownership of one raa.
 - Test an attached `بِ` or `لِ` alone, after waw, after the interrogative
   hamza, and before the article.

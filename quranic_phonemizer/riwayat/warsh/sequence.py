@@ -28,7 +28,7 @@ def _release_combining_hamza_seats(inventory, text, entries) -> None:
         if (
             isinstance(entry, LetterEntry)
             and entry.letter in {CanonLetter.WAW, CanonLetter.YA}
-            and text[index + 1] == "ْ"
+            and text[index + 1] in {"ْ", "ٓ"}
             and text[index + 2] in inventory.combining_hamza
         ):
             entries[index] = replace(entry, seat=False)
@@ -339,6 +339,7 @@ def _entries(inventory: Inventory, text: str) -> list:
     naql_script.project_initial_badal(text, entries)
     naql_script.project_latent_qata(text, entries)
     naql_script.project_article_naql(text, entries)
+    naql_script.project_assimilated_article(text, entries)
     naql_script.project_verse_final_host(text, entries)
     naql_script.project_joined_aw(text, entries)
     _project_marked_fatha(text, entries, wasl=wasl)

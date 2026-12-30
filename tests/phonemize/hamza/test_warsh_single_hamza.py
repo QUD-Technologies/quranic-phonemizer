@@ -44,6 +44,15 @@ CASES = (
         sound_rules={"w": R("ibdal_hamza")},
         absent_sound_rules={"w": R("madd_tabii")},
     ),
+    # Warsh: تَاتِينَا
+    Case(
+        id="sakin-root-after-a-hijr",
+        site=Site(warsh=("15:7", (2,))),
+        read=isolated(),
+        phonemes="t a: t i: n a:",
+        char_rules={"ا[1]": R("ibdal_hamza", "madd_tabii")},
+        sound_rules={"a:[1]": R("ibdal_hamza", "madd_tabii")},
+    ),
     # Warsh: بِيسَمَا
     Case(
         id="bis",

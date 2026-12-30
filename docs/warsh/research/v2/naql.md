@@ -87,6 +87,11 @@ Representative exact source cases are:
 | Feminine taa | `بَغَتِ اِحْد۪يٰهُمَا`, 49:9:9-10 | 49:9:9-10 | `... t i ħ d ɛ: ...`; the omitted final nucleus is the ordinary selected Warsh taqlil result |
 | Leen waw | `تَعَالَوَاْ اَتْلُ`, 6:152:2-3 | 6:151:2-3 | `... w a t l u`; the transferred A is on the existing waw host and the qata onset is absent |
 
+The closing sakin meem of the opening `أَلَٓمِّٓۖ` is an ordinary host too: joined
+to `اَحَسِبَ`, source 29:1:1-2, canonical 29:1:1 and 29:2:1, it reads
+`... m̃ i: m a ħ a s i b a`. The long I before the meem is then no longer
+followed by a sakin, and takes `madd_tabii` as it does before `اِ۬للَّهُ` at 3:1.
+
 In the last row the canonical host is a consonantal leen waw, it receives
 short A, and the following qata is silenced.
 

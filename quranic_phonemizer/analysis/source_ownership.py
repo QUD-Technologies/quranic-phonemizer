@@ -20,7 +20,7 @@ from .derivations import (
 from .facts import AnalysisFacts
 from .inscription import InscriptionFacts, Witnessed
 from .source_dtos import LetterUnitKind, LiteralSilence, Silence
-from .source_units import Tokenization
+from .source_units import IQLAB_MEEM, Tokenization
 
 #: A base letter's canonical identity, read off its rasm glyph.
 _LETTER_OF_BASE = {glyph: CanonLetter(name) for name, glyph in ABJAD.items()}
@@ -29,7 +29,6 @@ _LETTER_OF_BASE = {glyph: CanonLetter(name) for name, glyph in ABJAD.items()}
 #: Other source-backed tajweed marks (notably Warsh's native iqlab meem) may
 #: ride a host too, but that geometric relation is not a variant handoff.
 _MINI_SEEN = frozenset({"ۜ", "ۣ"})
-_IQLAB_MEEM = frozenset({"ۢ", "ۭ"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -205,6 +204,20 @@ def _unwritten_wasl_hosts(facts, tok: Tokenization) -> dict[SlotId, int]:
     }
 
 
+def _unread_carriers(facts, carriers) -> dict[SlotId, int]:
+    """Slot -> the shortening that left its long vowel to the next word."""
+    merged = {
+        edge.slots[0] for edge in facts.merges if edge.aspect is Aspect.VOWEL
+    }
+    return {
+        slot: index
+        for index, occurrence in enumerate(facts.occurrences)
+        if occurrence.rule is Rule.ILTIQA_SHORTENING
+        for slot in occurrence.subjects
+        if slot in merged and slot in carriers
+    }
+
+
 def _owners_and_presenters(facts, tok, insc, carriers):
     owner: dict[int, int] = {}
     unwritten = _unwritten_wasl_hosts(facts, tok)
@@ -244,6 +257,11 @@ def _owners_and_presenters(facts, tok, insc, carriers):
         )
         if unit is not None and unit != owner.get(edge.sound):
             presenters[edge.sound].add(unit)
+            if edge.aspect is Aspect.VOWEL:
+                _present_carrier_vowel(
+                    facts, tok, carriers, edge.slots[0], edge.sound,
+                    unit, presenters,
+                )
     return owner, presenters
 
 
@@ -283,7 +301,7 @@ def _silenced_units(facts, tok, insc) -> dict[int, int]:
         if (
             draft.written_on_anchor is not None
             and draft.slot in iqlab_drops
-            and any(insc.glyphs[glyph].char in _IQLAB_MEEM for glyph in draft.glyphs)
+            and any(insc.glyphs[glyph].char in IQLAB_MEEM for glyph in draft.glyphs)
         ):
             out.setdefault(index, iqlab_drops[draft.slot])
     return out
@@ -350,11 +368,18 @@ def ownership(
     facts: AnalysisFacts, tok: Tokenization, insc: InscriptionFacts
 ) -> Ownership:
     carriers = {**_started_ibdal_carriers(facts, tok), **tok.roles.carrier}
-    owner, presenters = _owners_and_presenters(facts, tok, insc, carriers)
+    unread = _unread_carriers(facts, carriers)
+    owner, presenters = _owners_and_presenters(
+        facts, tok, insc,
+        {slot: unit for slot, unit in carriers.items() if slot not in unread},
+    )
     sounding = set(owner.values()) | {u for us in presenters.values() for u in us}
     silenced_by = _silenced_units(facts, tok, insc)
     variant_omitted = _variant_omitted_units(facts, tok)
-    shortened = _shortened_units(facts, tok, insc)
+    shortened = {
+        **_shortened_units(facts, tok, insc),
+        **{carriers[slot]: by for slot, by in unread.items()},
+    }
     riding_pairs = _riding_pair_units(tok)
     variant_pairs = _variant_pair_units(tok, insc)
     orthographic = _orthographic_units(facts, tok, insc)
@@ -368,9 +393,12 @@ def ownership(
                 silence[index] = silenced_by[index]
             elif index in shortened:
                 silence[index] = shortened[index]
-            elif index in variant_pairs or index in variant_omitted:
+            elif index in variant_pairs:
                 silence[index] = None
-            elif index in orthographic or index in seats or index in riding_pairs:
+            elif (
+                index in variant_omitted or index in orthographic
+                or index in seats or index in riding_pairs
+            ):
                 silence[index] = LiteralSilence.ORTHOGRAPHIC
             else:
                 _unclassified(index, unit, insc)

@@ -27,6 +27,8 @@ from .transform_tashil import split_compact_tashil
 #: connecting vowel.
 _VOWEL_ROLE = {Quality.A: "fatha", Quality.U: "damma", Quality.I: "kasra"}
 _HAMZA_GLYPHS = frozenset("ءأإؤئٕٔ")
+#: The dagger alif, the maddah, and the alif that carries one.
+_LENGTH_MARKS = frozenset("ٰٓآ")
 
 
 def _slot_of_unit(source: SourceView, insc: InscriptionFacts) -> dict[int, object]:
@@ -49,13 +51,21 @@ def _consonant_spelling(cons: Consonant, pen: Pen) -> str:
     return pen.letter(cons.letter) + (pen.role("shadda") if cons.geminate else "")
 
 
-def _is_replaced(cons: Consonant, slot) -> bool:
+def _is_replaced(cons: Consonant, slot, col: CellColumn, pen: Pen) -> bool:
     """A started prosthetic hamza, or a letter the reading swaps for another
-    (a taa marbuta read as a haa). A meem hidden with ghunnah keeps its letter:
-    the reader still says a meem, nasalised, so it is not a replacement."""
+    (a taa marbuta read as a haa, an alif read as a yaa). A meem hidden with
+    ghunnah keeps its letter: the reader still says a meem, nasalised, so it
+    is not a replacement."""
     if cons.ghunnah and slot.letter is CanonLetter.MEEM:
         return False
-    return slot.onset is Onset.WASL or cons.letter is not slot.letter
+    return (
+        slot.onset is Onset.WASL
+        or cons.letter is not slot.letter
+        or (
+            cons.letter is CanonLetter.YA
+            and col.text == pen.letter(CanonLetter.ALIF)
+        )
+    )
 
 
 def _needs_written_hamza(
@@ -90,6 +100,7 @@ def _transform_letter(
     slot,
     pen: Pen,
     facts: AnalysisFacts,
+    presented: frozenset[SoundId],
 ) -> CellColumn:
     shadda = pen.role("shadda")
     lost_shadda = shadda in col.text and not cons.geminate
@@ -105,11 +116,15 @@ def _transform_letter(
         and not any(
             isinstance(facts.sounds[sound.value].value, Vowel)
             and facts.sounds[sound.value].value.long
+            and (
+                sound in presented
+                or any(mark in col.text for mark in _LENGTH_MARKS)
+            )
             for sound in col.owned_sound_ids
         )
     )
     if (
-        not _is_replaced(cons, slot)
+        not _is_replaced(cons, slot, col, pen)
         and not needs_hamza
         and not eased_hamza
         and not lost_shadda
@@ -118,7 +133,7 @@ def _transform_letter(
         return col
     if needs_hamza or eased_hamza:
         text = _hamza_spelling(slot, pen)
-    elif _is_replaced(cons, slot):
+    elif _is_replaced(cons, slot, col, pen):
         text = _consonant_spelling(cons, pen)
     elif lost_shadda:
         text = col.text.replace(shadda, "")
@@ -127,8 +142,18 @@ def _transform_letter(
     return replace(col, status=CellStatus.REPLACED, text=text)
 
 
+def _presented_sounds(word: CellWord) -> frozenset[SoundId]:
+    return frozenset(
+        sound for col in word.columns for sound in col.presented_sound_ids
+    )
+
+
 def _transform_column(
-    col: CellColumn, facts: AnalysisFacts, slot_of_unit: dict[int, object], pen: Pen
+    col: CellColumn,
+    facts: AnalysisFacts,
+    slot_of_unit: dict[int, object],
+    pen: Pen,
+    presented: frozenset[SoundId],
 ) -> CellColumn:
     if col.status is CellStatus.DROPPED:
         return col
@@ -138,7 +163,9 @@ def _transform_column(
     cons = _owned_consonant(col, facts)
     if slot is None or cons is None:
         return col
-    return _transform_letter(col, cons, facts.slots[facts.slot_index[slot]], pen, facts)
+    return _transform_letter(
+        col, cons, facts.slots[facts.slot_index[slot]], pen, facts, presented
+    )
 
 
 def _promote_replaced_riding_consonants(
@@ -695,13 +722,19 @@ def _unwritten_short_vowel(col, facts, slot_of_unit, insc):
     slot = None if slot_id is None else facts.slots[facts.slot_index[slot_id]]
     if slot is None or slot.onset is Onset.WASL:
         return None
-    kinds = {insc.glyphs[glyph.value].kind for glyph in col.source_character_ids}
-    if kinds.difference({GlyphKind.BASE, GlyphKind.SHADDA, GlyphKind.TAJWEED_MARK}):
-        return None
     consonants = [
         sound.value for sound in col.owned_sound_ids
         if isinstance(facts.sounds[sound.value].value, Consonant)
     ]
+    eased = (
+        any(facts.sounds[sound].value.eased for sound in consonants)
+        and len(col.owned_sound_ids) == 2
+    )
+    kinds = {insc.glyphs[glyph.value].kind for glyph in col.source_character_ids}
+    if not eased and kinds.difference(
+        {GlyphKind.BASE, GlyphKind.SHADDA, GlyphKind.TAJWEED_MARK}
+    ):
+        return None
     vowels = [
         sound.value for sound in col.owned_sound_ids
         if isinstance(facts.sounds[sound.value].value, Vowel)
@@ -785,7 +818,10 @@ def transform_words(
                 _transform_plain_seen(
                     _transform_haraka(
                         _transform_sukun_vowel(
-                            _transform_column(col, facts, slot_of_unit, pen),
+                            _transform_column(
+                                col, facts, slot_of_unit, pen,
+                                _presented_sounds(word),
+                            ),
                             facts,
                             pen,
                         ),

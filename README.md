@@ -135,8 +135,10 @@ m a l i k i j a w m i dd i: n
 | `"1:3"` | Ayah 3 of surah 1 |
 | `"1:3:1"` | Word 1 of ayah 1:3 |
 | `"1:3-1:4"` | Ayahs 1:3 through 1:4 |
-| `"1:3-1:4:2"` | Ayah 1:3 through word 2 of 1:4 |
-| `"1-2:2"` | Surah 1 through ayah 2:2 |
+| `"1:3:1-1:4:2"` | Word 1 of ayah 1:3 through word 2 of 1:4 |
+| `"113-114"` | Surahs 113 and 114 |
+
+Both ends of a range name the same thing: words, ayahs, or surahs.
 
 ## Waqf
 

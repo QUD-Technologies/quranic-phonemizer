@@ -873,13 +873,13 @@ def test_long_a_tarqeeq_labels_its_alif_carrier_not_the_hamza_presenter():
     assert on(carrier) == ("tarqeeq",)
 
 
-def test_compact_two_hamza_dagger_stays_in_the_source_alif_cell():
-    """The small vowel in Warsh `aantum` is not a standalone letter unit."""
+def test_compact_two_hamza_draws_its_length_once():
+    """The dagger over the Warsh alif is the length the next cell shows."""
     _, _, view = _build_warsh("2:139:14")
     columns = view.words[0].columns
 
-    assert any(column.text == "أٰ" for column in columns)
-    assert all(column.text != "ٰ" for column in columns)
+    assert [column.text for column in columns[:3]] == ["أ", "َ", "ا"]
+    assert not any("ٰ" in column.text for column in columns)
 
 
 @pytest.mark.parametrize(("ref", "word_number"), (
@@ -1395,8 +1395,7 @@ def test_warsh_tanween_naql_extracts_a_compact_tashil_haraka_to_the_bridge():
     assert haraka.text == "َ"
     assert haraka.owned_sound_ids == (merger.sound_id,)
     assert bridge.after_column_ids == (haraka.id,)
-    assert any(column.text == "ا۟" for column in after.columns)
-    assert all(column.text != "اَ۟" for column in after.columns)
+    assert [column.text for column in after.columns[:2]] == ["إ", "ِ"]
 
 
 def test_warsh_naql_badal_compound_keeps_intervening_source_marks():
