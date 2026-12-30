@@ -12,6 +12,10 @@ def fold_sukun(word: CellWord) -> CellWord:
     removed: set[int] = set()
     remapped: dict[int, int] = {}
     previous_main: CellColumn | None = None
+    voweled = {
+        c.attached_to_column_id for c in word.columns
+        if c.role is CellRole.HARAKA and c.owned_sound_ids
+    }
     for mark in word.columns:
         if mark.tier is CellTier.MAIN:
             previous_main = mark
@@ -32,7 +36,11 @@ def fold_sukun(word: CellWord) -> CellWord:
         host = folded.get(host_id) or hosts[host_id]
         folded[host.id.value] = replace(
             host,
-            text=host.text + mark.text,
+            text=(
+                host.text
+                if host.status is CellStatus.REPLACED and host.id in voweled
+                else host.text + mark.text
+            ),
             source_character_ids=(*host.source_character_ids, *mark.source_character_ids),
             source_unit_ids=(*host.source_unit_ids, *mark.source_unit_ids),
             rule_occurrence_ids=tuple(dict.fromkeys(

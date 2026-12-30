@@ -147,7 +147,7 @@ def _slot_columns(
     slot, source_unit, facts, bundle, pen, hosted, merged, inserted,
     next_id: int,
 ) -> tuple[list[CellColumn], int]:
-    consonants = tuple(hosted.get((slot.id, Aspect.CONSONANT), ()))
+    consonants = tuple(sorted(hosted.get((slot.id, Aspect.CONSONANT), ())))
     presenters = tuple(merged.get((slot.id, Aspect.CONSONANT), ()))
     vowel = tuple(hosted.get((slot.id, Aspect.VOWEL), ()))
     added = tuple(inserted.get((slot.id, Aspect.VOWEL), ()))

@@ -252,12 +252,12 @@ FIXED_LEXICAL_EXCLUSION_CASES = (
         char_rules={"ر": R("tarqeeq")},
         sound_rules={"r": R("tarqeeq"), "a": R("tarqeeq")},
     ),
-    # Warsh: اَ۬لْعَشِيرُۖ
+    # Warsh: عَشِيرَتَكَ
     Case(
         id="other-ashir-fixed-light",
-        site=Site(warsh=("22:13", (10,))),
+        site=Site(warsh=("26:214", (2,))),
         read=isolated(),
-        phonemes="ʔ a l ʕ a ʃ i: r",
+        phonemes="ʕ a ʃ i: r a t a k",
         char_rules={"ر": R("tarqeeq")},
         sound_rules={"r": R("tarqeeq")},
     ),
@@ -422,6 +422,18 @@ SYSTEMATIC_AND_PAIR_VARIANT_CASES = (
             phonemes=("x aˤ j r", "l a k u m"),
             extra_phonemes=("emphatic_fatha",),
         ),
+    ),
+    # Warsh: اَ۬لْعَشِيرُۖ
+    VariantCase(
+        id="damma-ashir",
+        site=Site(warsh=("22:13", (10,))),
+        selector=KhilafId.RAA_DAMMA,
+        faces={
+            "light": _face(joining(), "ʔ a l ʕ a ʃ i: r u", "tarqeeq"),
+            "heavy": _face(joining(), "ʔ a l ʕ a ʃ i: rˤ u", "tafkheem"),
+        },
+        default="light",
+        masked=_face(isolated(), "ʔ a l ʕ a ʃ i: r", "tarqeeq"),
     ),
     # Warsh: كِبْرٞ مَّا
     VariantCase(

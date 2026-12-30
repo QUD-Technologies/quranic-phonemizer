@@ -386,7 +386,7 @@ def test_tanween_naql_splits_the_dagger_from_dhat_fath_tashil():
     _assert_replaced_partition(unit, columns)
     letter = next(column for column in columns if column.role is CellRole.LETTER)
     assert letter.text == pen.seated_hamza(Quality.A)
-    assert len(letter.owned_sound_ids) == 2
+    assert len(letter.owned_sound_ids) == 1
 
 
 # ---- the concrete cases the laws exercise ----

@@ -94,10 +94,17 @@ class IltiqaShortening:
             if following is None:
                 return None
             behind_wasl = True
+        occurrence = Occurrence(
+            mint(Rule.ILTIQA_SHORTENING, at),
+            Rule.ILTIQA_SHORTENING,
+            (at,),
+            (following.id,),
+        )
         if plan.removed_by(
             following.id, Aspect.CONSONANT, Rule.IBDAL_HAMZA
         ):
-            return None
+            # The long heard here is the hamza's; this one is only written.
+            return Verdict(occurrence, ())
         if not (
             _opens_on_a_sakin(following)
             or behind_wasl and Annotation.NAQL in following.annotations
@@ -106,15 +113,7 @@ class IltiqaShortening:
         inclined = slot.nucleus.quality in {Quality.TAQLIL, Quality.KUBRA}
         effect = (Realize(at, Aspect.VOWEL, Vowel(Quality.A))
                   if inclined else Relength(at, Length.SHORT))
-        return Verdict(
-            Occurrence(
-                mint(Rule.ILTIQA_SHORTENING, at),
-                Rule.ILTIQA_SHORTENING,
-                (at,),
-                (following.id,),
-            ),
-            (effect,),
-        )
+        return Verdict(occurrence, (effect,))
 def _opens_on_a_sakin(slot) -> bool:
     """A geminate consonant is a sakin plus a voweled one, so `ٱلَّذِى` meets a
     preceding madd with a sakin exactly as a written sukun would."""

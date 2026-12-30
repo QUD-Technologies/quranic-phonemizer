@@ -19,6 +19,8 @@ MAQSURA = "ى"
 TATWEEL = "ـ"
 ISHMAM_MARK = "۫"
 VOWEL_ISHMAM_MARK = "۬"
+#: The madds whose length writes no maddah.
+_PLAIN_MADDS = frozenset({"madd_tabii", "madd_badal"})
 
 
 def _merged_carrier(base: CellColumn, mark: CellColumn) -> CellColumn:
@@ -328,8 +330,13 @@ def _rule_names(col: CellColumn, facts: AnalysisFacts) -> set[str]:
     }
 
 
+def _is_plain_madd(col: CellColumn, facts: AnalysisFacts) -> bool:
+    madds = {name for name in _rule_names(col, facts) if name.startswith("madd_")}
+    return bool(madds) and madds <= _PLAIN_MADDS
+
+
 def transform_plain_madd(words, facts: AnalysisFacts):
-    """A munfasil shortened to tabii at waqf no longer displays a maddah."""
+    """A munfasil left as a tabii or a badal at waqf displays no maddah."""
     return tuple(
         replace(
             word,
@@ -346,11 +353,7 @@ def transform_plain_madd(words, facts: AnalysisFacts):
                 if (
                     col.role is CellRole.MADD
                     and MADD_SIGN in col.text
-                    and "madd_tabii" in _rule_names(col, facts)
-                    and not any(
-                        name != "madd_tabii" and name.startswith("madd_")
-                        for name in _rule_names(col, facts)
-                    )
+                    and _is_plain_madd(col, facts)
                 )
                 else col
                 for col in word.columns

@@ -312,14 +312,16 @@ def _supply_lam_coupled(span, location: Location, choices) -> None:
 
 
 def _supply_haa_verse_heads(span, location: Location, choices) -> None:
-    """The taqlil face inclines the pre-haa alif together with the ending."""
+    """The taqlil face inclines the alif before the haa, not the one after it."""
     if location not in HAA_VERSE_HEADS:
         return
     if choices[KhilafId.HAA_VERSE_HEADS] != "taqlil":
         return
-    for target in span:
-        if target.nucleus.sounds_long and target.nucleus.quality is Quality.A:
-            target.nucleus = target.nucleus.with_quality(Quality.TAQLIL)
+    target = next(
+        draft for draft in reversed(span[:-1])
+        if draft.nucleus.sounds_long and draft.nucleus.quality is Quality.A
+    )
+    target.nucleus = target.nucleus.with_quality(Quality.TAQLIL)
 
 
 def _supply_yaseen(span, location: Location, choices) -> None:

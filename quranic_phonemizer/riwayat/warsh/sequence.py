@@ -28,7 +28,7 @@ def _release_combining_hamza_seats(inventory, text, entries) -> None:
         if (
             isinstance(entry, LetterEntry)
             and entry.letter in {CanonLetter.WAW, CanonLetter.YA}
-            and text[index + 1] == "ْ"
+            and text[index + 1] in {"ْ", "ٓ"}
             and text[index + 2] in inventory.combining_hamza
         ):
             entries[index] = replace(entry, seat=False)

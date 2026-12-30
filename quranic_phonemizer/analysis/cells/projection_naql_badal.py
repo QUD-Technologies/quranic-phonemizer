@@ -143,7 +143,9 @@ def _project_one(words: list[CellWord], merger: Merger,
     )
 
 
-def _move_long_presenter(words: list[CellWord], merger: Merger) -> None:
+def _move_long_presenter(
+    words: list[CellWord], merger: Merger, rules: dict[str, OccurrenceId],
+) -> None:
     before_at = next(
         at for at, word in enumerate(words) if word.word_id == merger.before_word_id
     )
@@ -153,7 +155,18 @@ def _move_long_presenter(words: list[CellWord], merger: Merger) -> None:
         at for at, column in enumerate(columns)
         if merger.sound_id in column.presented_sound_ids
     )
-    presenter = columns[presenter_at]
+    # The length belongs to the carrier in the next word.
+    madds = {
+        occurrence for rule, occurrence in rules.items() if rule.startswith("madd_")
+    }
+    presenter = columns[presenter_at] = replace(
+        columns[presenter_at],
+        rule_occurrence_ids=tuple(
+            occurrence for occurrence in columns[presenter_at].rule_occurrence_ids
+            if occurrence not in madds
+        ),
+    )
+    words[before_at] = before = replace(before, columns=tuple(columns))
     if presenter.role in {CellRole.HARAKA, CellRole.TANWEEN}:
         return
     satellite_at = next((
@@ -170,12 +183,20 @@ def _move_long_presenter(words: list[CellWord], merger: Merger) -> None:
             sound for sound in presenter.presented_sound_ids
             if sound != merger.sound_id
         ),
+        rule_occurrence_ids=tuple(
+            occurrence for occurrence in presenter.rule_occurrence_ids
+            if occurrence != rules.get("naql")
+        ),
     )
     columns[satellite_at] = replace(
         satellite,
         presented_sound_ids=tuple(dict.fromkeys(
             (*satellite.presented_sound_ids, merger.sound_id)
         )),
+        rule_occurrence_ids=tuple(dict.fromkeys((
+            *satellite.rule_occurrence_ids,
+            *([rules["naql"]] if "naql" in rules else ()),
+        ))),
     )
     words[before_at] = replace(before, columns=tuple(columns))
     after_at = next(
@@ -208,7 +229,9 @@ def project_naql_badal_bridges(
             merger.boundary_id is not None
             and isinstance(value, Vowel) and value.long
         ):
-            _move_long_presenter(out, merger)
+            _move_long_presenter(
+                out, merger, _sound_rules(bundle, merger.sound_id)
+            )
     return tuple(out)
 
 

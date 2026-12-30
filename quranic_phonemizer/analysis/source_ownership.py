@@ -204,6 +204,20 @@ def _unwritten_wasl_hosts(facts, tok: Tokenization) -> dict[SlotId, int]:
     }
 
 
+def _unread_carriers(facts, carriers) -> dict[SlotId, int]:
+    """Slot -> the shortening that left its long vowel to the next word."""
+    merged = {
+        edge.slots[0] for edge in facts.merges if edge.aspect is Aspect.VOWEL
+    }
+    return {
+        slot: index
+        for index, occurrence in enumerate(facts.occurrences)
+        if occurrence.rule is Rule.ILTIQA_SHORTENING
+        for slot in occurrence.subjects
+        if slot in merged and slot in carriers
+    }
+
+
 def _owners_and_presenters(facts, tok, insc, carriers):
     owner: dict[int, int] = {}
     unwritten = _unwritten_wasl_hosts(facts, tok)
@@ -354,11 +368,18 @@ def ownership(
     facts: AnalysisFacts, tok: Tokenization, insc: InscriptionFacts
 ) -> Ownership:
     carriers = {**_started_ibdal_carriers(facts, tok), **tok.roles.carrier}
-    owner, presenters = _owners_and_presenters(facts, tok, insc, carriers)
+    unread = _unread_carriers(facts, carriers)
+    owner, presenters = _owners_and_presenters(
+        facts, tok, insc,
+        {slot: unit for slot, unit in carriers.items() if slot not in unread},
+    )
     sounding = set(owner.values()) | {u for us in presenters.values() for u in us}
     silenced_by = _silenced_units(facts, tok, insc)
     variant_omitted = _variant_omitted_units(facts, tok)
-    shortened = _shortened_units(facts, tok, insc)
+    shortened = {
+        **_shortened_units(facts, tok, insc),
+        **{carriers[slot]: by for slot, by in unread.items()},
+    }
     riding_pairs = _riding_pair_units(tok)
     variant_pairs = _variant_pair_units(tok, insc)
     orthographic = _orthographic_units(facts, tok, insc)

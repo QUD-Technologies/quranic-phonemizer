@@ -53,13 +53,6 @@ supplies:
   - {slot: "57:17:4#2", skeleton: "يحي", fact: VOWEL_LENGTH,
      value: {kind: Long, quality: I}, citation: "al-Nashr 2:158; yuhyi stops on its second yaa"}
 
-  # A long vowel before a hamza that the source text leaves out: Nafi's
-  # `ٱلْبَرِيٓـَٔةِ`, and the long vowel every reader has in the other two.
+  # The plural waw before the hamza, which the source text leaves out.
   - {slot: "17:7:12#2", skeleton: "ليسء", fact: VOWEL_LENGTH,
      value: {kind: Long, quality: U}, citation: "al-Budur p. 184; Nafi reads liyasuu'uu with a plural waw"}
-  - {slot: "26:82:6#1", skeleton: "خطءت", fact: VOWEL_LENGTH,
-     value: {kind: Long, quality: I}, citation: "al-Budur p. 232; a yaa before the hamza of khatii'atii"}
-  - {slot: "98:6:16#3", skeleton: "ءلبرءة", fact: VOWEL_LENGTH,
-     value: {kind: Long, quality: I}, citation: "al-Budur p. 346; Nafi reads al-barii'ah with yaa then hamza"}
-  - {slot: "98:7:9#3", skeleton: "ءلبرءة", fact: VOWEL_LENGTH,
-     value: {kind: Long, quality: I}, citation: "al-Budur p. 346; Nafi reads al-barii'ah with yaa then hamza"}

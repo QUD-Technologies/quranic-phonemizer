@@ -361,9 +361,9 @@ QUALITY_VARIANT_CASES = (
         default="taqlil",
     ),
     # Warsh: وَضُحَيٰهَا. The dagger-bearing yaa is the maqsura carrier, and
-    # the taqlil face inclines the pre-haa alif together with the ending.
+    # the taqlil face inclines the pre-haa alif and leaves the ending plain.
     VariantCase(
-        id="haa-verse-head-both-alifs",
+        id="haa-verse-head-first-alif",
         site=Site(warsh=("91:1", (2,))),
         selector=KhilafId.HAA_VERSE_HEADS,
         faces={
@@ -376,8 +376,9 @@ QUALITY_VARIANT_CASES = (
             ),
             "taqlil": Expect(
                 read=isolated(),
-                phonemes="w a dˤ u ħ ɛ: h ɛ:",
-                sound_rules={"ɛ:[1]": R("taqlil"), "ɛ:[2]": R("taqlil")},
+                phonemes="w a dˤ u ħ ɛ: h a:",
+                sound_rules={"ɛ:": R("taqlil")},
+                absent_sound_rules={"a:": R("taqlil")},
             ),
         },
         default="fath",

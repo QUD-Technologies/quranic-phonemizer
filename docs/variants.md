@@ -224,7 +224,7 @@ token; it does not alter this boundary law or raa tarqiq.
 | `arakahum` | `fath`, `taqlil`; default `taqlil` | `أَرَاكَهُمْ`, 8:43; all states | Selects the inclined vowel in this lexical exception. | [Al-Nashr, lexical inclination](https://islamweb.net/ar/library/content/70/162/) |
 | `al_jar` | `fath`, `taqlil`; default `taqlil` | Both `ٱلْجَارِ` forms in 4:36; all states | Selects the vowel before the final raa. | [Al-Nashr, al-jar](https://islamweb.net/ar/library/content/70/166/) |
 | `jabbarin` | `fath`, `taqlil`; default `taqlil` | `جَبَّارِينَ`, 5:22 and 26:130; all states | Selects the vowel before raa in the two forms. | [Al-Nashr, jabbarin](https://islamweb.net/ar/library/content/70/166/) |
-| `haa_verse_heads` | `fath`, `taqlil`; default `fath` | The 25 eligible verse endings on pronominal haa (`-ha`), including `بَنَاهَا`, `ضُحَاهَا`, `مُرْسَاهَا`, `وَتَقْوَاهَا`, and `وَسُقْيَاهَا`: 79:27-32, 79:42, 79:44-46, and 91:1-15; all states | Selects the ending vowel. `ذِكْرَاهَا` at 79:43 is excluded and fixed taqlil. | [Al-Nashr, pronominal-haa verse heads](https://www.islamweb.net/ar/library/content/70/164/) |
+| `haa_verse_heads` | `fath`, `taqlil`; default `fath` | The 25 eligible verse endings on pronominal haa (`-ha`), including `بَنَاهَا`, `ضُحَاهَا`, `مُرْسَاهَا`, `وَتَقْوَاهَا`, and `وَسُقْيَاهَا`: 79:27-32, 79:42, 79:44-46, and 91:1-15; all states | Selects the vowel before the haa; the final alif stays plain. `ذِكْرَاهَا` at 79:43 is excluded and fixed taqlil. | [Al-Nashr, pronominal-haa verse heads](https://www.islamweb.net/ar/library/content/70/164/) |
 
 ### Opening letters and coupled lam
 

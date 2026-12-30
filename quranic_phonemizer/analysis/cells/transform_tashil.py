@@ -214,6 +214,62 @@ def _split_trailing(
     return columns, targets, next_id + 2
 
 
+def _split_transferred(
+    column, sequence, source, insc, pen, insert_haraka, facts, next_id,
+):
+    """Give naql's vowel, the eased hamza, and its vowel their own cells.
+
+    The alif wrote the hamza naql dropped, so it now seats the eased one."""
+    characters = tuple(
+        source.characters[item.value] for item in column.source_character_ids
+    )
+    haraka = pen.role(_VOWEL_ROLE[sequence[0].quality])
+    vowels = tuple(
+        item for item in characters
+        if insc.glyphs[item.id.value].kind is GlyphKind.SMALL_VOWEL
+        or item.text == haraka
+    )
+    seat = tuple(item for item in characters if item not in vowels)
+    if sequence[0].long or len(characters) != 3 or len(vowels) != 1:
+        return None
+    first_vowel, eased, second_vowel = (
+        sound.value for sound in column.owned_sound_ids
+    )
+    base = replace(
+        column,
+        text=pen.seated_hamza(sequence[1].quality),
+        source_character_ids=tuple(item.id for item in seat),
+        status=CellStatus.REPLACED,
+        owned_sound_ids=(SoundId(eased),),
+    )
+    first_mark = replace(
+        column,
+        id=CellColumnId(next_id),
+        role=CellRole.HARAKA,
+        text=haraka,
+        source_character_ids=(vowels[0].id,),
+        tier=CellTier.BELOW if sequence[0].quality is Quality.I else CellTier.ABOVE,
+        attached_to_column_id=base.id,
+        status=(
+            CellStatus.PRESENT if vowels[0].text == haraka else CellStatus.REPLACED
+        ),
+        rule_occurrence_ids=(),
+        silence=None,
+        owned_sound_ids=(SoundId(first_vowel),),
+        presented_sound_ids=(),
+        anchor_unit_id=None,
+        side=None,
+    )
+    second_mark = insert_haraka(next_id + 1, base, second_vowel, facts, pen)
+    columns = first_mark, base, second_mark
+    targets = dict(zip(
+        (first_vowel, eased, second_vowel),
+        (item.id for item in columns),
+        strict=True,
+    ))
+    return columns, targets, next_id + 2
+
+
 def _preceding_full_hamza(columns, facts):
     for column in reversed(columns):
         if column.tier is not CellTier.MAIN:
@@ -244,7 +300,11 @@ def _split_word(word, facts, source, insc, pen, insert_haraka, next_id):
             sequence = _trailing_sequence(column, facts)
             host = _preceding_full_hamza(columns, facts)
             split_result = (
-                None if sequence is None or host is None
+                None if sequence is None
+                else _split_transferred(
+                    column, sequence, source, insc, pen, insert_haraka,
+                    facts, next_id,
+                ) if host is None
                 else _split_trailing(
                     column, sequence, source, insc, facts, pen,
                     insert_haraka, host, next_id,

@@ -217,10 +217,12 @@ def _derived_regular_single_hamza() -> dict[Location, int]:
             warsh_built = warsh.build(
                 warsh.read(Script.UTHMANI, verse, words)
             )
-            for index, (hafs_word, warsh_word) in enumerate(
-                zip(hafs_built.score.words, warsh_built.score.words)
-            ):
-                location = words[index][0]
+            hafs_words = {word.location: word for word in hafs_built.score.words}
+            for warsh_word in warsh_built.score.words:
+                location = warsh_word.location
+                hafs_word = hafs_words.get(location)
+                if hafs_word is None:
+                    continue
                 if fixed_ibdal_family(warsh_corpus().entries[location].text):
                     continue
                 lost_hamza = sum(
@@ -504,8 +506,8 @@ def test_the_fixed_single_hamza_register_is_the_documented_56():
 
 def test_the_regular_selected_single_hamza_register_is_closed():
     register = supplied_ibdal()
-    assert len(register) == 918
-    assert Counter(register.values()) == Counter({0: 596, 2: 162, 1: 119, 3: 37, 4: 4})
+    assert len(register) == 919
+    assert Counter(register.values()) == Counter({0: 597, 2: 162, 1: 119, 3: 37, 4: 4})
     assert not any(
         fixed_ibdal_family(warsh_corpus().entries[location].text)
         for location in register

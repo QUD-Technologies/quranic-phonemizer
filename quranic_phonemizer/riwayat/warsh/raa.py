@@ -165,7 +165,6 @@ SITES = (
     _site("raa_fixed_repeated_heavy", (71, 9, 7), (71, 9, 7), "إِسْرَاراٗ"),
     _site("raa_fixed_repeated_heavy", (71, 11, 4), (71, 11, 4), "مِّدْرَاراٗ"),
     _site("raa_fixed_hidhrahum_light", (4, 101, 26), (4, 102, 26), "حِذْرَهُمْ"),
-    _site("raa_fixed_other_ashir_light", (22, 13, 10), (22, 13, 10), "اَ۬لْعَشِيرُۖ"),
     _site("raa_fixed_other_ashir_light", (26, 213, 2), (26, 214, 2), "عَشِيرَتَكَ"),
     _site("raa_fixed_other_ashir_light", (58, 21, 21), (58, 22, 21), "عَشِيرَتَهُمُۥٓۖ"),
 )
@@ -216,7 +215,7 @@ BY_OWNER = {
         (11, 52, 10), (71, 11, 4),
     ),
     "raa_fixed_hidhrahum_light": _keys((4, 102, 26)),
-    "raa_fixed_other_ashir_light": _keys((22, 13, 10), (26, 214, 2), (58, 22, 21)),
+    "raa_fixed_other_ashir_light": _keys((26, 214, 2), (58, 22, 21)),
 }
 
 

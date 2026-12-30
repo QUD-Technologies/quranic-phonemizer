@@ -1,7 +1,7 @@
 """The root consumer facade over the native analysis projections."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from threading import RLock
 
@@ -17,7 +17,7 @@ from ..model.address import (
 from ..model.inscription import StopAdvice
 from ..orthography.write import Pen, pen_for
 from ..render.alphabet import allowed_extra_phonemes, effective_extra_phonemes
-from ..riwayat.khilaf import DYNAMIC_SCOPE_RULES
+from ..riwayat.khilaf import DYNAMIC_SCOPE_RULES, KhilafError
 from ..session import Session, phonemize_request
 from .build import build_bundle
 from .catalogue import tajweed_rules as _tajweed_rules
@@ -68,7 +68,14 @@ def supported_riwayat() -> tuple[str, ...]:
 
 
 def _script_for(riwayah: Riwayah, script: str | None) -> Script:
-    return Script(script) if script else _DEFAULT_SCRIPT[riwayah]
+    chosen = Script(script) if script else _DEFAULT_SCRIPT[riwayah]
+    packaged = recitation(riwayah).adapters
+    if chosen not in packaged:
+        raise ValueError(
+            f"{script!r} is not packaged for {riwayah.value}; "
+            f"choose from {sorted(one.value for one in packaged)}"
+        )
+    return chosen
 
 
 def available_stop_signs(
@@ -109,6 +116,11 @@ def tajweed_rules(riwayah: str) -> tuple[RuleDefinition, ...]:
 def _selection(variants: dict | None) -> VariantSelection:
     if not variants:
         return VariantSelection()
+    if not isinstance(variants, Mapping):
+        raise TypeError(
+            "variants takes a dict of variant IDs to options, got "
+            f"{type(variants).__name__}"
+        )
     options = []
     for key, value in variants.items():
         if not isinstance(value, str):
@@ -357,6 +369,11 @@ class Phonemizer:
 
     def __post_init__(self) -> None:
         name = check_riwayah(self.riwayah)
+        if self.extra_phonemes and isinstance(self.extra_phonemes, str):
+            raise UnknownExtraPhoneme(
+                "extra_phonemes takes a sequence of names, got "
+                f"{self.extra_phonemes!r}"
+            )
         requested = frozenset(self.extra_phonemes)
         allowed = allowed_extra_phonemes(name)
         unknown = requested - allowed
@@ -397,6 +414,10 @@ class Phonemizer:
         return tajweed_rules(self.riwayah)
 
     def _validate_stops(self, stop_signs: Sequence[str]) -> None:
+        if stop_signs and isinstance(stop_signs, str):
+            raise UnknownStopSign(
+                f"stop_signs takes a sequence of names, got {stop_signs!r}"
+            )
         available = self.available_stop_signs
         unknown = sorted(set(stop_signs) - set(available))
         if unknown:
@@ -457,6 +478,7 @@ class Phonemizer:
 
 
 __all__ = [
+    "KhilafError",
     "Phonemizer",
     "Result",
     "UnknownExtraPhoneme",

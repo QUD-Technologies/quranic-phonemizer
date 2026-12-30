@@ -1,6 +1,8 @@
 """Transformed cells at the Warsh sites whose spelling is hardest to divide."""
 from __future__ import annotations
 
+from unicodedata import normalize
+
 import pytest
 
 from quranic_phonemizer import Phonemizer
@@ -82,3 +84,103 @@ def test_opening_letters_carry_the_vowel_of_the_word_after():
 
     assert opening[-2:] == [("م", "present", "m", ""), ("َ", "inserted", "a", "")]
     assert following[0] == ("اَ", "dropped", "", "")
+
+
+def _rules(ref: str, riwayah: str = "warsh"):
+    """Per word: each cell's text and the rules placed on it."""
+    result = Phonemizer(riwayah=riwayah).analyse(ref)
+    rules = result.analysis.rule_occurrences
+    return [
+        [
+            (cell.text, {rules[item.value].rule_id.value
+                         for item in cell.rule_occurrence_ids})
+            for cell in word.columns
+        ]
+        for word in result.cells(spelling="transformed").words
+    ]
+
+
+@pytest.mark.parametrize(("ref", "opening"), (
+    # Naql moves the first vowel of `اَ۟شْهِدُواْ` to the word before it.
+    ("43:18", [("أ", "replaced", "ʔ̞", ""), ("ُ", "inserted", "u", "")]),
+    # The long vowel of `اَ۟لَ` is written nowhere.
+    ("15:61:2-15:61:3", [
+        ("أ", "replaced", "ʔ̞", ""), ("َ", "inserted", "", "a:"),
+        ("ا", "inserted", "a:", ""),
+    ]),
+))
+def test_an_eased_hamza_and_its_vowel_have_their_own_cells(ref, opening):
+    word = next(word for word in _cells(ref) if word[0] == opening[0])
+    assert word[:len(opening)] == opening
+
+
+def test_an_eased_hamza_with_a_vowel_has_no_sukun():
+    word = _cells("33:4:12-33:4:13")[0]
+    assert word[-2:] == [
+        ("ء", "replaced", "ʔ̞", ""), ("ِ", "inserted", "i", ""),
+    ]
+
+
+def test_an_alif_read_as_a_yaa_is_drawn_as_one():
+    (word,) = _cells("19:18:6")
+    assert word[2:4] == [("ي", "replaced", "j", ""), ("َ", "present", "a", "")]
+
+
+@pytest.mark.parametrize("ref", ("26:82:6", "98:6:16", "98:7:9"))
+def test_a_printed_long_yaa_before_a_hamza_is_kept(ref):
+    (word,) = _cells(ref)
+    at = word.index(("يٓ", "present", "i:", ""))
+    assert word[at + 1:at + 3] == [
+        ("ٔ", "present", "ʔ", ""), ("َ", "present", "a", ""),
+    ]
+
+
+def test_a_dagger_alif_carries_the_length_it_writes():
+    word = _cells("2:70:17-2:70:18")[-1]
+    assert ("َ", "present", "", "a:") in word
+    assert ("ٰ", "present", "a:", "") in word
+    assert not any(status == "inserted" and text == "ا" for text, status, *_ in word)
+
+
+def test_a_long_letter_read_in_the_next_word_is_dropped():
+    words = _cells("6:71:28-6:71:29")
+    assert words[0][-1] == ("ى", "dropped", "", "")
+    assert _rules("6:71:28-6:71:29")[0][-1] == ("ى", {"iltiqa_shortening"})
+
+
+def test_a_madd_stays_on_the_word_that_reads_it():
+    before, after = _rules("2:139:13-2:139:14")
+    assert not any("madd_lazim" in rules for _, rules in before)
+    assert any("madd_lazim" in rules for _, rules in after)
+
+
+@pytest.mark.parametrize(("riwayah", "ref"), (
+    ("warsh", "2:72:5-2:72:6"), ("hafs", "2:73:5-2:73:6"),
+))
+def test_a_shortened_vowel_carries_its_rule(riwayah, ref):
+    word = _rules(ref, riwayah)[0]
+    assert any("iltiqa_shortening" in rules for _, rules in word)
+
+
+@pytest.mark.parametrize("riwayah", ("hafs", "warsh"))
+def test_a_munfasil_after_a_hamza_loses_its_maddah_at_a_stop(riwayah):
+    result = Phonemizer(riwayah=riwayah).analyse("12:16:1")
+    column = result.cells(spelling="transformed").words[0].columns[-1]
+    assert (column.text, column.status.value) == ("و", "replaced")
+
+
+def test_a_word_written_as_two_keeps_its_space():
+    result = Phonemizer(riwayah="warsh").analyse("72:16")
+    assert normalize("NFC", result.analysis.words[0].text) == normalize(
+        "NFC", "وَأَن لَّوِ"
+    )
+
+
+@pytest.mark.parametrize("riwayah", ("hafs", "warsh"))
+def test_a_qalqala_echo_follows_its_letter(riwayah):
+    result = Phonemizer(riwayah=riwayah).analyse("38:1:1")
+    sounds = result.analysis.sounds
+    column = result.cells(spelling="transformed").words[0].columns[-1]
+    assert [sounds[item.value].token for item in column.owned_sound_ids] == [
+        "d", "Q",
+    ]

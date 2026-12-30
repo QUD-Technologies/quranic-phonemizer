@@ -86,6 +86,8 @@ def _is_partitioned_unit(
     pair = len(columns) == 2 and (
         (text in {"َا", "ُا", "ِا"} and roles == {"haraka", "letter"})
         or (text == "ا۟" and roles == {"haraka", "letter"})
+        or (text == "اَ۟" and roles == {"haraka", "letter"})
+        or (text == "َٰ" and roles == {"haraka", "madd"})
         or (text == "آ" and roles == {"haraka", "letter"})
         or (text == "آٰ" and roles == {"haraka", "letter"})
         or (text in {"ٰ࢜", "ٰٓ"} and roles == {"haraka", "letter"})

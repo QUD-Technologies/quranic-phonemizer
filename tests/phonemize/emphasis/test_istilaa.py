@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.support import Case, R, Site, assert_case, case_runs, isolated, pick
+from tests.support import Case, R, Site, assert_case, case_runs, isolated, pick, through
 
 CASES = (
     # Hafs: خَلَقَ
@@ -45,6 +45,12 @@ CASES = (
          extra_phonemes=("emphatic_fatha",),
          char_rules={"ق": R("tafkheem"), "ا": R("tafkheem")},
          sound_rules={"q": R("tafkheem"), "aˤ:": R("tafkheem")}),
+    # Warsh: وَارْزُقَ اَهْلَهُۥ
+    Case(id="qaaf-moved-vowel", site=Site(warsh=("2:126", (9, 10))),
+         read=through(),
+         phonemes=("w a rˤ z u q aˤ", "h l a h"),
+         extra_phonemes=("emphatic_fatha",),
+         sound_rules={"q": R("tafkheem"), "aˤ": R("naql", "tafkheem")}),
     # Hafs: ظَلَمَ
     # Warsh: ظَّلَمَ
     Case(id="zhaa", site=Site.shared("2:231", (19,)), read=isolated(),
