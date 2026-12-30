@@ -26,11 +26,17 @@ def _has_rule(column, rule: str, facts: AnalysisFacts) -> bool:
 
 
 def _dropped_iqlab_mark(word, carrier, facts):
+    """The small meem of the tanween, not that of a noon inside the word."""
     if not _has_rule(carrier, "madd_iwad", facts):
         return ()
+    host = next((
+        column.id for column in reversed(word.columns[:word.columns.index(carrier)])
+        if column.tier is CellTier.MAIN
+    ), None)
     return tuple(
         column.id for column in word.columns
         if column.source_character_ids
+        and column.attached_to_column_id == host
         and column.text in _IQLAB_MEEM
         and column.status is CellStatus.DROPPED
     )
