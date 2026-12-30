@@ -28,6 +28,8 @@ from quranic_phonemizer.riwayat.warsh.inclination import (
     dhat_yaa_register,
     is_inclination_witness,
     mark_sequence_family,
+    verse_head_locations,
+    verse_head_register,
 )
 from quranic_phonemizer.riwayat.warsh.lam import SITES as LAM_SITES
 from quranic_phonemizer.riwayat.warsh.resources import corpus
@@ -163,6 +165,18 @@ def test_pronominal_haa_heads_keep_the_fixed_default_fath(location):
     assert Quality.TAQLIL not in _qualities(location)
 
 
+def _source_verse_ends() -> frozenset[Location]:
+    """The last word of each verse as the Madani count of the script ends it."""
+    last: dict[tuple[int, int], tuple[int, Location]] = {}
+    for location, entry in corpus().entries.items():
+        for source in entry.sources:
+            verse = (source.location.surah, source.location.ayah)
+            last[verse] = max(
+                last.get(verse, (0, location)), (source.location.word, location),
+            )
+    return frozenset(location for _, location in last.values())
+
+
 def _verse_lengths() -> dict[tuple[int, int], int]:
     lengths: dict[tuple[int, int], int] = {}
     for location in corpus().entries:
@@ -173,7 +187,7 @@ def _verse_lengths() -> dict[tuple[int, int], int]:
 
 def test_the_dhat_yaa_register_is_closed_and_disjoint():
     rows = dhat_yaa_register()
-    assert len(rows) == 1282
+    assert len(rows) == 1272
     locations = dhat_yaa_locations()
     assert len(locations) == len(rows)
     owned_elsewhere = (
@@ -184,20 +198,23 @@ def test_the_dhat_yaa_register_is_closed_and_disjoint():
     )
     assert not locations & owned_elsewhere
     dhat_raa = dhat_raa_locations()
-    assert len(dhat_raa) == len(dhat_raa_register()) == 29
+    assert len(dhat_raa) == len(dhat_raa_register()) == 33
     assert not dhat_raa & (locations | owned_elsewhere)
-    lengths = _verse_lengths()
-    verse_final = {
-        location for location in locations
+    verse_heads = verse_head_locations()
+    assert len(verse_heads) == len(verse_head_register()) == 6
+    assert not verse_heads & (locations | dhat_raa | owned_elsewhere)
+    ends = _source_verse_ends()
+    assert verse_heads <= ends
+    assert not {
+        location for location in locations & ends
         if location.surah in VERSE_HEAD_SURAHS
-        and location.word == lengths[(location.surah, location.ayah)]
     }
-    stopped_only = {
-        _row_location(row) for row in rows if row["requires"] == "waqf"
-    }
-    # Fixed verse heads stay out of the register; a fathatan host is the
-    # one shape the verse-head predicate never owns.
-    assert verse_final <= stopped_only
+
+
+def test_no_dhat_yaa_row_has_a_raa_before_its_alif():
+    """A raa before the alif fixes the taqlil, whatever the ending."""
+    for row in dhat_yaa_register():
+        assert not re.search("رّ?َ?۪?[ىيا]", row["text"]), row["canonical"]
 
 
 def _row_location(row) -> Location:
@@ -224,7 +241,17 @@ def test_every_bare_dhat_raa_row_matches_its_written_shape():
     for row in dhat_raa_register():
         text = entries[_row_location(row)].text
         assert text == row["text"], row["canonical"]
-        assert text.endswith("رَى"), row["canonical"]
+        assert re.search(f"ر(?:َى|ىٗ){_PAUSES}", text), row["canonical"]
+
+
+def test_every_verse_head_row_matches_its_written_shape():
+    entries = corpus().entries
+    for row in verse_head_register():
+        location = _row_location(row)
+        text = entries[location].text
+        assert text == row["text"], row["canonical"]
+        assert location.surah in VERSE_HEAD_SURAHS
+        assert re.search(f"(?:ىٗ|ىً){_PAUSES}", text), row["canonical"]
 
 
 def test_every_word_ending_in_a_bare_yaa_alif_is_classified():
@@ -232,7 +259,8 @@ def test_every_word_ending_in_a_bare_yaa_alif_is_classified():
     outside the registers is one that is never inclined."""
     lengths = _verse_lengths()
     registered = (
-        dhat_yaa_locations() | dhat_raa_locations() | RAA_SEEN_BEFORE_SAKIN
+        dhat_yaa_locations() | dhat_raa_locations() | verse_head_locations()
+        | RAA_SEEN_BEFORE_SAKIN
         | HAA_VERSE_HEADS | LAM_DHAT_YAA | LAM_VERSE_HEADS
     )
     found = {

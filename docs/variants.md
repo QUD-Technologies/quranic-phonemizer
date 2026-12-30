@@ -220,7 +220,7 @@ token; it does not alter this boundary law or raa tarqiq.
 
 | ID | Options and default | Scope and examples | Effect | Source |
 | --- | --- | --- | --- | --- |
-| `dhat_yaa` | `fath`, `taqlil`; default `taqlil` | Ordinary yaa-origin final alifs, such as `هُدَى` and `ٱشْتَرَى`; all states, except scopes owned below | Selects fath or taqlil for the target vowel. | [Al-Wafi, dhat al-yaa](https://www.islamweb.net/amp/ar/library/content/245/28/) |
+| `dhat_yaa` | `fath`, `taqlil`; default `taqlil` | Ordinary yaa-origin final alifs, such as `هُدَى` and `مُوسَى`; all states, except scopes owned below. An alif after raa, such as `ٱشْتَرَى`, and the verse ends of the 11 verse-head surahs keep their taqlil under both values | Selects fath or taqlil for the target vowel. | [Al-Wafi, dhat al-yaa](https://www.islamweb.net/amp/ar/library/content/245/28/) |
 | `arakahum` | `fath`, `taqlil`; default `taqlil` | `أَرَاكَهُمْ`, 8:43; all states | Selects the inclined vowel in this lexical exception. | [Al-Nashr, lexical inclination](https://islamweb.net/ar/library/content/70/162/) |
 | `al_jar` | `fath`, `taqlil`; default `taqlil` | Both `ٱلْجَارِ` forms in 4:36; all states | Selects the vowel before the final raa. | [Al-Nashr, al-jar](https://islamweb.net/ar/library/content/70/166/) |
 | `jabbarin` | `fath`, `taqlil`; default `taqlil` | `جَبَّارِينَ`, 5:22 and 26:130; all states | Selects the vowel before raa in the two forms. | [Al-Nashr, jabbarin](https://islamweb.net/ar/library/content/70/166/) |

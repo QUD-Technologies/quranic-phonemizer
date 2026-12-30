@@ -173,13 +173,24 @@ def dhat_yaa_stopped_locations() -> frozenset[Location]:
 
 
 def dhat_raa_register() -> tuple[dict, ...]:
-    """Dhat al-raa words before a sakin; their taqlil is fixed."""
+    """Dhat al-raa words whose alif sounds only when stopped on: written with
+    fathatan, or before a sakin. Their taqlil is fixed."""
     return _register("dhat_raa")
 
 
 @lru_cache(maxsize=None)
 def dhat_raa_locations() -> frozenset[Location]:
     return _row_locations(dhat_raa_register())
+
+
+def verse_head_register() -> tuple[dict, ...]:
+    """Verse heads written with fathatan; their taqlil is fixed at a stop."""
+    return _register("verse_heads")
+
+
+@lru_cache(maxsize=None)
+def verse_head_locations() -> frozenset[Location]:
+    return _row_locations(verse_head_register())
 
 
 def _choices(definitions, selection) -> dict[KhilafId, str]:
@@ -255,7 +266,10 @@ def _supply_stopped_ending(span, location: Location, choices) -> None:
     if location in dhat_yaa_stopped_locations():
         if choices[KhilafId.DHAT_YAA] != "taqlil":
             return
-    elif location not in dhat_raa_locations():
+    elif (
+        location not in dhat_raa_locations()
+        and location not in verse_head_locations()
+    ):
         return
     target = span[-2] if span[-1].origin is SlotOrigin.NUNATION else span[-1]
     if target.nucleus.quality is not Quality.A:
@@ -345,6 +359,7 @@ def _supply_verse_head(drafts, span, following, location, verse_ends, scribe) ->
         or location in HAA_VERSE_HEADS
         or location in LAM_DHAT_YAA
         or location in LAM_VERSE_HEADS
+        or location in dhat_yaa_locations()
     ):
         return
     if any(draft.nucleus.quality in {Quality.TAQLIL, Quality.KUBRA} for draft in span):
@@ -450,4 +465,6 @@ __all__ = [
     "is_inclination_witness",
     "mark_sequence_family",
     "supply_inclination",
+    "verse_head_locations",
+    "verse_head_register",
 ]

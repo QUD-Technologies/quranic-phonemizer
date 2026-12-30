@@ -175,9 +175,14 @@ Warsh has fixed taqlil at eligible alif verse heads in exactly these 11 surahs:
 ```
 
 This is an endpoint predicate over the canonical verse ending, not a copied
-word table. A pausal alif created only from fathatan is not an inclination
-target. Dhat-al-raa and coupled-lam owners retain priority even when the token
-is also a verse head
+word table. The endings are those of the later Madani count, which the reading
+follows: `مِنِّي هُدىٗ` (source 20:120) and `اِ۬لدُّنْي۪ا` (source 20:129) end a
+verse, and `طَغ۪ىٰ` (source 79:37:3) does not, so it follows `dhat_yaa`
+(Al-Nashr, print 2:80-81). A pausal alif created only from fathatan is not an
+inclination target, but a yaa-origin alif that fathatan hides in wasl is one:
+the six such verse heads, source 20:9:18, 20:57:14, 20:58:8, 20:120:11,
+20:127:9, and 75:35:5, are the `verse_heads` rows and are fixed taqlil at a
+stop. Dhat-al-raa and coupled-lam owners retain priority even when the token is also a verse head
 ([Al-Wafi](https://www.islamweb.net/ar/library/content/245/28/)).
 
 The one closed optional subset is the 25 pronominal-haa endings owned by
@@ -237,9 +242,11 @@ Inclination classifies a sounded nucleus, not an abstract written alif.
 - The connected script leaves the inclination dot off a final alif before a
   following sakin, as in `مُوسَى اَ۬لْكِتَٰبَۖ`, so these endings are register
   rows rather than read from a mark: `dhat_yaa` rows with `requires: waqf`, and
-  the 29 `dhat_raa` rows, such as `نَرَى اَ۬للَّهَ`, whose taqlil is fixed.
+  29 `dhat_raa` rows, such as `نَرَى اَ۬للَّهَ`, whose taqlil is fixed.
 - The same masking applies to a final alif suppressed by nunation in wasl. At
-  plain waqf, the restored alif receives the selected or fixed quality.
+  plain waqf, the restored alif receives the selected or fixed quality. The
+  four raa words of this shape, `مُّفْتَرىٗ` and `قُرىٗ` (28:36, 34:18, 34:43,
+  59:14), are `dhat_raa` rows too, 33 in all.
 - At `مُصَلّىٗۖ` (source 2:124:11, canonical 2:125) and `يَصْلَى اَ۬لنَّارَ`
   (source 87:12:2, canonical 87:12), wasl suppresses the inclined alif and the
   coupled owner realizes fath plus lam tafkheem. At waqf the selected coupled

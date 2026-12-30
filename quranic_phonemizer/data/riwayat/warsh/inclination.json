@@ -4095,12 +4095,6 @@
    "requires": "all"
   },
   {
-   "canonical": "20:10:18",
-   "source": "20:9:18",
-   "text": "هُدىٗۖ",
-   "requires": "waqf"
-  },
-  {
    "canonical": "20:11:2",
    "source": "20:10:2",
    "text": "أَت۪يٰهَا",
@@ -4129,18 +4123,6 @@
    "source": "20:49:4",
    "text": "أَعْط۪ىٰ",
    "requires": "all"
-  },
-  {
-   "canonical": "20:58:14",
-   "source": "20:57:14",
-   "text": "سِوىٗۖ",
-   "requires": "waqf"
-  },
-  {
-   "canonical": "20:59:8",
-   "source": "20:58:8",
-   "text": "ضُحىٗۖ",
-   "requires": "waqf"
   },
   {
    "canonical": "20:60:1",
@@ -4215,12 +4197,6 @@
    "requires": "all"
   },
   {
-   "canonical": "20:123:11",
-   "source": "20:120:11",
-   "text": "هُدىٗ",
-   "requires": "waqf"
-  },
-  {
    "canonical": "20:123:14",
    "source": "20:121:3",
    "text": "هُد۪ايَ",
@@ -4230,18 +4206,6 @@
    "canonical": "20:125:5",
    "source": "20:123:5",
    "text": "أَعْم۪ىٰ",
-   "requires": "all"
-  },
-  {
-   "canonical": "20:129:9",
-   "source": "20:127:9",
-   "text": "مُّسَمّىٗۖ",
-   "requires": "waqf"
-  },
-  {
-   "canonical": "20:131:12",
-   "source": "20:129:12",
-   "text": "اِ۬لدُّنْي۪ا",
    "requires": "all"
   },
   {
@@ -5061,12 +5025,6 @@
    "requires": "all"
   },
   {
-   "canonical": "28:36:11",
-   "source": "28:36:11",
-   "text": "مُّفْتَرىٗ",
-   "requires": "waqf"
-  },
-  {
    "canonical": "28:37:2",
    "source": "28:37:2",
    "text": "مُوس۪ىٰ",
@@ -5709,12 +5667,6 @@
    "requires": "all"
   },
   {
-   "canonical": "34:18:8",
-   "source": "34:18:8",
-   "text": "قُرىٗ",
-   "requires": "waqf"
-  },
-  {
    "canonical": "34:24:13",
    "source": "34:24:13",
    "text": "هُدىً",
@@ -5743,12 +5695,6 @@
    "source": "34:43:2",
    "text": "تُتْل۪ىٰ",
    "requires": "all"
-  },
-  {
-   "canonical": "34:43:23",
-   "source": "34:43:23",
-   "text": "مُّفْتَرىٗۖ",
-   "requires": "waqf"
   },
   {
    "canonical": "34:46:8",
@@ -7233,12 +7179,6 @@
    "requires": "all"
   },
   {
-   "canonical": "59:14:6",
-   "source": "59:14:6",
-   "text": "قُرىٗ",
-   "requires": "waqf"
-  },
-  {
    "canonical": "59:14:18",
    "source": "59:14:18",
    "text": "شَتّ۪ىٰۖ",
@@ -7545,12 +7485,6 @@
    "requires": "all"
   },
   {
-   "canonical": "75:36:5",
-   "source": "75:35:5",
-   "text": "سُدىًۖ",
-   "requires": "waqf"
-  },
-  {
    "canonical": "76:1:2",
    "source": "76:1:2",
    "text": "اَت۪ىٰ",
@@ -7596,6 +7530,12 @@
    "canonical": "79:16:2",
    "source": "79:16:2",
    "text": "نَاد۪يٰهُ",
+   "requires": "all"
+  },
+  {
+   "canonical": "79:37:3",
+   "source": "79:37:3",
+   "text": "طَغ۪ىٰ",
    "requires": "all"
   },
   {
@@ -7793,6 +7733,12 @@
    "requires": "waqf"
   },
   {
+   "canonical": "28:36:11",
+   "source": "28:36:11",
+   "text": "مُّفْتَرىٗ",
+   "requires": "waqf"
+  },
+  {
    "canonical": "30:48:14",
    "source": "30:47:14",
    "text": "فَتَرَى",
@@ -7808,6 +7754,18 @@
    "canonical": "34:18:4",
    "source": "34:18:4",
    "text": "اَ۬لْقُرَى",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "34:18:8",
+   "source": "34:18:8",
+   "text": "قُرىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "34:43:23",
+   "source": "34:43:23",
+   "text": "مُّفْتَرىٗۖ",
    "requires": "waqf"
   },
   {
@@ -7865,9 +7823,53 @@
    "requires": "waqf"
   },
   {
+   "canonical": "59:14:6",
+   "source": "59:14:6",
+   "text": "قُرىٗ",
+   "requires": "waqf"
+  },
+  {
    "canonical": "69:7:8",
    "source": "69:6:8",
    "text": "فَتَرَى",
+   "requires": "waqf"
+  }
+ ],
+ "verse_heads": [
+  {
+   "canonical": "20:10:18",
+   "source": "20:9:18",
+   "text": "هُدىٗۖ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "20:58:14",
+   "source": "20:57:14",
+   "text": "سِوىٗۖ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "20:59:8",
+   "source": "20:58:8",
+   "text": "ضُحىٗۖ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "20:123:11",
+   "source": "20:120:11",
+   "text": "هُدىٗ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "20:129:9",
+   "source": "20:127:9",
+   "text": "مُّسَمّىٗۖ",
+   "requires": "waqf"
+  },
+  {
+   "canonical": "75:36:5",
+   "source": "75:35:5",
+   "text": "سُدىًۖ",
    "requires": "waqf"
   }
  ]

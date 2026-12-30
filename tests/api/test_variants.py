@@ -264,7 +264,7 @@ def test_warsh_inclination_and_lam_rows_resolve_their_registers():
     }
     for row_id, count in counts.items():
         assert by_id[row_id]["occurrence_count"] == count, row_id
-    assert by_id["dhat_yaa"]["occurrence_count"] == 1282
+    assert by_id["dhat_yaa"]["occurrence_count"] == 1272
     assert by_id["lam_after_taa"]["dynamic_scope"] == "eligible_lam_taa"
     assert by_id["lam_after_zhaa"]["dynamic_scope"] == "eligible_lam_zhaa"
     assert all(
@@ -284,7 +284,7 @@ def test_warsh_inclination_and_lam_rows_resolve_their_registers():
         occurrence for occurrence in by_id["dhat_yaa"]["occurrences"]
         if occurrence["requires"] == "waqf"
     ]
-    assert len(waqf_only) == 210
+    assert len(waqf_only) == 200
 
 
 def test_warsh_hamza_and_boundary_rows_resolve_their_registers():

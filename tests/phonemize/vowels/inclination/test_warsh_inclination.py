@@ -272,6 +272,28 @@ QUALITY_VARIANT_CASES = (
             absent_char_rules={"ى": R("taqlil")},
         ),
     ),
+    # Warsh: طَغ۪ىٰ
+    VariantCase(
+        # Madani counting does not end a verse here (al-Nashr 2:81).
+        id="dhat-yaa-tagha-is-not-a-verse-head",
+        site=Site(warsh=("79:37", (3,))),
+        selector=KhilafId.DHAT_YAA,
+        faces={
+            "taqlil": Expect(
+                read=isolated(),
+                phonemes="tˤ aˤ ɣ ɛ:",
+                sound_rules={"ɛ:": R("taqlil")},
+                extra_phonemes=("emphatic_fatha",),
+            ),
+            "fath": Expect(
+                read=isolated(),
+                phonemes="tˤ aˤ ɣ aˤ:",
+                absent_sound_rules={"aˤ:": R("taqlil")},
+                extra_phonemes=("emphatic_fatha",),
+            ),
+        },
+        default="taqlil",
+    ),
     # Warsh: اَر۪يٰكَهُمْ
     VariantCase(
         id="arakahum-couples-the-raa-weight",
@@ -393,6 +415,68 @@ QUALITY_VARIANT_CASES = (
             ),
         },
         default="fath",
+    ),
+)
+
+
+def _fixed_under_dhat_yaa(id: str, site: Site, phonemes: str) -> VariantCase:
+    """A word the ordinary selector does not own: both values keep taqlil."""
+    face = Expect(
+        read=isolated(),
+        phonemes=phonemes,
+        sound_rules={"ɛ:": R("taqlil")},
+    )
+    return VariantCase(
+        id=id, site=site, selector=KhilafId.DHAT_YAA,
+        faces={"taqlil": face, "fath": face}, default="taqlil",
+    )
+
+
+#: Raa words and Madani verse heads, from al-Nashr 2:41, 2:48, 2:75, 2:80.
+FIXED_TAQLIL_CASES = (
+    # Warsh: مُّفْتَرىٗ
+    _fixed_under_dhat_yaa(
+        "raa-muftaran-28-36", Site(warsh=("28:36", (11,))), "m u f t a r ɛ:",
+    ),
+    # Warsh: قُرىٗ
+    _fixed_under_dhat_yaa(
+        "raa-quran-34-18", Site(warsh=("34:18", (8,))), "q u r ɛ:",
+    ),
+    # Warsh: مُّفْتَرىٗۖ
+    _fixed_under_dhat_yaa(
+        "raa-muftaran-34-43", Site(warsh=("34:43", (23,))), "m u f t a r ɛ:",
+    ),
+    # Warsh: قُرىٗ
+    _fixed_under_dhat_yaa(
+        "raa-quran-59-14", Site(warsh=("59:14", (6,))), "q u r ɛ:",
+    ),
+    # Warsh: هُدىٗۖ
+    _fixed_under_dhat_yaa(
+        "verse-head-hudan-20-10", Site(warsh=("20:10", (18,))), "h u d ɛ:",
+    ),
+    # Warsh: سِوىٗۖ
+    _fixed_under_dhat_yaa(
+        "verse-head-siwan-20-58", Site(warsh=("20:58", (14,))), "s i w ɛ:",
+    ),
+    # Warsh: ضُحىٗۖ
+    _fixed_under_dhat_yaa(
+        "verse-head-duhan-20-59", Site(warsh=("20:59", (8,))), "dˤ u ħ ɛ:",
+    ),
+    # Warsh: هُدىٗ
+    _fixed_under_dhat_yaa(
+        "verse-head-hudan-20-123", Site(warsh=("20:123", (11,))), "h u d ɛ:",
+    ),
+    # Warsh: مُّسَمّىٗۖ
+    _fixed_under_dhat_yaa(
+        "verse-head-musamman-20-129", Site(warsh=("20:129", (9,))), "m u s a m̃ ɛ:",
+    ),
+    # Warsh: اِ۬لدُّنْي۪ا
+    _fixed_under_dhat_yaa(
+        "verse-head-dunya-20-131", Site(warsh=("20:131", (12,))), "ʔ a dd u n j ɛ:",
+    ),
+    # Warsh: سُدىًۖ
+    _fixed_under_dhat_yaa(
+        "verse-head-sudan-75-36", Site(warsh=("75:36", (5,))), "s u d ɛ:",
     ),
 )
 
@@ -525,6 +609,11 @@ def test_warsh_inclination(run):
 
 @pytest.mark.parametrize("run", case_runs(QUALITY_VARIANT_CASES))
 def test_inclination_quality_variants(run):
+    assert_case(run)
+
+
+@pytest.mark.parametrize("run", case_runs(FIXED_TAQLIL_CASES))
+def test_dhat_yaa_leaves_fixed_taqlil_words_inclined(run):
     assert_case(run)
 
 
