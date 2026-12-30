@@ -114,11 +114,46 @@ def test_an_eased_hamza_and_its_vowel_have_their_own_cells(ref, opening):
     assert word[:len(opening)] == opening
 
 
-def test_an_eased_hamza_with_a_vowel_has_no_sukun():
-    word = _cells("33:4:12-33:4:13")[0]
+@pytest.mark.parametrize("ref", (
+    "33:4:12-33:4:13",
+    "33:4:12", "58:2:12", "65:4:1", "65:4:12",
+))
+def test_an_eased_hamza_with_a_vowel_has_no_sukun(ref):
+    word = _cells(ref)[0]
     assert word[-2:] == [
         ("ء", "replaced", "ʔ̞", ""), ("ِ", "inserted", "i", ""),
     ]
+
+
+@pytest.mark.parametrize("ref", ("33:4:12", "58:2:12", "65:4:1", "65:4:12"))
+def test_a_stop_on_the_ibdal_yaa_keeps_its_sukun(ref):
+    (word,) = _cells(ref, allai_waqf="ibdal_yaa")
+    assert word[-1] == ("ےْ", "present", "j", "")
+
+
+@pytest.mark.parametrize(("ref", "noon", "ending"), (
+    ("17:90:10", ("ن", "ۢ"), ("َ", "ا")),
+    ("56:6:3", ("ن", "ۢ"), ("َ", "ا")),
+    # The small meem of `وَمُبَشِّراَۢ` belongs to the tanween.
+    ("61:6:18", None, ("َ", "ۢ", "ا")),
+))
+def test_a_small_meem_is_grouped_with_the_letter_it_rides(ref, noon, ending):
+    result = Phonemizer(riwayah="warsh").analyse(ref)
+    (word,) = result.cells(spelling="transformed").words
+    columns = {column.id: column for column in word.columns}
+    groups = [
+        tuple(columns[item].text for item in group.column_ids)
+        for group in word.groups
+    ]
+
+    assert groups[-1] == ending
+    assert noon is None or noon in groups
+    for group in word.groups:
+        owned = {
+            sound for item in group.column_ids
+            for sound in columns[item].owned_sound_ids
+        }
+        assert set(group.sound_ids) <= owned
 
 
 def test_an_alif_read_as_a_yaa_is_drawn_as_one():

@@ -255,6 +255,16 @@ def _needs_pausal_sukun(col, facts, slot_of_unit, pausal) -> bool:
     )
 
 
+def _keeps_its_vowel(word: CellWord, col: CellColumn) -> bool:
+    """A stop on an eased hamza still sounds the vowel written on it."""
+    return any(
+        mark.role is CellRole.HARAKA
+        and mark.attached_to_column_id == col.id
+        and mark.owned_sound_ids
+        for mark in word.columns
+    )
+
+
 def _pausal_consonant_text(word, col, facts, slot_of_unit, pen) -> str:
     indices = [
         facts.slot_index[slot_of_unit[unit.value]]
@@ -295,8 +305,9 @@ def fold_pausal_sukun(
     stopped = facts.junctions[word.word_id.value] in {Junction.STOP, Junction.EDGE}
     consonants = [col for col in word.columns if _owns_consonant(col, facts)]
     final = consonants[-1] if stopped and consonants else None
-    if final is not None and not _needs_pausal_sukun(
-        final, facts, slot_of_unit, pausal
+    if final is not None and (
+        _keeps_its_vowel(word, final)
+        or not _needs_pausal_sukun(final, facts, slot_of_unit, pausal)
     ):
         final = None
     return replace(
