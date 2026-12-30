@@ -219,3 +219,17 @@ def test_a_qalqala_echo_follows_its_letter(riwayah):
     assert [sounds[item.value].token for item in column.owned_sound_ids] == [
         "d", "Q",
     ]
+
+
+@pytest.mark.parametrize("dhat_yaa", ("taqlil", "fath"))
+@pytest.mark.parametrize("ref", ("87:1:4", "87:11:2", "92:15:4", "92:17:2"))
+def test_a_maqsura_printed_with_dots_is_drawn_without_them(ref, dhat_yaa):
+    (word,) = _cells(ref, dhat_yaa=dhat_yaa)
+    text, status, owned, _ = word[-1]
+    assert (text, status) == ("ىٰ", "replaced")
+    assert owned.endswith(":")
+
+
+def test_a_full_imala_keeps_its_yaa():
+    (word,) = _cells("20:1:1")
+    assert word[-1][0] == "ي"
