@@ -22,6 +22,8 @@ from .dtos import (
 )
 from .projection_marks import DAGGER_ALIF, MAQSURA
 
+_YAA = "ي"
+
 
 def slot_of_columns(source: SourceView, insc: InscriptionFacts) -> dict[int, object]:
     return {
@@ -173,12 +175,15 @@ def _adjust_carrier(carrier, value, text, facts, slot_of_unit, was_dropped):
 
 
 def _transform_existing_carrier(columns, by_id, span, existing, value, pen):
+    # `اَ۬لَاعْلَي` prints its maqsura with dots. Only a full imala, which leans
+    # to a yaa, keeps them.
+    dotted = existing.text == _YAA and value.quality is not Quality.KUBRA
     if (
         value.quality in {Quality.A, Quality.KUBRA, Quality.TAQLIL}
-        and existing.text == MAQSURA
+        and (existing.text == MAQSURA or dotted)
     ):
         columns[by_id[existing.id.value]] = replace(
-            existing, text=existing.text + DAGGER_ALIF, status=CellStatus.REPLACED
+            existing, text=MAQSURA + DAGGER_ALIF, status=CellStatus.REPLACED
         )
     for column in span:
         if column.role is CellRole.TANWEEN:
