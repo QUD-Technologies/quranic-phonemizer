@@ -173,6 +173,8 @@ def _split_hamza_madd_column(column, word, facts, insc, pen, new_id):
 
 
 def _reattach_external_presenters(columns, sounds):
+    """Seat a written vowel on the carrier that holds its length, or on its own
+    letter where that carrier is only added."""
     wanted = set(sounds)
     owner = next((
         column for column in columns
@@ -181,9 +183,14 @@ def _reattach_external_presenters(columns, sounds):
     ), None)
     if owner is None:
         return
+    seat = owner
     for index, column in enumerate(columns):
         if wanted.intersection(column.presented_sound_ids):
-            columns[index] = replace(column, attached_to_column_id=owner.id)
+            if owner.status is CellStatus.INSERTED:
+                seat = next(
+                    one for one in reversed(columns[:index]) if one.tier is CellTier.MAIN
+                )
+            columns[index] = replace(column, attached_to_column_id=seat.id)
 
 
 def split_hamza_madd_carriers(

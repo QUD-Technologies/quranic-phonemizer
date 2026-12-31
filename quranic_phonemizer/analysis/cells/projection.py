@@ -36,6 +36,7 @@ from .projection_marks import (
     fold_maqsura_daggers,
     fold_pausal_sukun,
     fold_shared_silence_riders,
+    fold_unread_ishmam_dot,
     fold_vowel_ishmam_presenter,
     pausal_slots,
     transform_plain_madd,
@@ -232,7 +233,9 @@ def project_words(
         )
         carried.append(projected)
     out = _place_rules(tuple(carried), facts, slot_of_unit)
-    out = tuple(fold_vowel_ishmam_presenter(word) for word in out)
+    out = tuple(
+        fold_vowel_ishmam_presenter(fold_unread_ishmam_dot(word)) for word in out
+    )
     out = transform_plain_madd(out, facts)
     out = _visual_statuses(out, facts)
     out = preserve_semantic_cells(out, facts)

@@ -244,7 +244,7 @@ def test_warsh_catalogue_rows_carry_registers_and_dynamic_scopes():
         "raa_pronunciation",
     ]
     assert by_id["raa_five_words"]["occurrence_count"] == 16
-    assert by_id["raa_ibrah_kibrahu"]["occurrence_count"] == 7
+    assert by_id["raa_ibrah_kibrahu"]["occurrence_count"] == 6
     assert by_id["raa_wizra_ukhra"]["occurrence_count"] == 5
     assert by_id["raa_fathatan"]["occurrence_count"] is None
     pair = by_id["raa_hasirat_suduruhum"]["occurrences"][0]

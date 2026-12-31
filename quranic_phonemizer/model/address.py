@@ -280,6 +280,8 @@ class VariantSelection:
     """Which option is taken at each khilaf point. Part of the Score's identity."""
 
     options: tuple[Option, ...] = ()
+    muted: frozenset[tuple[KhilafId, Location]] = frozenset()
+    """Words where the boundaries leave a choice nothing to decide."""
 
     def chosen(self, khilaf: KhilafId) -> str | None:
         """Return the one scalar choice made for a khilaf point."""
@@ -287,3 +289,7 @@ class VariantSelection:
         if len(found) > 1:
             raise ValueError(f"{khilaf.value}: more than one option was selected")
         return found[0] if found else None
+
+    def chosen_at(self, khilaf: KhilafId, location: Location) -> str | None:
+        """The choice made for one word, or None where it is muted."""
+        return None if (khilaf, location) in self.muted else self.chosen(khilaf)

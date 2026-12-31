@@ -67,7 +67,7 @@ variants:
     default: fatha
     slot: 0
     values: {fatha: a, damma: u}
-    forms: ["\u0636a\u0639\u0641i\u0646", "\u0636u\u0639\u0641i\u0646", "\u0636a\u0639\u0641a\u0646", "\u0636u\u0639\u0641a\u0646"]
+    locations: ["30:54:5", "30:54:10", "30:54:17"]
     source: docs/hafs/research/special-rules.md
 
   yabsut:

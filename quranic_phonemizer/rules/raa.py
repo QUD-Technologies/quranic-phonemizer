@@ -162,15 +162,25 @@ def systematic_owner(
 def systematic_sites(
     score: Score, boundaries: BoundaryPlan, profile: RaaProfile
 ) -> tuple[tuple[str, int], ...]:
-    """Every (selector id, word index) the systematic consumers own."""
+    """Every (selector id, word index) whose weight a systematic consumer decides."""
     near = Neighbourhood(score, boundaries)
     sites = []
     for index, word in enumerate(score.words):
         for slot in word.slots:
             owner = systematic_owner(near, slot, profile)
-            if owner is not None:
+            if owner is not None and not _stops_on_damma(near, slot):
                 sites.append((owner.khilaf.value, index))
     return tuple(sites)
+
+
+def _stops_on_damma(near: Neighbourhood, slot) -> bool:
+    """Whether this stop takes the raa's damma, and its weight's choice, away."""
+    return (
+        near.boundaries.stopped_on(near.word_of(slot.id))
+        and slot.nucleus.joined.quality is Quality.U
+        and not slot.nucleus.is_long
+        and (near.last_of_word(slot.id) or _nunation_follows(near, slot))
+    )
 
 
 def _nunation_follows(near: Neighbourhood, slot) -> bool:

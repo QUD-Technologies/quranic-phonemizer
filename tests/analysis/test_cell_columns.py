@@ -281,45 +281,46 @@ def test_a_silent_rasm_alif_is_a_dropped_letter_by_orthography(hafs):
     assert seen
 
 
-def test_the_seen_sad_pair_is_two_columns_carrying_the_variant_on_both(hafs):
-    """Where the script writes the mini seen the site has two columns, one main
-    and one riding it; the selected letter owns the sound and the other remains
-    present and soundless without a silence reason."""
-    for choice in ("seen", "saad"):
-        selection = VariantSelection(
-            (Option(KhilafId.YABSUT, choice),)
-        )
-        view, words, _ = _build(hafs, "2:245:14", {}, selection)
-        pair = [
-            c for c in _columns(words)
-            if c.variant_id == KhilafId.YABSUT
-        ]
-        assert len(pair) == 2
-        assert all(c.variant_choice == choice for c in pair)
-        riding = next(c for c in pair if c.tier is not CellTier.MAIN)
-        base = next(c for c in pair if c.tier is CellTier.MAIN)
-        assert riding.attached_to_column_id == base.id
-        assert base.status is CellStatus.PRESENT
-        if choice == "seen":
-            assert riding.owned_sound_ids and not base.owned_sound_ids
-            assert riding.silence is None
-            assert base.silence is None
-        else:
-            assert base.owned_sound_ids and not riding.owned_sound_ids
-            assert base.silence is None
-            assert riding.silence is None
-        assert base.status is CellStatus.PRESENT
-        assert riding.status is CellStatus.PRESENT
-
-
-def test_the_default_seen_sad_site_is_two_columns_without_a_variant(hafs):
-    view, words, _ = _build(hafs, "2:245:14", {})
-    riders = [
+def _seen_sad_pair(view, words):
+    """The saad on the line and the small seen riding it."""
+    riding, = (
         c for c in _columns(words)
         if view.units[c.source_unit_ids[0].value].written_on_unit_id is not None
+    )
+    base = next(c for c in _columns(words) if c.id == riding.attached_to_column_id)
+    assert base.tier is CellTier.MAIN and riding.tier is not CellTier.MAIN
+    return base, riding
+
+
+def test_the_seen_sad_pair_is_two_columns_carrying_the_variant_on_both(hafs):
+    """The selected letter owns the sound and the other remains present and
+    soundless without a silence reason."""
+    selection = VariantSelection((Option(KhilafId.YABSUT, "saad"),))
+    view, words, _ = _build(hafs, "2:245:14", {}, selection)
+    base, riding = _seen_sad_pair(view, words)
+    assert base.owned_sound_ids and not riding.owned_sound_ids
+    for column in (base, riding):
+        assert (column.variant_id, column.variant_choice) == (KhilafId.YABSUT, "saad")
+        assert column.status is CellStatus.PRESENT and column.silence is None
+
+
+@pytest.mark.parametrize(("ref", "khilaf", "default"), (
+    ("2:245:14", KhilafId.YABSUT, "seen"),
+    ("7:69:22", KhilafId.BASTAH, "seen"),
+    ("52:37:7", KhilafId.ALMUSAYTIRUN, "saad"),
+))
+def test_the_default_seen_sad_site_carries_no_variant_even_when_named(
+    hafs, ref, khilaf, default
+):
+    view, words, _ = _build(hafs, ref, {})
+    base, riding = _seen_sad_pair(view, words)
+    sounds = riding if default == "seen" else base
+    assert [bool(c.owned_sound_ids) for c in (base, riding)] == [
+        c is sounds for c in (base, riding)
     ]
-    assert len(riders) == 1
     assert all(c.variant_id is None for c in _columns(words))
+    selection = VariantSelection((Option(khilaf, default),))
+    assert _build(hafs, ref, {}, selection)[1] == words
 
 
 @pytest.mark.parametrize(

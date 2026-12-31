@@ -115,6 +115,34 @@ def clean_structural_marks(word: CellWord) -> CellWord:
     )
 
 
+def fold_unread_ishmam_dot(word: CellWord) -> CellWord:
+    """Leave the dot of `تَامَ۬نَّا` out of the cells, as Hafs leaves its own mark.
+
+    The noon's rule says the ishmam. The dot's characters stay with the vowel
+    it is written on.
+    """
+    for index, dot in enumerate(word.columns):
+        if (
+            index
+            and dot.text == VOWEL_ISHMAM_MARK
+            and dot.status is CellStatus.DROPPED
+            and word.columns[index - 1].role is CellRole.HARAKA
+        ):
+            break
+    else:
+        return word
+    vowel = word.columns[index - 1]
+    marked = replace(
+        vowel,
+        source_character_ids=(*vowel.source_character_ids, *dot.source_character_ids),
+        source_unit_ids=(*vowel.source_unit_ids, *dot.source_unit_ids),
+    )
+    columns = tuple(
+        marked if column.id == vowel.id else column for column in word.columns
+    )
+    return _remap_column(replace(word, columns=columns), dot.id, vowel.id)
+
+
 def fold_vowel_ishmam_presenter(word: CellWord) -> CellWord:
     """Write the `س۬يء` quality witness on its consonant, as other marks are.
 
@@ -379,6 +407,7 @@ __all__ = [
     "MAQSURA",
     "clean_structural_marks",
     "fold_shared_silence_riders",
+    "fold_unread_ishmam_dot",
     "fold_maqsura_daggers",
     "fold_pausal_sukun",
     "pausal_slots",

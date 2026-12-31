@@ -32,7 +32,8 @@ Lam rows additionally publish lexical or systematic subgroup metadata.
 occurrences wholly contained in that analysis, with result-local word and
 boundary anchors plus `active` and `masked` flags. A choice remains selected
 when its required boundary is absent, but it is masked and cannot change that
-performance. This keeps Quran coordinates and boundary semantics in the
+performance, its rules or its cells. Outside a dynamic scope a choice acts at
+its listed words only, never at another word of the same shape. This keeps Quran coordinates and boundary semantics in the
 producer; renderers only display the returned controls.
 
 ## Reading the catalogue
@@ -289,7 +290,7 @@ preceded by kasra or sakin yaa. Lexical selectors below take precedence.
 | `raa_wizra_ukhra` | `light`, `heavy`; default `light` | The five `وِزْرَ أُخْرَى` boundaries at 6:164, 17:15, 35:18, 39:7, and 53:38 | Wasl only. Stopping on `وِزْرَ` is fixed light; inclination in `أُخْرَى` is independent. | [Al-Nashr, wizra ukhra](https://www.islamweb.net/ar/library/content/70/183/) |
 | `raa_ijrami` | `light`, `heavy`; default `light` | `إِجْرَامِي`, 11:35 | All states | [Al-Nashr, lexical raa](https://www.islamweb.net/ar/library/content/70/183/) |
 | `raa_hidhrakum` | `light`, `heavy`; default `light` | The two `حِذْرَكُمْ` forms at 4:71 and 4:102. `حِذْرَهُمْ` is fixed light. | All states | [Al-Nashr, hidhrakum](https://www.islamweb.net/ar/library/content/70/183/) |
-| `raa_ibrah_kibrahu` | `light`, `heavy`; default `light` | `عِبْرَة` and `لَعِبْرَة` at 3:13, 12:111, 16:66, 23:21, 24:44, and 79:26, plus `كِبْرَهُ` at 24:11 | All states; one consumer selector intentionally groups narrower transmitted subpatterns | [Al-Nashr, ibrah and kibrahu](https://www.islamweb.net/ar/library/content/70/183/) |
+| `raa_ibrah_kibrahu` | `light`, `heavy`; default `light` | `لَعِبْرَة` at 3:13, 16:66, 23:21, 24:44, and 79:26, plus `كِبْرَهُ` at 24:11. `عِبْرَة` at 12:111 is fixed light | All states | [Al-Nashr, ibrah and kibrahu](https://www.islamweb.net/ar/library/content/70/183/) |
 | `raa_hasirat_suduruhum` | `light`, `heavy`; default `light` | `حَصِرَتْ صُدُورُهُمْ`, 4:90 | Wasl only. Stopping on `حَصِرَتْ` is fixed light; starting at `صُدُورُهُمْ` has no target raa. | [Al-Nashr, hasirat suduruhum](https://www.islamweb.net/ar/library/content/70/183/) |
 
 The exact `raa_five_words` register is:

@@ -200,7 +200,7 @@ def _in_context(
         # A Score sakin is permanent: a sukun or first half of a shadda.
         return (Rule.MADD_LAZIM, following.id)
 
-    if _stop_makes_quiescent(near, following, boundaries, plan):
+    if stop_makes_quiescent(near, following, boundaries, plan):
         # Voweled in the Score, sakin only because the stop lands here.
         return (Rule.MADD_ARID_LISSUKUN, following.id)
     # None of the five special outcomes: an ordinary long vowel.
@@ -227,15 +227,14 @@ class MaddClass:
     ) -> Verdict | None:
         slot = near.slot(at)
         if not self.additive_arid and slot is not None and plan.relengthened_long(at):
-            if Annotation.BADAL in slot.annotations:
-                return None
             following = _after_carriers(near, plan, at)
-            if following is not None and _stop_makes_quiescent(
+            if following is not None and stop_makes_quiescent(
                 near, following, boundaries, plan
             ):
                 return _classify(Rule.MADD_ARID_LISSUKUN, at, following.id)
-            if self.badal_is_effective and _is_started_badal(
-                near, plan, slot, boundaries
+            if Annotation.BADAL in slot.annotations or (
+                self.badal_is_effective
+                and _is_started_badal(near, plan, slot, boundaries)
             ):
                 return None
             return _tabii(slot, at, None, _stopped_on(near, boundaries, at))
@@ -244,7 +243,7 @@ class MaddClass:
             if found is None or found[0] is not Rule.MADD_MUTTASIL:
                 return None
             following = near.slot(found[1])
-            if following is None or not _stop_makes_quiescent(
+            if following is None or not stop_makes_quiescent(
                 near, following, boundaries, plan
             ):
                 return None
@@ -271,6 +270,8 @@ class MaddBadal:
     """A long vowel on a hamza standing in for a second hamza. It names the
     length, so a contextual madd may name the same vowel beside it."""
 
+    names_started: bool = True
+    """False where `StartedBadal` names the length after a started wasl."""
     rule: Rule = Rule.MADD_BADAL
     phase: Phase = Phase.LENGTH
     triggers: frozenset = frozenset({VowelForm.LONG, Onset.WASL, Annotation.BADAL})
@@ -284,6 +285,8 @@ class MaddBadal:
         if slot is None or (
             not _badal_slot(slot)
         ):
+            return None
+        if not self.names_started and _is_started_badal(near, plan, slot, boundaries):
             return None
         # the ibdal case: the plan carries a length the Score does not
         if _madd_of(near, plan, at, boundaries) is None and not plan.relengthened_long(at):
@@ -380,13 +383,13 @@ class MaddLeen:
         if following.nucleus.is_silent:
             # `عٓ` has a permanent sakin, so its length is obligatory.
             return _classify(Rule.MADD_LAZIM, at, following.id, Aspect.CONSONANT)
-        if not _stop_makes_quiescent(near, following, boundaries, plan):
+        if not stop_makes_quiescent(near, following, boundaries, plan):
             # Only the letter the stop actually silences counts.
             return None
         return _classify(Rule.MADD_LEEN, at, following.id)
 
 
-def _stop_makes_quiescent(
+def stop_makes_quiescent(
     near: Neighbourhood, slot, boundaries, plan: Plan
 ) -> bool:
     """Is this the letter the stop silences? Last in its word but for a

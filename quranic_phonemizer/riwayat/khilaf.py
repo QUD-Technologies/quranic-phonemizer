@@ -1,16 +1,15 @@
 """Load a riwayah's scalar khilaf catalogue and runtime sites."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from ..canon.khilaf import (
     CanonicalKhilaf,
-    LetterSite,
     MaddSite,
     SpecialSite,
-    VowelKhilaf,
-    VowelSite,
+    ValueSite,
 )
 from ..dataio import load_yaml, require_keys
 from ..model.address import KhilafId, Location
@@ -61,6 +60,28 @@ class VariantCatalogueEntry:
     subgroup: str | None = None
 
 
+def applies(requires: str, joined_before: bool, joined_after: bool) -> bool:
+    """Whether a word read between these junctions meets a requirement."""
+    if requires == "all":
+        return True
+    if requires == "ibtidaa":
+        return not joined_before
+    return joined_after is (requires != "waqf")
+
+
+@dataclass(frozen=True, slots=True)
+class Place:
+    """One word a selector is read at, in canonical address."""
+
+    location: Location
+    requires: str = "all"
+    reaches_next: bool = False
+    """Whether it reads the join to the next word, and so that word too."""
+
+    def live(self, joined_before: bool, joined_after: bool) -> bool:
+        return applies(self.requires, joined_before, joined_after)
+
+
 @dataclass(frozen=True, slots=True)
 class VariantDefinition:
     khilaf: KhilafId
@@ -69,9 +90,29 @@ class VariantDefinition:
     source: str
     locations: frozenset[Location] = frozenset()
     junction: str | None = None
+    places: tuple[Place, ...] = ()
+    """The words it is read at; empty where only a scope finds them."""
+    reached: frozenset[Location] = frozenset()
+    """The words of `places`."""
 
-    def choose(self, selection) -> str:
-        chosen = selection.chosen(self.khilaf) or self.default
+    def deciding(
+        self, location: Location, previous: Location | None
+    ) -> tuple[Location, ...]:
+        """Its places that say how this word is read, among it and the last."""
+        if location in self.reached:
+            return (location,)
+        if previous in self.reached and any(
+            one.reaches_next for one in self.places if one.location == previous
+        ):
+            return (previous,)
+        return ()
+
+    def choose(self, selection, location: Location | None = None) -> str:
+        """The option read, everywhere or at one word its place may mute."""
+        chosen = (
+            selection.chosen(self.khilaf) if location is None
+            else selection.chosen_at(self.khilaf, location)
+        ) or self.default
         if chosen not in self.options:
             raise KhilafError(
                 f"{self.khilaf.value}: {chosen!r} is not an option; expected "
@@ -163,7 +204,9 @@ def load_khilaf(
     path: Path,
     registers: dict[str, tuple[VariantSpan, ...]] | None = None,
     dynamic_sites: dict | None = None,
+    canonical: Callable[[Location], Location] = lambda word: word,
 ) -> Khilaf:
+    """Load a catalogue. `canonical` readdresses its published words."""
     if not path.exists():
         return EMPTY
     data = load_yaml(path)
@@ -181,6 +224,18 @@ def load_khilaf(
     raw = data["variants"]
     definitions = _definitions(raw, path)
     catalogue = _catalogue(data["catalogue"], definitions, registers or {}, path)
+    for point, entry in catalogue.items():
+        places = tuple(
+            Place(canonical(span.words[0]), span.requires, len(span.words) > 1)
+            for span in entry.spans
+        ) or tuple(
+            Place(word, definitions[point].junction or "all")
+            for word in sorted(definitions[point].locations)
+        )
+        definitions[point] = replace(
+            definitions[point], places=places,
+            reached=frozenset(place.location for place in places),
+        )
     group_order = _group_order(data.get("group_order", ()), catalogue, path)
     raa = _sited(
         raw, definitions, _points_of_kind(raw, definitions, "raa_weight"),
@@ -190,15 +245,8 @@ def load_khilaf(
         raw, definitions, _points_of_kind(raw, definitions, "final_yaa"),
         KEPT, path,
     )
-    vowels = tuple(
-        _vowel(point, raw[point.value], definitions[point], path)
-        for point in _points_of_kind(raw, definitions, "vowel")
-    )
-    letters = tuple(
-        site
-        for point in _points_of_kind(raw, definitions, "letter")
-        for site in _letters(point, raw[point.value], definitions[point], path)
-    )
+    vowels = _valued("vowel", Quality, raw, definitions, path)
+    letters = _valued("letter", CanonLetter, raw, definitions, path)
     madd_points = _points_of_kind(raw, definitions, "madd_tasheel")
     if len(madd_points) > 1:
         raise KhilafError(f"{path}: more than one madd-tasheel variant")
@@ -219,7 +267,7 @@ def load_khilaf(
         definitions,
         raa,
         yaa,
-        CanonicalKhilaf(VowelKhilaf(vowels), letters, madd, tamanna, salasila, sakt),
+        CanonicalKhilaf(vowels, letters, madd, tamanna, salasila, sakt),
         catalogue,
         group_order,
         dynamic_sites or {},
@@ -376,42 +424,23 @@ def _sited(raw, definitions, points, values, path) -> SitedKhilaf:
     return SitedKhilaf(sites, options)
 
 
-def _vowel(point, spec, definition, path) -> VowelSite:
-    where = f"{path} variants[{point.value}]"
-    values = {}
-    for option in definition.options:
+def _valued(kind, member, raw, definitions, path) -> tuple[ValueSite, ...]:
+    """The words whose letter, or whose vowel, a selector of this kind decides."""
+    sites = []
+    for point in _points_of_kind(raw, definitions, kind):
+        spec, definition = raw[point.value], definitions[point]
         try:
-            values[option] = Quality(str(spec["values"][option]))
-        except ValueError:
-            raise KhilafError(f"{where}: {option} is not a vowel") from None
-    return VowelSite(
-        point,
-        int(spec["slot"]),
-        values,
-        definition.default,
-        frozenset(str(form) for form in spec["forms"]),
-    )
-
-
-def _letters(point, spec, definition, path) -> tuple[LetterSite, ...]:
-    where = f"{path} variants[{point.value}]"
-    try:
-        values = {
-            option: CanonLetter(str(spec["values"][option]))
-            for option in definition.options
-        }
-    except ValueError as error:
-        raise KhilafError(f"{where}: bad letter value: {error}") from None
-    return tuple(
-        LetterSite(
-            point,
-            _location(value),
-            int(spec["slot"]),
-            values,
-            definition.default,
+            values = {
+                option: member(str(spec["values"][option]))
+                for option in definition.options
+            }
+        except ValueError as error:
+            raise KhilafError(f"{path} variants[{point.value}]: {error}") from None
+        sites.extend(
+            ValueSite(point, location, int(spec["slot"]), values, definition.default)
+            for location in definition.locations
         )
-        for value in definition.locations
-    )
+    return tuple(sites)
 
 
 def _location(raw: str) -> Location:

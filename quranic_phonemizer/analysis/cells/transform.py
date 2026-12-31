@@ -6,14 +6,16 @@ a sound with no glyph is inserted; status is the kind and letter, not a rule.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import replace
 
-from ...model.address import KhilafId, VariantSelection
+from ...model.address import KhilafId
 from ...model.canon import CanonLetter, Onset, Quality
 from ...model.inscription import GlyphKind
 from ...model.performance import Consonant, Vowel
 from ...orthography.write import Pen
 from ...render.alphabet import packaged_alphabet
+from ...riwayat import choice_at
 from ...session import Session
 from ..facts import AnalysisFacts, analyse
 from ..ids import CellColumnId, LetterUnitId, SoundId
@@ -212,6 +214,20 @@ def _promote_replaced_riding_consonants(
     return tuple(out)
 
 
+#: The option asked for where the word is one the selector reaches.
+_Chosen = Callable[[CellWord, KhilafId], str | None]
+
+
+def _choices_of(session: Session) -> _Chosen:
+    def chosen(word: CellWord, point: KhilafId) -> str | None:
+        return choice_at(
+            session.score.riwayah, session.locations[word.word_id.value],
+            point, session.performance.selection,
+        )
+
+    return chosen
+
+
 def _variant_column(
     col: CellColumn, variant_id: KhilafId, choice: str, **changes
 ) -> CellColumn:
@@ -221,11 +237,10 @@ def _variant_column(
 def _transform_haraka(
     col: CellColumn,
     facts: AnalysisFacts,
-    selection: VariantSelection,
+    choice: str | None,
     pen: Pen,
 ) -> CellColumn:
     """Draw the selected short vowel rather than retaining the source mark."""
-    choice = selection.chosen(KhilafId.DAAF_HARAKA)
     if choice is None or col.role is not CellRole.HARAKA:
         return col
     vowels = [
@@ -282,11 +297,10 @@ def _transform_sukun_vowel(
 def _transform_plain_seen(
     col: CellColumn,
     facts: AnalysisFacts,
-    selection: VariantSelection,
+    choice: str | None,
     pen: Pen,
 ) -> CellColumn:
     """Bimusaytir has no written small-seen cell to expose as the seen face."""
-    choice = selection.chosen(KhilafId.BIMUSAYTIR)
     cons = _owned_consonant(col, facts)
     if (
         choice != "seen"
@@ -441,15 +455,16 @@ def _split_started_wasl(words, facts, slot_of_unit, pen):
 def _split_selected_tashil(
     words: tuple[CellWord, ...],
     facts: AnalysisFacts,
-    selection: VariantSelection,
+    chosen: _Chosen,
     pen: Pen,
 ) -> tuple[CellWord, ...]:
     """Expose selected article tashil as its hamza and inserted fatha cells."""
-    if selection.chosen(KhilafId.ISTIFHAM_ARTICLE) != "tashil":
-        return words
     next_id = next_column_id(words)
     out = []
     for word in words:
+        if chosen(word, KhilafId.ISTIFHAM_ARTICLE) != "tashil":
+            out.append(word)
+            continue
         columns = []
         sounds = list(word.sounds)
         for col in word.columns:
@@ -496,15 +511,16 @@ def _split_selected_tashil(
 def _split_tamanna_words(
     words: tuple[CellWord, ...],
     facts: AnalysisFacts,
-    selection: VariantSelection,
+    chosen: _Chosen,
     pen: Pen,
 ) -> tuple[CellWord, ...]:
     """Ikhtilas writes the reduced first noon and damma as inserted cells."""
-    if selection.chosen(KhilafId.TAMANNA_NOON) != "ikhtilas":
-        return words
     next_id = next_column_id(words)
     out = []
     for word in words:
+        if chosen(word, KhilafId.TAMANNA_NOON) != "ikhtilas":
+            out.append(word)
+            continue
         columns = []
         sounds = list(word.sounds)
         for col in word.columns:
@@ -601,14 +617,15 @@ def _split_unwritten_wasl(
 def _transform_iwaja_idraj(
     words: tuple[CellWord, ...],
     facts: AnalysisFacts,
-    selection: VariantSelection,
+    chosen: _Chosen,
     pen: Pen,
 ) -> tuple[CellWord, ...]:
     """Restore the written tanwin shape and silence its following alif."""
-    if selection.chosen(KhilafId.IWAJA_QAYYIMA) != "idraj":
-        return words
     out = []
     for word in words:
+        if chosen(word, KhilafId.IWAJA_QAYYIMA) != "idraj":
+            out.append(word)
+            continue
         marker = next((
             col for col in word.columns
             if col.text in {"ۜ", "ۣ"}
@@ -806,7 +823,7 @@ def transform_words(
     if insc is None:
         insc = inscribe(session)
     slot_of_unit = _slot_of_unit(source, insc)
-    selection = session.performance.selection
+    chosen = _choices_of(session)
     out = split_compact_tashil(
         words, facts, source, insc, pen, _inserted_haraka
     )
@@ -826,11 +843,11 @@ def transform_words(
                             pen,
                         ),
                         facts,
-                        selection,
+                        chosen(word, KhilafId.DAAF_HARAKA),
                         pen,
                     ),
                     facts,
-                    selection,
+                    chosen(word, KhilafId.BIMUSAYTIR),
                     pen,
                 )
                 for col in word.columns
@@ -839,9 +856,9 @@ def transform_words(
         for word in out
     )
     out = _promote_replaced_riding_consonants(out, facts, slot_of_unit)
-    out = _split_selected_tashil(out, facts, selection, pen)
-    out = _split_tamanna_words(out, facts, selection, pen)
-    out = _transform_iwaja_idraj(out, facts, selection, pen)
+    out = _split_selected_tashil(out, facts, chosen, pen)
+    out = _split_tamanna_words(out, facts, chosen, pen)
+    out = _transform_iwaja_idraj(out, facts, chosen, pen)
     out = _omit_inactive_sakt_marks(out)
     out = _split_unwritten_short_vowels(out, facts, slot_of_unit, insc, pen)
     out = _insertions(out, facts)
