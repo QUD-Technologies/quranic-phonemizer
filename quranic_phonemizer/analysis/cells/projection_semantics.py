@@ -8,7 +8,7 @@ from ...model.performance import Vowel
 from ...orthography.write import Pen
 from ..attributions import Recoloured
 from ..facts import AnalysisFacts
-from ..ids import OccurrenceId
+from ..ids import OccurrenceId, SoundId
 from .dtos import CellRole, CellStatus, CellTier, CellWord
 
 _IQLAB_MEEM = frozenset({"ۢ", "ۭ"})
@@ -20,8 +20,17 @@ _CARRIER_IDENTITIES = frozenset({
 })
 
 
+#: How far a vowel leans, which a short vowel can have with no carrier.
+GRADES = frozenset({"imala", "taqlil"})
+
+
 def is_carrier_identity_rule(rule: str) -> bool:
     return rule in _CARRIER_IDENTITIES or rule.startswith("madd_")
+
+
+def grades_own_vowel(column, rule: str, sounds) -> bool:
+    """Whether the rule grades the very vowel this haraka sounds."""
+    return rule in GRADES and not set(column.owned_sound_ids).isdisjoint(sounds)
 
 
 def _has_rule(column, rule: str, facts: AnalysisFacts) -> bool:
@@ -427,19 +436,29 @@ def keep_carrier_identity_off_harakas(
     words: tuple[CellWord, ...], facts: AnalysisFacts,
 ) -> tuple[CellWord, ...]:
     """A carrier identity never decorates its accompanying short-vowel cell."""
+    graded: dict[OccurrenceId, set[SoundId]] = {}
+    for modifier in facts.modifiers:
+        graded.setdefault(OccurrenceId(modifier.by), set()).add(
+            SoundId(modifier.sound)
+        )
+
+    def kept(column, occurrence) -> bool:
+        rule = facts.occurrences[occurrence.value].rule.value
+        return not is_carrier_identity_rule(rule) or grades_own_vowel(
+            column, rule, graded.get(occurrence, ())
+        )
+
     return tuple(replace(word, columns=tuple(
         replace(column, rule_occurrence_ids=tuple(
             occurrence for occurrence in column.rule_occurrence_ids
-            if not is_carrier_identity_rule(
-                facts.occurrences[occurrence.value].rule.value
-            )
+            if kept(column, occurrence)
         )) if column.role is CellRole.HARAKA else column
         for column in word.columns
     )) for word in words)
 
 
 __all__ = [
-    "assign_native_iqlab_meem", "is_carrier_identity_rule", "keep_carrier_identity_off_harakas",
+    "GRADES", "assign_native_iqlab_meem", "grades_own_vowel", "is_carrier_identity_rule", "keep_carrier_identity_off_harakas",
     "keep_ibdal_off_harakas", "keep_madd_rules_on_carriers", "keep_pausal_alif_on_carriers",
     "keep_taqlil_on_carriers", "keep_waqf_drop_on_silenced_cells", "keep_wasl_start_on_inserted_hamza",
     "preserve_semantic_cells", "separate_tanween_vowel_colours",

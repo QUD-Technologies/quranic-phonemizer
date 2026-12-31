@@ -22,7 +22,8 @@ from ..model.address import BoundaryPlan, Location, SlotId
 from ..model.canon import Annotation, CanonLetter, Onset, Quality, Rule, Slot
 from ..model.performance import Aspect, Consonant, Occurrence
 
-_BARE_ANTA = frozenset({Location(5, 116, 7), Location(21, 62, 2)})
+#: `ءَآنتَ`: a stop leaves its taa sakin, so ibdal is not read there.
+BARE_ANTA = frozenset({Location(5, 116, 7), Location(21, 62, 2)})
 
 #: The fixed face an unbound selector owner realizes, matching the reading
 #: each register row was reviewed against.
@@ -104,7 +105,7 @@ class HamzaMeetings:
         ]
         if (
             face == "merge"
-            and row.canonical in _BARE_ANTA
+            and row.canonical in BARE_ANTA
             and boundaries.stopped_on(word)
         ):
             # The ibdal face would end three sakins deep at a full stop, so
@@ -199,4 +200,4 @@ class HamzaMeetingMadd:
         )
 
 
-__all__ = ["HamzaMeetingMadd", "HamzaMeetings"]
+__all__ = ["BARE_ANTA", "HamzaMeetingMadd", "HamzaMeetings"]

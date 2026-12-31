@@ -23,6 +23,7 @@ from ..source import build_source_view
 from ..source_dtos import Character, CharacterKind, SourceView
 from .align import next_column_id
 from .boundary_hosting import move_boundary_sounds
+from .choice_names import name_choices
 from .columns import build_cell_words
 from .dtos import (
     CellBoundary,
@@ -362,6 +363,8 @@ def build_cell_view(
     words = keep_weight_labels_on_sound_owners(words, facts)
     words = project_naql_badal_bridges(words, bundle, facts)
     words = place_tanween_naql_on_written_haraka(words, bundle)
+    if spelling == "transformed":
+        words = name_choices(words, session, facts, insc)
     words, shared = _extract_merger_sounds(words, bundle.mergers)
     words = _word_bridges(words, bundle.mergers, shared)
     boundaries = _boundaries(
@@ -373,7 +376,8 @@ def build_cell_view(
         (None if session.verse_ends is None else session.verse_ends),
     )
     words, boundaries = move_tanween_naql_haraka_to_boundary(
-        words, boundaries, bundle, source
+        words, boundaries, bundle, source, facts,
+        pen if spelling == "transformed" else None,
     )
     if spelling == "transformed":
         words, boundaries = move_boundary_sounds(words, boundaries, facts, bundle, pen)

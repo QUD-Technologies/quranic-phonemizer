@@ -17,7 +17,7 @@ from ..model.address import (
 from ..model.inscription import StopAdvice
 from ..orthography.write import Pen, pen_for
 from ..render.alphabet import allowed_extra_phonemes, effective_extra_phonemes
-from ..riwayat.khilaf import DYNAMIC_SCOPE_RULES, KhilafError
+from ..riwayat.khilaf import DYNAMIC_SCOPE_RULES, KhilafError, applies
 from ..session import Session, phonemize_request
 from .build import build_bundle
 from .catalogue import tajweed_rules as _tajweed_rules
@@ -271,12 +271,9 @@ class Result:
                 after = boundaries[first.after_boundary_id]
                 before = boundaries[first.before_boundary_id]
                 requirement = occurrence["requires"]
-                active = (
-                    requirement == "all"
-                    or requirement == "waqf" and after.state.value == "stop"
-                    or requirement == "ibtidaa" and before.state.value in {"start", "stop"}
-                    or requirement in {"wasl", "joined"}
-                    and after.state.value in {"join", "sakt"}
+                active = applies(
+                    requirement,
+                    *(side.state.value in {"join", "sakt"} for side in (before, after)),
                 )
                 rows.append({
                     "variant_id": entry["id"],
@@ -319,6 +316,10 @@ class Result:
             raise ValueError(
                 f"{entry['id']}: no resolver for dynamic scope {scope!r}"
             )
+        session = self._state.session
+        asked = recitation(session.score.riwayah).khilaf.definition(
+            KhilafId(entry["id"])
+        )
         rows = []
         for word_ids in spans:
             first = next(
@@ -337,7 +338,7 @@ class Result:
                     first.after_boundary_id.value if anchor == "boundary"
                     else None
                 ),
-                "requires": "all",
+                "requires": asked.junction or "all",
                 "active": True,
                 "masked": False,
             })

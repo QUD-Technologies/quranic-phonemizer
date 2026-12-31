@@ -278,6 +278,22 @@ def _folded_compact_vowel_openers(insc) -> frozenset[int]:
     )
 
 
+def _folded_named_marks(insc, facts) -> frozenset[int]:
+    """The haraka on an opening letter folds into it: the letter alone stands
+    for its name, vowel included."""
+    named = {
+        edge.slot for edge in insc.spellings
+        if isinstance(edge, Supplied) and edge.fact is SlotFact.VOWEL_QUALITY
+        and insc.glyphs[edge.glyph].kind is GlyphKind.BASE
+    }
+    return frozenset(
+        edge.glyph for edge in insc.spellings
+        if isinstance(edge, Decorated) and edge.slot in named
+        and insc.glyphs[edge.glyph].kind is GlyphKind.HARAKA
+        and not facts.get(edge.glyph)
+    )
+
+
 def _semantic_carriers(facts, insc, unit_of_anchor, drafts, roles):
     """Bind an unwitnessed written carrier to the long vowel it displays.
     Neither the iqlab meem nor a seat written before the letter is one."""
@@ -329,6 +345,7 @@ def tokenize(
     folded = (
         _folded_length_openers(insc, glyph_facts, facts)
         | _folded_compact_vowel_openers(insc)
+        | _folded_named_marks(insc, glyph_facts)
     )
     drafts, unit_of_anchor = _draft_openers(
         insc, seen_marks, sakt_words, folded

@@ -5,11 +5,13 @@ the main column its written_on names, or of the carrier or seat it qualifies.
 """
 from __future__ import annotations
 
+from bisect import bisect_left
 from dataclasses import dataclass
 
 from ...model.address import Option, SlotId
 from ...model.performance import Aspect, Consonant, Quality, Vowel
 from ...render.alphabet import packaged_alphabet
+from ...riwayat import choice_apart_at
 from ...session import Session
 from ..dtos import AnalysisBundle
 from ..facts import AnalysisFacts, analyse
@@ -41,6 +43,7 @@ class _Reading:
     written_on: dict[int, int]
     mains_of_slot: dict[SlotId | None, tuple[int, ...]]
     consonant_units: frozenset[int]
+    sounding_units: frozenset[int]
     word_of_unit: dict[int, int]
 
 
@@ -98,31 +101,25 @@ def _reading(view: SourceView, facts: AnalysisFacts, insc: InscriptionFacts,
         long_vowel, consonant, canonical_quality, slot_of_unit, owner, main,
         frozenset(main), _variant_of_unit(view, session), below, written_on,
         {slot: tuple(units) for slot, units in mains_of_slot.items()},
-        consonant_units,
+        consonant_units, frozenset(owner.values()),
         {unit.id.value: unit.word_id.value for unit in view.units},
     )
 
 
 def _variant_of_unit(view: SourceView, session: Session) -> dict[int, Option]:
-    """On both cells of a riding-letter pair, the letter khilaf the authored
-    data sites at the pair's word, but only where this request selects that
-    khilaf's option."""
-    selection = session.performance.selection
+    """On both cells of a riding-letter pair, the letter choice that sets the
+    pair's word apart from its default reading."""
     out: dict[int, Option] = {}
     for unit in view.units:
         if unit.kind is not LetterUnitKind.LETTER or unit.written_on_unit_id is None:
             continue
-        khilaf = session.letter_khilaf_sites.get(
-            session.locations[unit.word_id.value]
+        location = session.locations[unit.word_id.value]
+        apart = choice_apart_at(
+            session.score.riwayah, location, session.performance.selection
         )
-        if khilaf is None:
+        if apart is None or apart[0] != session.letter_khilaf_sites.get(location):
             continue
-        choice = selection.chosen(khilaf)
-        if choice is None:
-            continue
-        option = Option(khilaf, choice)
-        out[unit.id.value] = option
-        out[unit.written_on_unit_id.value] = option
+        out[unit.id.value] = out[unit.written_on_unit_id.value] = Option(*apart)
     return out
 
 
@@ -212,18 +209,22 @@ def _seat_unit(unit: LetterUnit, reading: _Reading) -> int | None:
         # Its presenter remains seated on its own word; it must not attach
         # across the boundary to the carrier that owns the shared sound.
     same_slot = _main_of_slot(unit.id.value, reading)
-    if same_slot is not None:
+    if unit.text != "ْ" or unit.owned_sound_ids or unit.presented_sound_ids:
         return same_slot
-    # A trailing source sukun can be assigned the following empty canonical
-    # slot even though it is visibly written on the preceding rasm carrier.
-    if unit.text == "ْ" and not unit.owned_sound_ids and not unit.presented_sound_ids:
-        prior = [
-            candidate for candidate in reading.main_units
-            if candidate < unit.id.value
-            and reading.word_of_unit.get(candidate) == unit.word_id.value
-        ]
-        return prior[-1] if prior else None
-    return None
+    # A source sukun can answer to the slot of the vowel before it, or to the
+    # empty slot after it, though it is written on the carrier between them.
+    prior = _main_before(unit, reading)
+    if same_slot is None or prior in reading.sounding_units:
+        return prior
+    return same_slot
+
+
+def _main_before(unit: LetterUnit, reading: _Reading) -> int | None:
+    at = bisect_left(reading.main_units, unit.id.value) - 1
+    if at < 0:
+        return None
+    prior = reading.main_units[at]
+    return prior if reading.word_of_unit[prior] == unit.word_id.value else None
 
 
 def _owns_consonant(unit_id: int, reading: _Reading) -> bool:

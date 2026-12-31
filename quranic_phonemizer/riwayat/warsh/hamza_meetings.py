@@ -7,12 +7,14 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+from ...canon.derive.wasl import VOWEL_ROLES
 from ...canon.draft import _Draft, nucleus_fact
 from ...canon.passes import word_spans, word_texts
 from ...dataio import require_keys
 from ...model.address import Location
 from ...model.canon import Annotation, CanonLetter, Nucleus, Onset, Quality, SlotOrigin
 from ...model.inscription import SlotFact
+from ...rules.hamza_meetings import BARE_ANTA
 
 _REGISTER = Path(__file__).resolve().parents[2] / "data/riwayat/warsh/hamza_meetings.json"
 
@@ -202,6 +204,14 @@ def supply_hamza_meetings(reading, drafts, lexicon, scribe, selection) -> None:
             # qata carries it rather than a short helping vowel.
             second.nucleus = Nucleus.long(row.second)
             second.annotations |= {Annotation.BADAL}
+            # The dot of `اَ۟لِهَة` marks the length no letter writes.
+            scribe.evidence(
+                next(
+                    mark.offset for mark in reading.clusters[second.cluster].marks
+                    if mark.role not in VOWEL_ROLES
+                ),
+                second, SlotFact.VOWEL_LENGTH,
+            )
         if not joined:
             continue
         left = spans[row.previous]
@@ -254,7 +264,8 @@ def catalogue_registers():
             continue
         second = _location(row.source)
         if row.scope == "one_word":
-            registers[owner].append(VariantSpan((second,), "word", "all"))
+            requires = "wasl" if row.canonical in BARE_ANTA else "all"
+            registers[owner].append(VariantSpan((second,), "word", requires))
         else:
             first = Location(second.surah, second.ayah, second.word - 1)
             registers[owner].append(

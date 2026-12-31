@@ -47,9 +47,12 @@ class Adapter:
     def read(
         self, verse: VerseRef, words: tuple[tuple[Location, str], ...]
     ) -> Reading:
+        # A mark can owe its meaning to the next word, requested or not.
+        after = self.corpus.next_word(words[-1][0]) if words else None
+        texts = tuple(text for _, text in words)
         prepared = iter(
             entries_for_words(
-                self.inventory, tuple(text for _, text in words)
+                self.inventory, texts if after is None else (*texts, after)
             )
         )
         return read_verse(
@@ -135,6 +138,7 @@ def khilaf() -> Khilaf:
 
     loaded = load_khilaf(
         DATA / "khilaf.yaml",
+        canonical=corpus().source_to_runtime.__getitem__,
         registers={
             **raa.catalogue_registers(),
             **lam.catalogue_registers(),

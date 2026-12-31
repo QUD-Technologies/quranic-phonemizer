@@ -28,37 +28,45 @@ def resolve_boundaries(
     )
 
 
-def mask_stopped_sakt_variants(
+def mute_choices(
     khilaf,
     locations: Sequence[Location],
     boundaries: BoundaryPlan,
     selection: VariantSelection,
 ) -> VariantSelection:
-    """A sakt dispute exists only at a continuing junction.
+    """The selection with each word muted where these boundaries leave its
+    choice nothing to decide, so that word reads as it does unasked.
 
-    A caller may select an idraj/idgham face and subsequently stop at that
-    boundary.  In that state the dispute is inapplicable, so the canonical
-    build must revert to the ordinary, unselected reading as well as the
-    performance rules being blocked by the stop.
+    A sakt dispute muted everywhere is not selected at all: it exists only at
+    a continuing junction.
     """
-    sakt_ids = {site.khilaf for site in khilaf.canonical.sakt}
+    joined = [
+        False,
+        *(boundaries.after(at) in {Junction.JOIN, Junction.SAKT}
+          for at in range(len(locations))),
+    ]
     index = {location: at for at, location in enumerate(locations)}
-    masked = set()
+    sakt = {site.khilaf for site in khilaf.canonical.sakt}
+    muted, dropped = set(), set()
     for option in selection.options:
-        sites = (
-            site for site in khilaf.canonical.sakt
-            if site.khilaf == option.khilaf and site.location in index
-        )
-        states = tuple(boundaries.after(index[site.location]) for site in sites)
-        if (
-            option.khilaf in sakt_ids
-            and states
-            and not any(state in {Junction.JOIN, Junction.SAKT} for state in states)
-        ):
-            masked.add(option.khilaf)
-    return VariantSelection(tuple(
-        option for option in selection.options if option.khilaf not in masked
-    ))
+        definition = khilaf.definition(option.khilaf)
+        if option.name == definition.default:
+            continue
+        live: dict[Location, bool] = {}
+        for place in definition.places:
+            at = index.get(place.location)
+            if at is not None:
+                live[place.location] = live.get(place.location, False) or place.live(
+                    joined[at], joined[at + 1]
+                )
+        if option.khilaf in sakt and live and not any(live.values()):
+            dropped.add(option)
+        else:
+            muted |= {(option.khilaf, word) for word, one in live.items() if not one}
+    return VariantSelection(
+        tuple(option for option in selection.options if option not in dropped),
+        frozenset(muted),
+    )
 
 
-__all__ = ["mask_stopped_sakt_variants", "resolve_boundaries"]
+__all__ = ["mute_choices", "resolve_boundaries"]

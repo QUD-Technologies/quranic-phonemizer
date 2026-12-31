@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from quranic_phonemizer import Phonemizer
 from quranic_phonemizer.model.address import KhilafId
 from quranic_phonemizer.model.canon import Quality
 from tests.support import (
@@ -48,3 +49,13 @@ def test_daaf_register_accepts_both_vowels(word):
     rounded = selected(DAAF, word, KhilafId.DAAF_HARAKA, "damma")
     assert opened.score.words[word - 1].slots[0].nucleus.quality is Quality.A
     assert rounded.score.words[word - 1].slots[0].nucleus.quality is Quality.U
+
+
+# Hafs: ضَعْفًا ۚ
+def test_a_choice_leaves_the_same_shape_elsewhere_alone():
+    plain, chosen = (
+        Phonemizer(riwayah="hafs", variants=variants).analyse("8:66:8")
+        for variants in ({}, {"daaf_haraka": "damma"})
+    )
+    assert chosen.phonemes() == plain.phonemes()
+    assert chosen.cells(spelling="transformed") == plain.cells(spelling="transformed")

@@ -64,6 +64,10 @@ def _check_replaced_dropped(
             f"{col.status.value} column {col.id.value} loses its source characters",
         )
     if col.status is CellStatus.DROPPED:
+        _require(
+            col.silence is not None or col.variant_id is not None,
+            f"dropped column {col.id.value} has no reason to be silent",
+        )
         text = (
             "".join(
                 source.characters[item.value].text for item in col.source_character_ids
@@ -84,7 +88,7 @@ def _is_partitioned_unit(
     roles = {column.role.value for column in columns}
     text = source.units[unit_id].text
     pair = len(columns) == 2 and (
-        (text in {"َا", "ُا", "ِا"} and roles == {"haraka", "letter"})
+        (text in {"َا", "ُا", "ِا", "َاَ"} and roles == {"haraka", "letter"})
         or (text == "ا۟" and roles == {"haraka", "letter"})
         or (text == "اَ۟" and roles == {"haraka", "letter"})
         or (text == "َٰ" and roles == {"haraka", "madd"})

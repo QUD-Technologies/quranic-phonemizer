@@ -290,6 +290,12 @@ _SELECTOR_SOURCES = {
     )),
 }
 
+#: The bare `اَرَٰٓيْتَ`: a stop leaves its taa sakin, so ibdal is not read there.
+_BARE_ARAYTA_SOURCES = frozenset({
+    (18, 62, 2), (19, 78, 1), (25, 43, 1), (26, 205, 1), (45, 22, 1),
+    (53, 32, 1), (96, 9, 1), (96, 11, 1), (96, 13, 1), (107, 1, 1),
+})
+
 
 def catalogue_registers():
     """Occurrence spans per single-hamza selector, in source coordinates."""
@@ -297,7 +303,10 @@ def catalogue_registers():
 
     return {
         owner: tuple(
-            VariantSpan((Location(*site),), "word", requires)
+            VariantSpan(
+                (Location(*site),), "word",
+                "wasl" if site in _BARE_ARAYTA_SOURCES else requires,
+            )
             for site in sites
         )
         for owner, (requires, sites) in _SELECTOR_SOURCES.items()

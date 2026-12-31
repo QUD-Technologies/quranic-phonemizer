@@ -477,13 +477,13 @@ def test_the_source_spelling_is_unchanged(hafs, pen):
 # ---- the seen/saad variant carries onto the transformed cells ----
 
 def test_the_seen_sad_pair_carries_the_variant(hafs, pen):
-    """At a selected seen/saad khilaf both cells of the pair carry the variant;
+    """With the letter chosen that is not the default, both cells carry the variant;
     one sounds and one is silent, and both name the resolved choice."""
-    selection = VariantSelection((Option(KhilafId.YABSUT, "seen"),))
+    selection = VariantSelection((Option(KhilafId.YABSUT, "saad"),))
     view, source, session = _build(hafs, pen, "2:245:14", {}, selection)
     pair = [c for c in _columns(view) if c.variant_id == KhilafId.YABSUT]
     assert len(pair) == 2
-    assert all(c.variant_choice == "seen" for c in pair)
+    assert all(c.variant_choice == "saad" for c in pair)
     validate_transformed(view, source, session.performance.selection)
 
 
@@ -678,10 +678,10 @@ def test_law_31_bites_a_variant_choice_with_no_variant(hafs, pen):
 
 
 def test_law_31_bites_a_choice_off_the_resolved_selection(hafs, pen):
-    selection = VariantSelection((Option(KhilafId.YABSUT, "seen"),))
+    selection = VariantSelection((Option(KhilafId.YABSUT, "saad"),))
     view, source, session = _build(hafs, pen, "2:245:14", {}, selection)
     pair = next(c for c in _columns(view) if c.variant_id == KhilafId.YABSUT)
-    broken = _swap(view, pair, variant_choice="saad")
+    broken = _swap(view, pair, variant_choice="seen")
     with pytest.raises(CellValidationError):
         validate_transformed(broken, source, session.performance.selection)
 

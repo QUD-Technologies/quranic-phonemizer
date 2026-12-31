@@ -159,7 +159,7 @@ repeated here.
 | `raa_wizra_ukhra` | `وِزْرَ أُخْرَى` at 6:164, 17:15, 35:18, 39:7, 53:38 | 5 | Wasl across the boundary only |
 | `raa_ijrami` | `إِجْرَامِے`, 11:35 | 1 | All states |
 | `raa_hidhrakum` | `حِذْرَكُمْ`, 4:71 and 4:102 | 2 | All states |
-| `raa_ibrah_kibrahu` | Six `عِبْرَة` sites plus `كِبْرَهُ`, listed below | 7 | All states |
+| `raa_ibrah_kibrahu` | Five `لَعِبْرَة` sites plus `كِبْرَهُ`, listed below | 6 | All states |
 | `raa_hasirat_suduruhum` | `حَصِرَتْ صُدُورُهُمْ`, 4:90 | 1 | Wasl across the boundary only |
 
 These lexical choices and their route evidence are collected in the Warsh raa
@@ -185,9 +185,10 @@ light while keeping the five-word set heavy. The six lexical types and the
 preference evidence are in Al-Wafi
 ([source](https://www.islamweb.net/ar/library/content/245/30/)).
 
-The exact `raa_ibrah_kibrahu` register is `عِبْرَة` or `لَعِبْرَة` at 3:13,
-12:111, 16:66, 23:21, 24:44, and 79:26, plus `كِبْرَهُ` at 24:11. This consumer
-owner intentionally collapses narrower route subpatterns; its seven-member
+The exact `raa_ibrah_kibrahu` register is `لَعِبْرَة` at 3:13, 16:66, 23:21, 24:44,
+and 79:26, plus `كِبْرَهُ` at 24:11. `عِبْرَة` without the lam, at 12:111, is
+fixed light: al-Nashr 2/98 names only `لعبرة` and `كبره`, and Sharh al-Tayyibah
+1/136 adds فإنهم اتفقوا على ترقيق «عبرة» وهو في آخر يوسف. The six-member
 coordinate set must remain explicit.
 
 For `raa_wizra_ukhra`, stopping on `وِزْرَ` is fixed light and starting at
@@ -206,6 +207,7 @@ owners:
 | Heavy | `ضِرَاراٗ` 2:231 and 9:107; `فِرَاراٗ` 18:18, 33:13, 71:6; `اُ۬لْفِرَارُ` 33:16; `إِسْرَاراٗ` 71:9; `مِّدْرَاراٗ` 6:6, 11:52, 71:11 | 10 |
 | Light | `حِذْرَهُمْ`, 4:102 | 1 |
 | Light | Other `عشير` family sites: 26:214, 58:22 | 2 |
+| Light | `عِبْرَةٞ`, 12:111 | 1 |
 
 Al-Wafi identifies the three foreign-name families, `إِرَم`, and the repeated-
 raa forms as exceptions to the structural tarqeeq law

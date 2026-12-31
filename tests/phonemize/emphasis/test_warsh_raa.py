@@ -252,6 +252,15 @@ FIXED_LEXICAL_EXCLUSION_CASES = (
         char_rules={"ر": R("tarqeeq")},
         sound_rules={"r": R("tarqeeq"), "a": R("tarqeeq")},
     ),
+    # Warsh: عِبْرَةٞ
+    Case(
+        id="ibrah-without-lam-fixed-light",
+        site=Site(warsh=("12:111", (5,))),
+        read=isolated(),
+        phonemes="ʕ i b Q r a h",
+        char_rules={"ر": R("tarqeeq")},
+        sound_rules={"r": R("tarqeeq")},
+    ),
     # Warsh: عَشِيرَتَكَ
     Case(
         id="other-ashir-fixed-light",

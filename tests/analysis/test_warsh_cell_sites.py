@@ -233,3 +233,124 @@ def test_a_maqsura_printed_with_dots_is_drawn_without_them(ref, dhat_yaa):
 def test_a_full_imala_keeps_its_yaa():
     (word,) = _cells("20:1:1")
     assert word[-1][0] == "ي"
+
+
+@pytest.mark.parametrize(("riwayah", "ref", "others"), (
+    ("warsh", "3:65:1", {"ha_antum": "ithbat"}),
+    ("warsh", "3:119:1", {"ha_antum": "ithbat"}),
+    ("warsh", "4:108:1", {"ha_antum": "ithbat"}),
+    ("warsh", "3:15:2", {}), ("hafs", "41:44:8", {}),
+))
+def test_article_tashil_draws_only_the_words_it_reaches(riwayah, ref, others):
+    without, chosen = (
+        Phonemizer(riwayah=riwayah, variants={**others, **article})
+        .analyse(ref).cells(spelling="transformed")
+        for article in ({}, {"istifham_article": "tashil"})
+    )
+    assert chosen.words == without.words
+
+
+@pytest.mark.parametrize("ref", (
+    "6:78:2", "6:79:2", "16:85:2", "16:86:2", "18:52:1", "33:22:2",
+))
+def test_a_short_taqlil_is_named_on_the_haraka_that_sounds_it(ref):
+    result = Phonemizer(riwayah="warsh").analyse(ref, stop_refs=(ref,))
+    short = next(
+        one for one in result.analysis.rule_occurrences
+        if one.rule_id.value == "taqlil"
+    )
+    (word,) = result.cells(spelling="transformed").words
+    named = [
+        column for column in word.columns
+        if short.id in column.rule_occurrence_ids
+    ]
+    assert [column.owned_sound_ids for column in named] == [short.sound_ids]
+
+
+# Warsh: اَ۟لِهَةٗ
+@pytest.mark.parametrize("ref", ("21:98:4", "21:98:3-21:98:4"))
+def test_the_seat_dot_carries_the_length_no_letter_writes(ref):
+    result = Phonemizer(riwayah="warsh").analyse(ref)
+    word = result.cells().words[-1]
+    seat, haraka = word.columns[:2]
+    length = result.words[-1].sound_ids[1]
+    assert length in seat.owned_sound_ids
+    assert haraka.owned_sound_ids == ()
+    assert "madd_badal" in {
+        one.rule_id.value for one in result.rule_occurrences
+        if one.id in seat.rule_occurrence_ids
+    }
+
+
+# Warsh: أَوَاَمِنَ
+def test_a_deleted_qata_is_one_cell_with_the_haraka_it_left():
+    (word,) = _cells("7:97:1")
+    assert word[2:6] == [
+        ("و", "present", "w", ""), ("َ", "present", "a", ""),
+        ("اَ", "dropped", "", ""), ("م", "present", "m", ""),
+    ]
+
+
+# Warsh: قَلِيلاً ا۟وْلَٰٓئِكَ
+@pytest.mark.parametrize(("spelling", "vowel"), (("source", "۟"), ("transformed", "ُ")))
+def test_a_dot_moved_by_naql_stays_as_written_in_the_source(spelling, vowel):
+    view = Phonemizer(riwayah="warsh").analyse("3:76:8-3:76:9").cells(spelling=spelling)
+    assert [column.text for column in view.boundaries[0].columns][-1] == vowel
+
+
+# Warsh: أَلَٓمِّٓۖ
+def test_an_opening_keeps_the_marks_written_on_its_letters():
+    result = Phonemizer(riwayah="warsh").analyse("3:1:1")
+    assert normalize("NFC", result.words[0].text) == normalize("NFC", "أَلَٓمِّٓ")
+    (word,) = result.cells().words
+    assert sorted("".join(column.text for column in word.columns)) == sorted(
+        result.words[0].text
+    )
+
+
+# Warsh: وَقُرُوناَۢ
+def test_a_stop_is_why_a_small_meem_falls():
+    result = Phonemizer(riwayah="warsh").analyse("25:38:5", stop_refs=("25:38:5",))
+    meem = next(
+        column for column in result.cells(spelling="transformed").words[0].columns
+        if column.text == "ۢ"
+    )
+    assert result.rule_occurrences[meem.silence.value].rule_id.value == "waqf_diacritic_drop"
+    assert meem.silence in meem.rule_occurrence_ids
+
+
+# Warsh: هَآنتُمُۥٓ
+# Warsh: هَآنتُمْ
+@pytest.mark.parametrize("ref", ("3:119:1", "4:108:1"))
+def test_an_added_length_leaves_the_written_vowel_on_its_letter(ref):
+    result = Phonemizer(riwayah="warsh", variants={"ha_antum": "ithbat"}).analyse(ref)
+    haa, fatha, length = result.cells(spelling="transformed").words[0].columns[:3]
+    assert length.status.value == "inserted"
+    assert fatha.presented_sound_ids == length.owned_sound_ids
+    assert fatha.attached_to_column_id == haa.id
+
+
+# Warsh: ا۟لَ
+@pytest.mark.parametrize("option", ("ibdal", "tashil"))
+@pytest.mark.parametrize(("ref", "word"), (
+    ("15:61:2-15:61:3", "15:61:3"), ("54:41:2-54:41:3", "54:41:3"),
+))
+def test_a_length_before_the_letter_stopped_on_is_arid(option, ref, word):
+    result = Phonemizer(
+        riwayah="warsh", variants={"jaa_aal": option}
+    ).analyse(ref, stop_refs=(word,))
+    assert "madd_arid_lissukun" in {
+        one.rule_id.value for one in result.rule_occurrences
+    }
+
+
+# Warsh: لِقَآءَنَا اَ۪يتِ
+# Warsh: أَنِ اِ۪يتِ
+@pytest.mark.parametrize(("ref", "word"), (
+    ("10:15:10-10:15:11", "10:15:11"), ("26:9:5-26:9:6", "26:9:6"),
+))
+def test_a_softened_hamza_before_the_letter_stopped_on_is_arid(ref, word):
+    result = Phonemizer(riwayah="warsh").analyse(ref, stop_refs=(word,))
+    rules = [one.rule_id.value for one in result.rule_occurrences]
+    assert "madd_arid_lissukun" in rules
+    assert "madd_tabii" not in rules

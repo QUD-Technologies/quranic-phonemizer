@@ -7,7 +7,7 @@ from ..checks import requirer
 from ..dtos import AnalysisBundle
 from .dtos import CellRole, CellView
 from .laws import CellValidationError
-from .projection_semantics import is_carrier_identity_rule
+from .projection_semantics import grades_own_vowel, is_carrier_identity_rule
 
 _require = requirer(CellValidationError)
 _WEIGHT = frozenset({"tafkheem", "tarqeeq"})
@@ -22,6 +22,10 @@ _HUMS = frozenset(
 def check_carrier_identity_placement(view: CellView, bundle: AnalysisBundle) -> None:
     rules = {
         occurrence.id: occurrence.rule_id.value
+        for occurrence in bundle.rule_occurrences
+    }
+    sounds = {
+        occurrence.id: occurrence.sound_ids
         for occurrence in bundle.rule_occurrences
     }
     for word in view.words:
@@ -41,6 +45,9 @@ def check_carrier_identity_placement(view: CellView, bundle: AnalysisBundle) -> 
                 _require(
                     not any(
                         is_carrier_identity_rule(rules[occurrence])
+                        and not grades_own_vowel(
+                            column, rules[occurrence], sounds[occurrence]
+                        )
                         for occurrence in column.rule_occurrence_ids
                     ),
                     "a carrier identity labels its accompanying haraka",

@@ -109,7 +109,7 @@ def test_selector_register_subtotals_are_stable():
         "raa_iram": 1, "raa_alif_ayn": 4, "raa_alif_hamza": 3,
         "raa_dual_alif": 4, "raa_ashiratukum": 1, "raa_wizraka": 1,
         "raa_dhikraka": 1, "raa_wizra_ukhra": 5, "raa_ijrami": 1,
-        "raa_hidhrakum": 2, "raa_ibrah_kibrahu": 7,
+        "raa_hidhrakum": 2, "raa_ibrah_kibrahu": 6,
         "raa_hasirat_suduruhum": 1,
     }
 
@@ -141,10 +141,7 @@ def test_systematic_consumer_counts_match_the_research():
             verse = VerseRef(int(surah_key), ayah)
             words = package.words(verse)
             built = package.build(package.read(Script.UTHMANI, verse, words))
-            plan = BoundaryPlan(
-                (Junction.JOIN,) * (len(built.score.words) - 1)
-                + (Junction.STOP,)
-            )
+            plan = BoundaryPlan((Junction.JOIN,) * len(built.score.words))
             for owner, _ in systematic_sites(built.score, plan, profile):
                 counts[owner] += 1
     assert counts == {"raa_fathatan": 259, "raa_damma": 837}

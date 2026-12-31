@@ -188,7 +188,7 @@ def _build() -> RuleSet:
                 MaddClass(additive_arid=True),
                 MaddLeen(mahmuz_is_distinct=True),
                 MaddLeenMahmuz(excluded=_LEEN_MAHMUZ_EXCLUDED),
-                MaddBadal(),
+                MaddBadal(names_started=False),
                 StartedBadal(),
                 MaddSilah(),
                 MaddMimAlJam(),

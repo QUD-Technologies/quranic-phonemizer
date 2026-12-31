@@ -55,10 +55,6 @@ _LONG_BASES = frozenset(
 #: takes a kasra to separate two sakins rather than by naql.
 _WASL_BASE = "سم"
 
-#: The one verse-final host written with its moved vowel: source `وَانْحَرِ`
-#: before the latent `اِنَّ` opening the next verse.
-_VERSE_FINAL_HOSTS = {"وَانْحَرِ": Quality.I}
-
 #: The one naql article written with the shadda of the tanween noon that
 #: assimilates into it: `عَاداٗ اَ۬لُّاول۪ىٰ`. Started on, its lam is single.
 _ASSIMILATED_ARTICLE = "اَ۬لُّاول۪ىٰ"
@@ -152,28 +148,18 @@ def demote_moved_haraka(text: str, entries: list, quality: Quality) -> None:
     )
 
 
-def project_verse_final_host(text: str, entries: list) -> None:
-    quality = _VERSE_FINAL_HOSTS.get(text)
-    if quality is not None:
-        demote_moved_haraka(text, entries, quality)
-
-
 def project_joined_aw(text: str, entries: list) -> None:
     """`aw amina` written as one word: the waw holds the moved fatha, and the
     alif and its fatha are only the deleted qata's rasm."""
     if text != _JOINED_AW_AMINA:
         return
-    entries[4] = MarkEntry(
-        role="naql_qata_rasm",
-        cls=GraphemeClass.ANNOTATION,
-        fact=SlotFact.TAJWEED_MARK,
-        value=Annotation.NAQL,
-    )
-    entries[5] = MarkEntry(
-        role="naql_qata_rasm",
-        cls=GraphemeClass.ANNOTATION,
-        decorates="host",
-    )
+    for at in (4, 5):
+        entries[at] = MarkEntry(
+            role="naql_qata_rasm",
+            cls=GraphemeClass.ANNOTATION,
+            fact=SlotFact.TAJWEED_MARK,
+            value=Annotation.NAQL,
+        )
 
 
 def project_assimilated_article(text: str, entries: list) -> None:
@@ -288,5 +274,4 @@ __all__ = [
     "project_assimilated_article",
     "project_joined_aw",
     "project_latent_qata",
-    "project_verse_final_host",
 ]

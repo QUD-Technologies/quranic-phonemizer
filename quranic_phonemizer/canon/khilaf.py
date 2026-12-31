@@ -1,39 +1,24 @@
 """Khilaf choices that change the canonical Score."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from ..model.address import KhilafId, Location
 from ..model.canon import Annotation, CanonLetter, Nucleus, Onset, Quality, SlotOrigin
 from ..model.inscription import SlotFact
 from ..orthography.adapter import Reading
 from .draft import _Draft
-from .passes import vocalised, word_spans
+from .passes import word_spans
 
 
 @dataclass(frozen=True, slots=True)
-class VowelSite:
-    khilaf: KhilafId
-    index: int
-    options: dict[str, Quality]
-    default: str
-    forms: frozenset[str]
+class ValueSite:
+    """A word one of whose letters, or its vowel, a selector decides."""
 
-
-@dataclass(frozen=True, slots=True)
-class VowelKhilaf:
-    sites: tuple[VowelSite, ...] = ()
-
-    def of(self, form: str) -> VowelSite | None:
-        return next((site for site in self.sites if form in site.forms), None)
-
-
-@dataclass(frozen=True, slots=True)
-class LetterSite:
     khilaf: KhilafId
     location: Location
     index: int
-    options: dict[str, CanonLetter]
+    options: dict[str, Quality] | dict[str, CanonLetter]
     default: str
 
 
@@ -53,8 +38,8 @@ class SpecialSite:
 
 @dataclass(frozen=True, slots=True)
 class CanonicalKhilaf:
-    vowel: VowelKhilaf = field(default_factory=VowelKhilaf)
-    letters: tuple[LetterSite, ...] = ()
+    vowels: tuple[ValueSite, ...] = ()
+    letters: tuple[ValueSite, ...] = ()
     madd: MaddSite | None = None
     tamanna: SpecialSite | None = None
     salasila: SpecialSite | None = None
@@ -70,7 +55,7 @@ def apply_canonical_khilaf(khilaf: CanonicalKhilaf):
         for word, (location, span) in enumerate(zip(reading.words, spans)):
             if not span:
                 continue
-            _apply_vowel(khilaf.vowel, span, selection)
+            _apply_vowel(khilaf.vowels, location, span, selection)
             _apply_letter(khilaf.letters, location, span, selection)
             _apply_madd(
                 khilaf.madd, location, span, drafts, reading, scribe, selection
@@ -88,12 +73,15 @@ def apply_canonical_khilaf(khilaf: CanonicalKhilaf):
     return apply
 
 
-def _choice(site, selection) -> str:
-    return selection.chosen(site.khilaf) or site.default
+def _choice(site, location, selection) -> str:
+    return selection.chosen_at(site.khilaf, location) or site.default
 
 
 def _apply_tamanna(site, location, span, drafts, scribe, selection) -> None:
-    if site is None or location != site.location or _choice(site, selection) == "ishmam":
+    if (
+        site is None or location != site.location
+        or _choice(site, location, selection) == "ishmam"
+    ):
         return
     noon = next(draft for draft in span if draft.letter is CanonLetter.NOON)
     host = span[span.index(noon) - 1]
@@ -122,7 +110,7 @@ def _apply_tamanna(site, location, span, drafts, scribe, selection) -> None:
 def _apply_salasila(site, location, span, selection) -> None:
     if site is None or location != site.location:
         return
-    if _choice(site, selection) == "ithbat":
+    if _choice(site, location, selection) == "ithbat":
         span[-1].nucleus = Nucleus.pausal_long(Quality.A)
 
 
@@ -131,7 +119,7 @@ def _apply_sakt(
 ) -> None:
     site = next((item for item in sites if item.location == location), None)
     if site is not None:
-        choice = _choice(site, selection)
+        choice = _choice(site, location, selection)
         host = next(
             draft for draft in reversed(span)
             if draft.origin is not SlotOrigin.NUNATION
@@ -191,27 +179,31 @@ def _apply_sakt(
             drafts.insert(drafts.index(host) + 1, noon)
 
 
-def _apply_vowel(khilaf, span, selection) -> None:
-    site = khilaf.of(vocalised(span))
+def _value_at(sites, location, selection):
+    """The letter a selector decides at this word, and what it makes of it."""
+    site = next((item for item in sites if item.location == location), None)
     if site is None:
-        return
-    chosen = selection.chosen(site.khilaf) or site.default
-    quality = _chosen(site.khilaf, chosen, site.options)
-    span[site.index].nucleus = span[site.index].nucleus.with_quality(quality)
+        return None
+    chosen = _choice(site, location, selection)
+    return site.index, _chosen(site.khilaf, chosen, site.options)
+
+
+def _apply_vowel(sites, location, span, selection) -> None:
+    if (found := _value_at(sites, location, selection)) is not None:
+        index, quality = found
+        span[index].nucleus = span[index].nucleus.with_quality(quality)
 
 
 def _apply_letter(sites, location, span, selection) -> None:
-    site = next((item for item in sites if item.location == location), None)
-    if site is None:
-        return
-    chosen = selection.chosen(site.khilaf) or site.default
-    span[site.index].letter = _chosen(site.khilaf, chosen, site.options)
+    if (found := _value_at(sites, location, selection)) is not None:
+        index, letter = found
+        span[index].letter = letter
 
 
 def _apply_madd(site, location, span, drafts, reading, scribe, selection) -> None:
     if site is None or location not in site.locations:
         return
-    chosen = selection.chosen(site.khilaf) or site.default
+    chosen = _choice(site, location, selection)
     if chosen == "ibdal":
         return
     if chosen != "tashil":

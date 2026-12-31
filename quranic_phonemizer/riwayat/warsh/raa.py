@@ -331,7 +331,6 @@ SELECTOR_SITES = (
     _site("raa_hidhrakum", (4, 70, 5), (4, 71, 5), "حِذْرَكُمْ"),
     _site("raa_hidhrakum", (4, 101, 56), (4, 102, 56), "حِذْرَكُمُۥٓۖ"),
     _site("raa_ibrah_kibrahu", (3, 13, 27), (3, 13, 27), "لَعِبْرَةٗ"),
-    _site("raa_ibrah_kibrahu", (12, 111, 5), (12, 111, 5), "عِبْرَةٞ"),
     _site("raa_ibrah_kibrahu", (16, 66, 5), (16, 66, 5), "لَعِبْرَةٗۖ"),
     _site("raa_ibrah_kibrahu", (23, 21, 5), (23, 21, 5), "لَعِبْرَةٗۖ"),
     _site("raa_ibrah_kibrahu", (24, 42, 46), (24, 44, 8), "لَعِبْرَةٗ"),

@@ -495,7 +495,7 @@ catalogue:
     group: raa_pronunciation
     subgroup: lexical
     display_name: "Raa Ibrah Kibrahu"
-    description: "The عِبْرَة and لَعِبْرَة sites plus كِبْرَهُ."
+    description: "The لَعِبْرَة sites plus كِبْرَهُ."
     website_visible: true
     register: raa_ibrah_kibrahu
   raa_hasirat_suduruhum:

@@ -186,6 +186,17 @@ class AlignedCorpus:
             return str(refs[0])
         return f"{refs[0]}-{refs[-1]}"
 
+    def next_word(self, location: Location) -> str | None:
+        """The text of the word written after this one, in any verse."""
+        last = self.entries[self.canonical_to_runtime[location]].sources[-1].location
+        at = bisect.bisect_right(
+            self.source_locations, Location(last.surah, last.ayah, last.word)
+        )
+        if at == len(self.source_locations):
+            return None
+        runtime = self.source_to_runtime[self.source_locations[at]]
+        return self.entries[self.canonical_to_runtime[runtime]].text
+
     def verse_ends(self, locations: tuple[Location, ...]) -> frozenset[Location]:
         return frozenset(
             location for location in locations

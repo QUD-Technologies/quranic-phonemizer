@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from ...model.canon import Quality
+from ...model.performance import Vowel
+from ...orthography.write import Pen
 from ..dtos import AnalysisBundle
 from ..facts import AnalysisFacts
 from ..ids import CellColumnId
@@ -18,12 +21,13 @@ from .dtos import (
     CellWord,
 )
 
-_CARRIED_QATA = frozenset({"َا", "ُا", "ِا"})
-_HARAKA_OF_TOKEN = {"a": "َ", "i": "ِ", "u": "ُ"}
-_SOURCE_HARAKA_OF_TOKEN = {
-    "a": frozenset({"َ", "ٰ"}),
-    "i": frozenset({"ِ"}),
-    "u": frozenset({"ُ", "۟"}),
+#: A moved haraka and the alif it left, which may keep a haraka of its own.
+_CARRIED_QATA = frozenset({"َا", "ُا", "ِا", "َاَ"})
+#: The marks a qata seat writes each vowel with.
+_WRITTEN_VOWEL = {
+    Quality.A: frozenset({"َ", "ٰ"}),
+    Quality.I: frozenset({"ِ"}),
+    Quality.U: frozenset({"ُ", "۟"}),
 }
 
 
@@ -51,11 +55,11 @@ def split_carried_naql_alif(
                 occurrence is None
                 or column.role is not CellRole.HARAKA
                 or column.text not in _CARRIED_QATA
-                or len(column.source_character_ids) != 2
+                or len(column.source_character_ids) != len(column.text)
             ):
                 columns.append(column)
                 continue
-            haraka_id, alif_id = column.source_character_ids
+            haraka_id, *left = column.source_character_ids
             columns.append(
                 replace(
                     column,
@@ -67,8 +71,8 @@ def split_carried_naql_alif(
                 CellColumn(
                     id=CellColumnId(next_id),
                     role=CellRole.LETTER,
-                    text=characters[alif_id].text,
-                    source_character_ids=(alif_id,),
+                    text="".join(characters[item].text for item in left),
+                    source_character_ids=tuple(left),
                     source_unit_ids=column.source_unit_ids,
                     tier=CellTier.MAIN,
                     attached_to_column_id=None,
@@ -193,10 +197,10 @@ def _tanween_and_haraka(before, after, merger):
     return tanween, haraka
 
 
-def _compact_haraka(after, merger, occurrence, bundle, characters, next_id):
-    token = bundle.sounds[merger.sound_id.value].token
-    glyph = _HARAKA_OF_TOKEN.get(token)
-    source_glyphs = _SOURCE_HARAKA_OF_TOKEN.get(token, frozenset())
+def _compact_haraka(after, merger, occurrence, quality, characters, next_id, pen):
+    """The haraka of a seat that writes it in the same cell. With no pen it
+    keeps the mark the script writes."""
+    source_glyphs = _WRITTEN_VOWEL.get(quality, frozenset())
     compact = next((
         column for column in after.columns
         if column.role is CellRole.LETTER
@@ -211,6 +215,7 @@ def _compact_haraka(after, merger, occurrence, bundle, characters, next_id):
         if characters[item].text in source_glyphs
     )
     source_glyph = characters[haraka_id].text
+    glyph = source_glyph if pen is None else pen.short_vowel(quality)
     remaining = tuple(item for item in compact.source_character_ids if item != haraka_id)
     owned = tuple(
         sound for sound in compact.owned_sound_ids if sound != merger.sound_id
@@ -233,7 +238,7 @@ def _compact_haraka(after, merger, occurrence, bundle, characters, next_id):
     haraka = CellColumn(
         id=CellColumnId(next_id), role=CellRole.HARAKA, text=glyph,
         source_character_ids=(haraka_id,), source_unit_ids=compact.source_unit_ids,
-        tier=CellTier.BELOW if glyph == "ِ" else CellTier.ABOVE,
+        tier=CellTier.BELOW if quality is Quality.I else CellTier.ABOVE,
         attached_to_column_id=None,
         status=CellStatus.PRESENT if source_glyph == glyph else CellStatus.REPLACED,
         rule_occurrence_ids=(occurrence,), silence=None,
@@ -273,7 +278,8 @@ def _retarget_bridge(bridges, merger, compact, haraka):
 
 def move_tanween_naql_haraka_to_boundary(
     words: tuple[CellWord, ...], boundaries: tuple[CellBoundary, ...],
-    bundle: AnalysisBundle, source: SourceView,
+    bundle: AnalysisBundle, source: SourceView, facts: AnalysisFacts,
+    pen: Pen | None,
 ) -> tuple[tuple[CellWord, ...], tuple[CellBoundary, ...]]:
     """Move a tanween-triggered source haraka into its merger boundary."""
     word_at = {word.word_id: at for at, word in enumerate(words)}
@@ -285,8 +291,11 @@ def move_tanween_naql_haraka_to_boundary(
     )
     for merger in bundle.mergers:
         occurrence = _naql_occurrence(merger, bundle)
-        if (merger.boundary_id is None or occurrence is None
-                or bundle.sounds[merger.sound_id.value].token.endswith(":")):
+        vowel = facts.sounds[merger.sound_id.value].value
+        if (
+            merger.boundary_id is None or occurrence is None
+            or not isinstance(vowel, Vowel) or vowel.long
+        ):
             continue
         before_at, after_at = word_at[merger.before_word_id], word_at[merger.after_word_id]
         before, after = out_words[before_at], out_words[after_at]
@@ -294,7 +303,7 @@ def move_tanween_naql_haraka_to_boundary(
         compact = None
         if haraka is None:
             after, haraka, compact, next_id = _compact_haraka(
-                after, merger, occurrence, bundle, characters, next_id
+                after, merger, occurrence, vowel.quality, characters, next_id, pen
             )
         if tanween is None or haraka is None:
             continue

@@ -340,7 +340,6 @@ def _entries(inventory: Inventory, text: str) -> list:
     naql_script.project_latent_qata(text, entries)
     naql_script.project_article_naql(text, entries)
     naql_script.project_assimilated_article(text, entries)
-    naql_script.project_verse_final_host(text, entries)
     naql_script.project_joined_aw(text, entries)
     _project_marked_fatha(text, entries, wasl=wasl)
     _project_fatha_carrier_yaa(text, entries)
@@ -363,7 +362,7 @@ def entries_for(inventory: Inventory, text: str):
 
 
 def entries_for_words(inventory: Inventory, texts: Sequence[str]):
-    """Per-word classifications for one verse, with cross-word context: a
+    """Per-word classifications of consecutive words. A
     host's written moved haraka before a latent qata or initial badal is a
     naql witness."""
     prepared = [_entries(inventory, text) for text in texts]

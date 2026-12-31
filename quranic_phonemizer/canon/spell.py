@@ -139,8 +139,21 @@ def spell_muqattaat(names: Muqattaat, *, vocalized_compact: bool = False):
                     offset = reading.clusters[draft.cluster].offset
                     scribe.evidence(offset, draft, SlotFact.LETTER)
                     scribe.evidence(offset, draft, nucleus_fact(draft.nucleus))
+                _keep_written_marks(reading, spelled, scribe)
 
     return apply
+
+
+def _keep_written_marks(reading: Reading, spelled, scribe) -> None:
+    """A haraka or a shadda on a compact letter states nothing its name does
+    not, but it is still written on that letter."""
+    named: dict[int, object] = {}
+    for draft in spelled:
+        named.setdefault(draft.cluster, draft)
+    for cluster, draft in named.items():
+        for mark in reading.clusters[cluster].marks:
+            if mark.role in HARAKAT or mark.role == "shadda":
+                scribe.decoration(mark.offset, draft)
 
 
 def _is_muqattaat(

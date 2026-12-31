@@ -21,6 +21,7 @@ from ..model.address import BoundaryPlan, Location, SlotId
 from ..model.canon import Annotation, CanonLetter, Onset, Rule
 from ..model.inscription import SilenceReason
 from ..model.performance import Aspect, Occurrence, Vowel
+from .madd import stop_makes_quiescent
 
 
 @dataclass(frozen=True, slots=True)
@@ -213,18 +214,18 @@ class JoinedIbdal:
 
 @dataclass(frozen=True, slots=True)
 class JoinedIbdalMadd:
-    """Name the natural length created by connected single-hamza ibdal."""
+    """Name the length connected single-hamza ibdal makes: natural, or held
+    before the letter a stop silences."""
 
     rule: Rule = Rule.MADD_TABII
     phase: Phase = Phase.LENGTH
     triggers: frozenset = frozenset({CanonLetter.HAMZA})
-    emits: frozenset = frozenset({Rule.MADD_TABII})
+    emits: frozenset = frozenset({Rule.MADD_TABII, Rule.MADD_ARID_LISSUKUN})
 
     def look(
         self, near: Neighbourhood, plan: Plan, at: SlotId,
         boundaries: BoundaryPlan,
     ) -> Verdict | None:
-        del boundaries
         slot = near.slot(at)
         if (
             slot is None
@@ -232,8 +233,15 @@ class JoinedIbdalMadd:
             or not plan.joined_ibdal_length(at)
         ):
             return None
+        following = near.after(at)
+        if following is not None and stop_makes_quiescent(
+            near, following, boundaries, plan
+        ):
+            rule, context = Rule.MADD_ARID_LISSUKUN, (following.id,)
+        else:
+            rule, context = Rule.MADD_TABII, ()
         return Verdict(
-            Occurrence(mint(Rule.MADD_TABII, at), Rule.MADD_TABII, (at,)),
+            Occurrence(mint(rule, at), rule, (at,), context),
             (Classify(at, Aspect.VOWEL),),
         )
 

@@ -30,7 +30,7 @@ from quranic_phonemizer.phonemize.legacy_views import (
 from quranic_phonemizer.phonemize.pairing import alignment
 from quranic_phonemizer.render.alphabet import effective_extra_phonemes
 from quranic_phonemizer.session import Session as PhonemizeSession
-from quranic_phonemizer.session.boundaries import mask_stopped_sakt_variants
+from quranic_phonemizer.session.boundaries import mute_choices
 
 from .boundary import UnreachableWasl, plan_for, reaches_past
 from .site import Site
@@ -346,7 +346,7 @@ def reading(
         ),
         **boundary,
     )
-    effective = mask_stopped_sakt_variants(
+    effective = mute_choices(
         recitation_.khilaf,
         tuple(location for location, _ in words),
         plan,
